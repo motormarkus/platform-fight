@@ -76,6 +76,8 @@ public class MarcusBoxer : MonoBehaviour, IEnemyBrain
         e = GetComponent<Enemy>();
         e.brain = this;
         e.sparring = true;
+        // suojaa selvästi useammin (scenen vanhat arvot 0,4 jäivät liian heikoiksi): torjuu myös kesken heron kombon
+        if (e.blockSprites != null && e.blockSprites.Length > 0) { e.blockChance = Mathf.Max(e.blockChance, 0.7f); e.maxBlocksInRow = Mathf.Max(e.maxBlocksInRow, 5); e.guardWhenHurt = true; }
         Add(Kind.Jab, jab, 3, 2.5f, 0.3f, jabDamage);
         Add(Kind.Jab2, jab2, 3, 2.5f, 0.3f, jab2Damage);
         Add(Kind.Cross, cross, 2, 2.6f, 0.5f, crossDamage);

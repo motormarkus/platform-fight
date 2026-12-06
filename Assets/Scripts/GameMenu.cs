@@ -104,7 +104,8 @@ public class GameMenu : MonoBehaviour
 
     void Open(Page p)
     {
-        if (!open) { oldTimeScale = Time.timeScale > 0f ? Time.timeScale : 1f; Time.timeScale = 0f; AudioListener.pause = p == Page.Pause; }
+        // inventaarion hidastusta ei palauteta: sitä ei palauteta
+        if (!open) { oldTimeScale = Time.timeScale > 0f && !Mathf.Approximately(Time.timeScale, InventoryView.SlowScale) ? Time.timeScale : 1f; Time.timeScale = 0f; AudioListener.pause = p == Page.Pause; }
         open = true; page = p; sel = 0; creditsT = 0f;
     }
 
@@ -127,11 +128,10 @@ public class GameMenu : MonoBehaviour
             {
                 var pc0 = Players.Primary;
                 var list = new System.Collections.Generic.List<string> { "Jatka" };
-                if (pc0 != null && pc0.HasBooni) list.Add("Juo Bööni");
-                foreach (var pp in Players.All) if (pp != null && pp != pc0 && pp.HasBooni) list.Add("Juo Bööni (P" + (pp.playerIndex + 1) + ")");   // kaksinpeli: toisen pelaajan oma Bööni
                 if (Clues.Has(ShopCounter.SkateboardId) && pc0 != null && pc0.boardSprite != null && !pc0.Skating) list.Add("Ota rullalauta");
                 if (Clues.Has(CaveDarkness.TorchId) && CaveDarkness.InCave) list.Add(CaveDarkness.TorchLit ? "Sammuta soihtu" : "Sytytä soihtu");
                 if (Clues.All.Count > 0) list.Add("Tapauskansio");
+                list.Add("Matkusta");
                 if (SaveGame.Has) list.Add("Kentän alkuun");
                 list.AddRange(new[] { "Asetukset", "Aloita alusta", "Päävalikkoon", "Lopeta peli" });
                 return list.ToArray();
@@ -184,7 +184,7 @@ public class GameMenu : MonoBehaviour
             var pc = Players.Primary;
             if (ShopCounter.IsOpen) shopOpenFrame = Time.frameCount;
             bool shopJustClosed = Time.frameCount - shopOpenFrame <= 1;   // kaupan sulkeva Esc ei avaa taukoa
-            if (PausePressed() && !ShopCounter.IsOpen && !shopJustClosed && (pc == null || !pc.GameOver)) Open(Page.Pause);
+            if (PausePressed() && !WorldGlobe.IsOpen && !InventoryView.IsOpen && !ShopCounter.IsOpen && !shopJustClosed && (pc == null || !pc.GameOver)) Open(Page.Pause);
             return;
         }
         if (page == Page.Case && Time.unscaledTime - caseOpenedAt < 0.3f) return;   // kirjeen avanneen painalluksen ei pidä sulkea sitä heti
@@ -283,20 +283,10 @@ public class GameMenu : MonoBehaviour
             {
                 string lbl = Items()[i];
                 if (lbl == "Jatka") Close();
-                else if (lbl == "Juo Bööni")
-                {
-                    Close();
-                    var pcb = Players.Primary;
-                    if (pcb != null) pcb.UseBooni();
-                }
-                else if (lbl.StartsWith("Juo Bööni (P"))
-                {
-                    Close();
-                    foreach (var pp in Players.All) if (pp != null && lbl == "Juo Bööni (P" + (pp.playerIndex + 1) + ")") pp.UseBooni();
-                }
                 else if (lbl == "Ota rullalauta") { Close(); if (Players.Primary != null) Players.Primary.DropBoardInFront(); }
                 else if (lbl == "Sytytä soihtu" || lbl == "Sammuta soihtu") { CaveDarkness.TorchLit = lbl == "Sytytä soihtu"; Close(); }
                 else if (lbl == "Tapauskansio") { back = Page.Pause; page = Page.Case; sel = Mathf.Max(0, Clues.All.Count - 1); }
+                else if (lbl == "Matkusta") { Close(); WorldGlobe.OpenFromMenu(); }
                 else if (lbl == "Asetukset") { back = Page.Pause; page = Page.Options; optSection = -1; sel = 0; }
                 else if (lbl == "Kentän alkuun") { open = false; SaveGame.Continue(); }
                 else if (lbl == "Aloita alusta") { SkipTitleOnce = true; Restart(); }

@@ -33,6 +33,14 @@ public class GameStart : MonoBehaviour
                 BossPerks.GrantAll();
                 if (!had) { var u = SceneManager.UnloadSceneAsync(sn); if (u != null) while (!u.isDone) yield return null; }
             }
+            // testaus: kaikki tavarat mukaan (inventaarion kokeilu)
+            pc.StoreBooni();
+            if (!Clues.Has(PlayerController.ExtraPocketId)) Clues.Add(PlayerController.ExtraPocketId, "Lisätasku", "Violetin antama lisätasku.", null, false);
+            if (!pc.PocketFoodFull) pc.StorePocketFood("hotdog");
+            if (!pc.PocketFoodFull) pc.StorePocketFood("lihis");
+            if (!pc.PocketFoodFull) pc.StorePocketFood("pizza");
+            if (!Clues.Has(ShopCounter.SkateboardId)) Clues.Add(ShopCounter.SkateboardId, ShopCounter.SkateboardName, "Rullalauta. Ota se inventaariosta jalkojen eteen.", null, false);
+            if (!Clues.Has(CaveDarkness.TorchId)) Clues.Add(CaveDarkness.TorchId, CaveDarkness.TorchName, "Soihtu. Sytytä se inventaariosta pimeässä luolassa.", null, false);
             GameHUD.Popup("KYVYT: luurankokutsu " + (BossPerks.HasSkeletonCall ? "OK" : "PUUTTUU") + ", härkä " + (BossPerks.HasBull ? "OK" : "PUUTTUU"), pc.transform.position + new Vector3(0f, 3f, 0f), new Color(1f, 0.9f, 0.4f));
         }
         if (area == null && !string.IsNullOrEmpty(areaName))

@@ -7,7 +7,7 @@ d = Path(__file__).resolve().parent
 ic = av.open(str(d / "total_fist_lyhyt.mp4"))
 oc = av.open(str(d / "total_fist_lyhyt_puhelin.mp4"), "w")
 vs = oc.add_stream("libx264", rate=30)
-vs.width, vs.height, vs.pix_fmt, vs.bit_rate = 1280, 720, "yuv420p", 2100000
+vs.width, vs.height, vs.pix_fmt, vs.bit_rate = 1280, 720, "yuv420p", 1500000
 au = oc.add_stream("aac", rate=48000, layout="stereo")
 au.bit_rate = 128000
 n = k = 0

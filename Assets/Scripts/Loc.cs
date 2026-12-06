@@ -27,6 +27,7 @@ public static class Loc
     /// Palauttaa tekstin valitulla kielellä.
     public static string T(string fi)
     {
+        if (fi == "Skettari") return Current == Lang.Suomi ? "Skeittari" : "Skater";   // vihun sisäinen nimi on Skettari (scenet ja koodi); näkyvä nimi oikein kirjoitettuna
         if (string.IsNullOrEmpty(fi) || Current == Lang.Suomi) return fi;
         return En.TryGetValue(fi, out string en) ? en : fi;
     }

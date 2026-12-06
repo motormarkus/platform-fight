@@ -37,7 +37,7 @@ public class SkeletonRiser : MonoBehaviour
         synthCrunch = AudioClip.Create("rouske", n, 1, sr, false); synthCrunch.SetData(d, 0);
         return synthCrunch;
     }
-    void Play(AudioClip c) { if (c != null && e != null && e.Audio != null) e.Audio.PlayOneShotLeveled(c, 0.75f, true); }
+    void Play(AudioClip c) { if (c != null && e != null && e.Audio != null) e.Audio.PlayOneShotLeveled(c, 0.75f * 0.708f, true); }   // maasta nousun äänet -3 dB, ei nostoa
 
     void Awake()
     {
@@ -70,7 +70,7 @@ public class SkeletonRiser : MonoBehaviour
         body.sprite = riseSprites[i]; body.flipX = !faceRight;
         if (t - Time.deltaTime <= 0f) Play(crunchClip);                                          // käsi puhkeaa maasta
         if (!crunch2 && i >= shadowFrame - 2) { crunch2 = true; Play(crunchClip); }               // ylävartalo nousee
-        if (!spoke && i >= riseSprites.Length * 2 / 3) { spoke = true; Play(speakClip); }          // seisomaan: speak1
+        if (!spoke && i >= riseSprites.Length * 2 / 3) { spoke = true; if (speakClip != null && Enemy.SkeletonMaySpeak(speakClip.length)) Play(speakClip); }          // seisomaan: speak1
         if (shadow != null && i >= shadowFrame) shadow.enabled = true;
         if (t >= riseSprites.Length * frameTime) Finish();
     }

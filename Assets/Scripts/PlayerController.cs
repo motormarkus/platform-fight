@@ -298,6 +298,12 @@ public class PlayerController : MonoBehaviour, IBottleHolder
     [Tooltip("Liu'un hidastuvuus (yksikköä/s²): pienempi = pidempi liuku.")]
     public float throwLandSlideDecel = 15f;
 
+    [Tooltip("Kuperkeikkaheiton kantaman kerroin (1 = entinen; pienempi = lyhyempi, ei lennä ruudusta ulos).")]
+    // vakioita (ei Inspectorissa), jotta tallennettu scene ei ylikirjoita arvoja
+    const float monkeyFlipRangeScale = 0.4f;    // kuperkeikkaheiton kantaman kerroin (1 = alkuperäinen)
+    const float monkeyFlipHeightScale = 2.0f;   // kuperkeikkaheiton nousun kerroin
+    const float neckThrowRangeScale = 0.55f;    // niskalenkin ja kombon heiton kantaman kerroin
+
     [Header("Kuperkeikkaheitto isoille vastuksille (Kovis): sama nappi, valitaan automaattisesti")]
     [Tooltip("kuperkeikka.png: 8 kuvaa (0 ote, 1 kyykky, 2 istahdus, 3 selälleen, 4 jalat vatsaan, 5 potku pään yli, 6–7 makaa). Lopuksi kip-up.")]
     public Sprite[] monkeyFlipSprites;
@@ -1892,7 +1898,7 @@ public class PlayerController : MonoBehaviour, IBottleHolder
         }
         if (BullHidden && body != null) body.enabled = false;
         if (GameOver) { ApplyVisual(); return; }
-        if (GameMenu.IsOpen) { ApplyVisual(); return; }   // valikko auki: ei ohjausta
+        if (GameMenu.IsOpen || InventoryView.IsOpen) { ApplyVisual(); return; }   // valikko tai inventaario auki: ei ohjausta
         UpdateStamina(dt);
 
         Vector2 move = Scripted ? ScriptedMove : ReadMove();
@@ -4874,9 +4880,10 @@ public class PlayerController : MonoBehaviour, IBottleHolder
             if (stateTime >= releaseAt)
             {
                 counterReleased = true;
-                if (monkeyFlip) heldEnemy.ReleaseThrow(-dir * monkeyFlipSpeed, monkeyFlipUp, monkeyFlipDamage);
-                else heldEnemy.ReleaseThrow(-dir * counterThrowSpeed, counterThrowUp, counterThrowDamage);
-                heldEnemy.HardThrow(throwFlightAccel, throwFlightMaxSpeed, throwLandSlideSpeed, throwLandSlideDecel, throwReleaseBurst);   // kiihtyy lennossa, tömähtää ja liukuu
+                float rf = monkeyFlip ? monkeyFlipRangeScale : neckThrowRangeScale;   // heiton kantama: kuperkeikka lyhyemmäksi ja korkeammaksi, niskalenkki hillitymmäksi
+                if (monkeyFlip) heldEnemy.ReleaseThrow(-dir * monkeyFlipSpeed * rf, monkeyFlipUp * monkeyFlipHeightScale, monkeyFlipDamage);
+                else heldEnemy.ReleaseThrow(-dir * counterThrowSpeed * rf, counterThrowUp, counterThrowDamage);
+                heldEnemy.HardThrow(throwFlightAccel * rf, throwFlightMaxSpeed * rf, throwLandSlideSpeed * rf, throwLandSlideDecel, throwReleaseBurst * rf);   // kiihtyy lennossa, tömähtää ja liukuu
                 heldEnemy = null;
             }
         }

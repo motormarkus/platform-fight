@@ -414,6 +414,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -427,6 +428,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -714,6 +716,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -1179,6 +1184,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -1192,6 +1198,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -1472,6 +1479,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -2193,6 +2203,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -2206,6 +2217,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -2493,6 +2505,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -3500,6 +3515,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -3513,6 +3529,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -3800,6 +3817,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -4967,6 +4987,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -4980,6 +5001,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -5260,6 +5282,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -7902,6 +7927,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -7915,6 +7941,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -8202,6 +8229,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -8890,6 +8920,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -8903,6 +8934,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -9183,6 +9215,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -9470,6 +9505,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -9483,6 +9519,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -9770,6 +9807,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -10495,6 +10535,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -10508,6 +10549,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -10788,6 +10830,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -11006,6 +11051,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.6
@@ -11409,6 +11455,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 2.6
@@ -13848,6 +13895,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -13861,6 +13909,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -14141,6 +14190,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -14386,6 +14438,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 2.6
@@ -14622,6 +14675,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.2
@@ -14920,6 +14974,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -14933,6 +14988,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -15213,6 +15269,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -15760,6 +15819,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -15773,6 +15833,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -16062,6 +16123,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -16629,6 +16693,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -16642,6 +16707,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -16931,6 +16997,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -17186,6 +17255,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.7
@@ -18147,6 +18217,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 2.2
@@ -18609,6 +18680,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -18622,6 +18694,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -18902,6 +18975,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -19606,6 +19682,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -19619,6 +19696,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -19906,6 +19984,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -20209,6 +20290,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -20222,6 +20304,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -20517,6 +20600,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -21508,6 +21594,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 2.6
@@ -22202,6 +22289,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -22215,6 +22303,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -22502,6 +22591,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -22970,6 +23062,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -22983,6 +23076,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -23263,6 +23357,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -23644,6 +23741,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -23657,6 +23755,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -23944,6 +24043,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -24329,6 +24431,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -24342,6 +24445,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -24631,6 +24735,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -25108,6 +25215,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -25121,6 +25229,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -25408,6 +25517,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -26463,6 +26575,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.5
@@ -26934,6 +27047,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -26947,6 +27061,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -27236,6 +27351,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -28948,6 +29066,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -28961,6 +29080,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -29241,6 +29361,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -29328,6 +29451,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.4
@@ -30955,6 +31079,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -30968,6 +31093,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -31263,6 +31389,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -31491,6 +31620,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 2.6
@@ -32035,6 +32165,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -32048,6 +32179,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -32328,6 +32460,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -33444,6 +33579,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -33457,6 +33593,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -33744,6 +33881,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -34155,6 +34295,7 @@ MonoBehaviour:
   tauntSounds:
   - {fileID: 8300000, guid: e074fba84fdaf9742888c689250fb104, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -34168,6 +34309,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -34469,6 +34611,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -35527,6 +35672,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -35540,6 +35686,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -35864,6 +36011,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -36192,6 +36342,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.2
@@ -38167,6 +38318,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -38180,6 +38332,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -38467,6 +38620,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -39996,6 +40152,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -40009,6 +40166,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -40289,6 +40447,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -40753,6 +40914,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.6
@@ -42310,6 +42472,7 @@ MonoBehaviour:
   tauntSounds:
   - {fileID: 8300000, guid: e074fba84fdaf9742888c689250fb104, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -42323,6 +42486,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -42624,6 +42788,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -42950,6 +43117,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -42963,6 +43131,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -43250,6 +43419,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -45625,6 +45797,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -45638,6 +45811,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -45918,6 +46092,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -46072,6 +46249,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 2.6
@@ -47636,6 +47814,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -47649,6 +47828,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -47936,6 +48116,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -48472,6 +48655,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.6
@@ -49595,6 +49779,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.4
@@ -51236,6 +51421,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -51249,6 +51435,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -51590,6 +51777,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -51972,6 +52162,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -51985,6 +52176,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -52265,6 +52457,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -55003,6 +55198,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -55016,6 +55212,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -55303,6 +55500,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -55593,6 +55793,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -55606,6 +55807,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -55886,6 +56088,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -56531,6 +56736,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -56544,6 +56750,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -56824,6 +57031,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -57575,6 +57785,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -57588,6 +57799,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -57868,6 +58080,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -58675,6 +58890,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -58688,6 +58904,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -59021,6 +59238,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -59406,6 +59626,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -59419,6 +59640,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -59708,6 +59930,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -60002,6 +60227,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -60015,6 +60241,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -60304,6 +60531,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -62254,6 +62484,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -62267,6 +62498,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -62571,6 +62803,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -63056,6 +63291,7 @@ MonoBehaviour:
   tauntSounds:
   - {fileID: 8300000, guid: e074fba84fdaf9742888c689250fb104, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -63069,6 +63305,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -63370,6 +63607,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -63622,6 +63862,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.8
@@ -63791,6 +64032,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.4
@@ -64807,6 +65049,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -64820,6 +65063,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -65153,6 +65397,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -65513,6 +65760,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -65526,6 +65774,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -65816,6 +66065,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -65871,6 +66123,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 2.6
@@ -66666,6 +66919,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 2.6
@@ -66996,6 +67250,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -67009,6 +67264,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -67289,6 +67545,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -68195,6 +68454,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.4
@@ -68510,6 +68770,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -68523,6 +68784,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -68810,6 +69072,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -69270,6 +69535,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -69283,6 +69549,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -69570,6 +69837,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -70833,6 +71103,7 @@ MonoBehaviour:
   tauntSounds:
   - {fileID: 8300000, guid: e074fba84fdaf9742888c689250fb104, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -70846,6 +71117,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -71147,6 +71419,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -73507,6 +73782,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -73520,6 +73796,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -73815,6 +74092,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -74187,6 +74467,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -74200,6 +74481,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -74480,6 +74762,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -75010,6 +75295,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -75023,6 +75309,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -75324,6 +75611,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -76101,6 +76391,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -76114,6 +76405,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -76415,6 +76707,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -77017,6 +77312,7 @@ MonoBehaviour:
   tauntSounds:
   - {fileID: 8300000, guid: e074fba84fdaf9742888c689250fb104, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -77030,6 +77326,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -77331,6 +77628,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -78109,6 +78409,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -78122,6 +78423,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -78409,6 +78711,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -78572,6 +78877,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.4
@@ -79155,6 +79461,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -79168,6 +79475,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -79455,6 +79763,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -79858,6 +80169,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.6
@@ -81350,6 +81662,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -81363,6 +81676,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -81650,6 +81964,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -82012,6 +82329,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.6
@@ -82567,6 +82885,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -82580,6 +82899,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -82869,6 +83189,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -83339,6 +83662,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -83352,6 +83676,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -83639,6 +83964,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -84620,6 +84948,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -84633,6 +84962,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -84920,6 +85250,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -85547,6 +85880,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -85560,6 +85894,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -85855,6 +86190,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -86466,6 +86804,7 @@ MonoBehaviour:
   tauntSounds:
   - {fileID: 8300000, guid: e074fba84fdaf9742888c689250fb104, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -86479,6 +86818,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -86780,6 +87120,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -86835,6 +87178,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.4
@@ -88636,6 +88980,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -88649,6 +88994,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -88953,6 +89299,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -89588,6 +89937,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -89601,6 +89951,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -89888,6 +90239,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -90691,6 +91045,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -90704,6 +91059,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -90993,6 +91349,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -91815,6 +92174,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -91828,6 +92188,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -92115,6 +92476,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -93920,6 +94284,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -93933,6 +94298,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -94222,6 +94588,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -95597,6 +95966,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -95610,6 +95980,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -95897,6 +96268,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -96217,6 +96591,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -96230,6 +96605,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -96517,6 +96893,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -96804,6 +97183,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -96817,6 +97197,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -97104,6 +97485,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -97590,6 +97974,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -97603,6 +97988,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -97944,6 +98330,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -98470,6 +98859,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -98483,6 +98873,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -98784,6 +99175,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -99343,6 +99737,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -99356,6 +99751,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -99651,6 +100047,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -100458,6 +100857,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -100471,6 +100871,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -100758,6 +101159,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -101715,6 +102119,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -101728,6 +102133,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -102008,6 +102414,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -102478,6 +102887,11 @@ MonoBehaviour:
   counterThrowSpeed: 9
   counterThrowUp: 9
   counterThrowSlide: 0.8
+  throwReleaseBurst: 19
+  throwFlightAccel: 32
+  throwFlightMaxSpeed: 27
+  throwLandSlideSpeed: 10
+  throwLandSlideDecel: 15
   monkeyFlipSprites:
   - {fileID: -4512193555273998981, guid: 20fa181174e6369419c310f596680835, type: 3}
   - {fileID: -2506079585626852128, guid: 20fa181174e6369419c310f596680835, type: 3}
@@ -103782,6 +104196,7 @@ MonoBehaviour:
   booniPocket: 0
   pocketFood: 
   pocketFood2: 
+  pocketFood3: 
   drunkDuration: 25
   drunkLaunchX: 15
   drunkLaunchUp: 8
@@ -103868,6 +104283,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.2
@@ -105072,6 +105488,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -105085,6 +105502,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -105372,6 +105790,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -105869,6 +106290,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -105882,6 +106304,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -106162,6 +106585,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -106802,6 +107228,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -106815,6 +107242,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -107156,6 +107584,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -108328,6 +108759,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -108341,6 +108773,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -108628,6 +109061,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -109138,6 +109574,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -109151,6 +109588,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -109438,6 +109876,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -109762,6 +110203,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -109775,6 +110217,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -110055,6 +110498,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -110813,6 +111259,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -110826,6 +111273,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -111127,6 +111575,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -113133,6 +113584,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.6
@@ -113684,6 +114136,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -113697,6 +114150,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -113986,6 +114440,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -114371,6 +114828,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -114384,6 +114842,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -114673,6 +115132,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -115114,6 +115576,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.6
@@ -116277,6 +116740,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.6
@@ -117071,6 +117535,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -117084,6 +117549,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -117373,6 +117839,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -117922,6 +118391,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -117935,6 +118405,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -118222,6 +118693,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -118728,6 +119202,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -118741,6 +119216,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -119042,6 +119518,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -119443,6 +119922,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: sini_kutsu
   lockedClueText: "Ovi on lukossa. Yl\xE4kerrassa asuu joku, mutta sinua ei ole viel\xE4
     kutsuttu."
@@ -120221,6 +120701,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -120234,6 +120715,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 8300000, guid: 10a77ac3d6b13694db594fa46ad0e8db, type: 3}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -120516,6 +120998,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -121472,6 +121957,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.6
@@ -123441,6 +123927,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -123454,6 +123941,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -123734,6 +124222,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -124297,6 +124788,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -124310,6 +124802,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -124600,6 +125093,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -124877,6 +125373,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -124890,6 +125387,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -125179,6 +125677,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -125473,6 +125974,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -125486,6 +125988,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -125775,6 +126278,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -127057,6 +127563,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -127070,6 +127577,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -127350,6 +127858,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -127661,6 +128172,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -127674,6 +128186,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -127963,6 +128476,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -128341,6 +128857,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -128354,6 +128871,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -128641,6 +129159,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -129250,6 +129771,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 1
   oneSpeakerPerKind: 1
@@ -129263,6 +129785,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -129548,6 +130071,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -130713,6 +131239,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -130726,6 +131253,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -131013,6 +131541,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -131518,6 +132049,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -131531,6 +132063,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -131872,6 +132405,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -133028,6 +133564,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -133041,6 +133578,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -133328,6 +133866,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -133762,6 +134303,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.8
@@ -134142,6 +134684,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -134155,6 +134698,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -134435,6 +134979,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -135097,6 +135644,7 @@ MonoBehaviour:
   tauntSounds:
   - {fileID: 8300000, guid: e074fba84fdaf9742888c689250fb104, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -135110,6 +135658,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -135411,6 +135960,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -137470,6 +138022,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -137483,6 +138036,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -137770,6 +138324,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -137826,6 +138383,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.7
@@ -138544,6 +139102,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -138557,6 +139116,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -138844,6 +139404,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -139801,6 +140364,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -139814,6 +140378,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -140104,6 +140669,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -141152,6 +141720,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -141165,6 +141734,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -141498,6 +142068,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -143192,6 +143765,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -143205,6 +143779,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -143485,6 +144060,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -144038,6 +144616,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 2
@@ -144430,6 +145009,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -144443,6 +145023,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -144776,6 +145357,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -146163,6 +146747,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -146176,6 +146761,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -146456,6 +147042,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -146873,6 +147462,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -146886,6 +147476,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -147166,6 +147757,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -148063,6 +148657,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -148076,6 +148671,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -148363,6 +148959,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -148435,6 +149034,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 2.6
@@ -149418,6 +150018,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -149431,6 +150032,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -149718,6 +150320,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -150826,6 +151431,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -150839,6 +151445,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -151126,6 +151733,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -153912,6 +154522,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -153925,6 +154536,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -154205,6 +154817,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -154757,6 +155372,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -154770,6 +155386,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -155050,6 +155667,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -155681,6 +156301,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -155694,6 +156315,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -155981,6 +156603,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -156199,6 +156824,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 2.6
@@ -156570,6 +157196,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -156583,6 +157210,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -156884,6 +157512,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -158155,6 +158786,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -158168,6 +158800,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -158455,6 +159088,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -158592,6 +159228,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.6
@@ -160081,6 +160718,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -160094,6 +160732,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -160381,6 +161020,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -160779,6 +161421,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -160792,6 +161435,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -161072,6 +161716,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -161376,6 +162023,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -161389,6 +162037,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -161676,6 +162325,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -162693,6 +163345,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -162706,6 +163359,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -162986,6 +163640,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -164007,6 +164664,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -164020,6 +164678,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -164321,6 +164980,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -165496,6 +166158,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -165509,6 +166172,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -165798,6 +166462,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -166274,6 +166941,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -166287,6 +166955,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -166574,6 +167243,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -167141,6 +167813,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -167154,6 +167827,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -167441,6 +168115,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -168037,6 +168714,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -168050,6 +168728,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -168330,6 +169009,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -169265,6 +169947,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -169278,6 +169961,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -169558,6 +170242,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -170637,6 +171324,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -170650,6 +171338,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -170930,6 +171619,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -171328,6 +172020,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -171341,6 +172034,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -171628,6 +172322,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -171932,57 +172629,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
---- !u!1 &2074571460
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2074571462}
-  - component: {fileID: 2074571461}
-  m_Layer: 0
-  m_Name: Aloituskohta
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2074571461
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2074571460}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 81faa752d4174f743b7b29906d4c676c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameStart
-  area: {fileID: 0}
-  position: {x: 79773.195, y: -1.5709326}
-  areaName: Aluksen hytti
-  sceneName: Linnake
-  grantAllPerks: 1
-  removeNamed:
-  - Gustav (alus)
---- !u!4 &2074571462
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2074571460}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2074611371
 GameObject:
   m_ObjectHideFlags: 0
@@ -172620,6 +173266,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -172633,6 +173280,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -172922,6 +173570,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -173174,6 +173825,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.2
@@ -173425,6 +174077,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.2
@@ -174620,6 +175273,7 @@ MonoBehaviour:
   tauntSounds:
   - {fileID: 8300000, guid: e074fba84fdaf9742888c689250fb104, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -174633,6 +175287,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -174934,6 +175589,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -175006,6 +175664,7 @@ MonoBehaviour:
   guards: []
   guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
   confirmText: 
+  endCredits: 0
   requiredClue: 
   lockedClueText: Ovi on lukossa.
   halfWidth: 1.6
@@ -175931,6 +176590,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -175944,6 +176604,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -176231,6 +176892,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -177041,6 +177705,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 304a016074fba9d49a89fd385f031fb3, type: 3}
   - {fileID: 8300000, guid: ff294728ab1300f489683e7189fa79f3, type: 3}
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -177054,6 +177719,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -177341,6 +178007,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -177970,6 +178639,7 @@ MonoBehaviour:
   ally: 0
   tauntSounds: []
   calmTauntSounds: []
+  fightTauntSounds: []
   throwSounds: []
   talksWhenCalm: 0
   oneSpeakerPerKind: 1
@@ -177983,6 +178653,7 @@ MonoBehaviour:
   getUpVoiceChance: 1
   getUpVoiceGap: 0
   getUpVoiceAlt: {fileID: 0}
+  getUpVoices: []
   fallVoiceAlt: {fileID: 0}
   fallVoiceVolume: 1
   altWindupVolume: 1
@@ -178284,6 +178955,9 @@ MonoBehaviour:
   knockdownShoutChance: 0
   undying: 0
   sparring: 0
+  sparBelt: 1
+  duelFoe: {fileID: 0}
+  stayOnLevel: 0
   knockdownAltSprites: []
   landAltSprites: []
   getUpAltSprites: []
@@ -179095,4 +179769,3 @@ SceneRoots:
   - {fileID: 1474673952}
   - {fileID: 1733441196}
   - {fileID: 1238208791}
-  - {fileID: 2074571462}

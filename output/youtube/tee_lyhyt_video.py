@@ -12,24 +12,26 @@ W, H, FPS, SR = 1920, 1080, 60, 48000
 
 # (videon numero vanhimmasta tai "R<n>" = projektin Recordings/Movie_n, alku s, kesto s)
 CLIPS = [
-    ("R10", 21.0, 5.0),  # Uccopulco: moottoripyörä El Loipparin edessä
-    (32, 9.5, 6.0),      # valtatie moottoripyörällä, "Rahaa tiellä"
+    ("R10", 56.0, 5.0),  # Uccopulco: El Loippari, tappelu ja bändi
+    (32, 17.0, 6.0),     # valtatie moottoripyörällä (ei tekstiä ruudulla)
     ("R10", 300.0, 5.0), # laivan kansi
-    ("R11", 38.0, 4.0),  # laivan salonki
     (34, 45.5, 10.5),    # Texas Hold'em: all-in ja potin voitto
-    (2, 10.0, 4.5),      # pukin baari: joukkotappelu
     (2, 47.8, 5.0),      # Bööni-hörppy ja pärinä
     (1, 150.0, 4.0),     # Joulupukki kaksin
+    (38, 52.0, 8.0, "2 PELAAJAA"),  # co-op: snookerbaarin joukkotappelu
+    (36, 72.8, 3.2),     # Roccon rullalautatemppu
+    (37, 218.0, 8.0),    # co-op: Horhe-pomo
+    (39, 264.0, 6.0),    # co-op: Metsuri-pomo
     (35, 20.5, 6.0),     # Ruby S-Clubilla merimieskännissä
     (35, 76.5, 4.0),     # S-Club: telkkarit lentää
+    ("R12", 102.0, 6.5), # dinerin piirakkasota
     (31, 188.0, 3.5),    # pelihalli: joukkotappelu
     (31, 150.0, 5.0),    # Tähtipyssy: pomotaistelu
     (7, 434.0, 4.0),     # viidakko: räjähdys
-    (7, 526.0, 4.0),     # viidakon ravintola
+    (11, 24.5, 6.5),     # viidakko: Rocco ja amatsoni suutelevat
     (30, 50.0, 4.5),     # häät
-    (30, 85.0, 4.0),     # häät: räjähdys
-    (16, 131.0, 5.0),    # kuun pinta: korkea hyppy ja robotit
-    (16, 138.0, 7.0),    # kuun pinta: robotit leijuvat
+    (16, 131.0, 4.0),    # kuun pinta: korkea hyppy ja robotit
+    (16, 139.0, 4.0),    # kuun pinta: robotit leijuvat
     (21, 80.0, 5.0),     # kuun labra: Robottipomo ja koe-olento
 ]
 
@@ -113,12 +115,21 @@ def still(rgb, seconds):
     put_audio(np.zeros((2, round(seconds * SR)), np.float32))
 
 
-def clip(num, start, dur):
+def caption(text):
+    """Läpinäkyvä tekstikerros ruudun alaosaan."""
+    img = Image.new("RGBA", (W, H))
+    ImageDraw.Draw(img).text((W // 2, 900), text, font=ImageFont.truetype("C:/Windows/Fonts/impact.ttf", 110),
+                             fill="white", anchor="mm", stroke_width=7, stroke_fill="black")
+    return img
+
+
+def clip(num, start, dur, text=None):
     if isinstance(num, str):
         path = str(root / "Recordings" / f"Movie_{int(num[1:]):03d}.mp4")
     else:
         path = str(videos[num - 1])
     n = round(dur * FPS)
+    over = caption(text) if text else None
     with av.open(path) as c:
         s = c.streams.video[0]
         c.seek(int(start * 1e6))
@@ -136,6 +147,10 @@ def clip(num, start, dur):
                 f = av.VideoFrame.from_ndarray(a, format="rgb24")
             else:
                 f = cur.reformat(W, H, "rgb24")
+            if over and i < 3 * FPS:  # teksti näkyy pätkän ensimmäiset 3 s
+                img = f.to_image().convert("RGBA")
+                img.alpha_composite(over)
+                f = av.VideoFrame.from_image(img.convert("RGB"))
             if k < 1:
                 f = av.VideoFrame.from_ndarray((f.to_ndarray() * k).astype(np.uint8), format="rgb24")
             put_video(f.reformat(format="yuv420p"))

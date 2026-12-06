@@ -113,6 +113,7 @@ public class RatBoss : MonoBehaviour, IEnemyBrain, ICornerBurstBrain
         e = GetComponent<Enemy>();
         e.brain = this;
         homeX = transform.position.x;
+        if (e.blockSprites != null && e.blockSprites.Length > 0) { e.blockChance = Mathf.Max(e.blockChance, 0.55f); e.maxBlocksInRow = Mathf.Max(e.maxBlocksInRow, 4); e.guardWhenHurt = true; }   // viemärin pomo suojaa useammin, myös kesken kombon
         BuildAttacks();
     }
 
@@ -248,7 +249,8 @@ public class RatBoss : MonoBehaviour, IEnemyBrain, ICornerBurstBrain
         float me = transform.position.x;
         float dxm = doX ? dirX * speed * dt : 0f;
         float nx = Mathf.Clamp(me + dxm, zoneMin, zoneMax);
-        e.BrainMove(new Vector2(nx - me, dyMove));
+        float stepX = Mathf.Clamp(nx - me, -Mathf.Abs(dxm) - 0.001f, Mathf.Abs(dxm) + 0.001f);   // ei hyppyä alueen ulkopuolelta
+        e.BrainMove(new Vector2(stepX, dyMove));
     }
 
     void ChoosePlan(float adx)

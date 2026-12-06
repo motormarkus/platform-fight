@@ -269,8 +269,10 @@ public class Jerrycan : MonoBehaviour
             vx *= launchMul;
             float upV = boss ? (spawnedByFoe ? 10f : 7f) : center ? 14f : 11f;
             if (e.BlastFromDown(e.displayName == "Robottipomo" ? robotBossDamage : dmg, dir * vx, upV)) continue;   // maassa makaava lentää myös
+            Enemy.ExplosionHit = true;
             if (e.displayName == "Robottipomo") { float keep = e.heroDamageMul; e.heroDamageMul = 1f; e.TakeHit(robotBossDamage, me.x, true); e.heroDamageMul = keep; }
             else e.TakeHit(dmg, me.x, true);
+            Enemy.ExplosionHit = false;
             // keskelle osunut lentää ruudun laidoille asti, reunalla oleva vain pienen matkan
             e.Launch(dir * vx, upV);
         }
@@ -294,6 +296,16 @@ public class Jerrycan : MonoBehaviour
             if (c == null || !c.CanBeHit) continue;
             Vector3 q = c.transform.position;
             if (Mathf.Abs(q.x - me.x) <= blastRadiusX && Mathf.Abs(q.y - me.y) <= blastRadiusY) c.Smash();
+        }
+        foreach (var c in Crate.All.ToArray())
+        {
+            // peltitynnyrit (eivät hajoa) lentävät räjähdyksestä poispäin ja osuvat matkalla vihuihin
+            if (c == null || c == crate || c.breakable || !c.IsKickable) continue;
+            Vector3 q = c.transform.position;
+            if (Mathf.Abs(q.x - me.x) > blastRadiusX * 1.3f || Mathf.Abs(q.y - me.y) > blastRadiusY * 1.3f) continue;
+            float bdir = Mathf.Abs(q.x - me.x) < 0.2f ? (Random.value < 0.5f ? -1f : 1f) : Mathf.Sign(q.x - me.x);
+            c.kickFlySpeed = Random.Range(13f, 19f); c.kickFlyUp = Random.Range(3.5f, 5.5f);
+            c.LaunchByKick(bdir);
         }
         if (crate != null) crate.enabled = false;   // pois kantamis- ja heittologiikasta (Destroy ei onnistu, koska Jerrycan vaatii Caten)
         body.enabled = false; flame.enabled = false; shadow.enabled = false; boom.enabled = true;

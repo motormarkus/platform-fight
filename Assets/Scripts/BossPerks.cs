@@ -146,7 +146,9 @@ public static class BossPerks
     /// Kutsuu 3 liittolaisluurankoa pelaajan viereen: puolet elämistä (iskut ennallaan), taistelevat 25 s, tauko 30 s.
     public static bool TrySummonSkeletons(PlayerController pc)
     {
-        if (skelTemplate == null || pc == null || Time.time < skelNext) return false;
+        if (pc == null) return false;
+        string why = skelTemplate == null ? "ei kykyä" : pc.GameOver ? "peli ohi" : Time.time < skelNext ? "lataus " + Mathf.CeilToInt(skelNext - Time.time) + " s" : null;
+        if (why != null) { Debug.Log("[BossPerks] luurankokutsu ei lähde: " + why); GameHUD.Popup("LUURANGOT: " + why, pc.transform.position + new Vector3(0f, 3f, 0f), new Color(1f, 0.6f, 0.4f)); return false; }
         skelNext = Time.time + SkeletonCooldown;
         var area = Area.Current; float face = pc.FacingRight ? 1f : -1f;
         for (int i = 0; i < SkeletonCount; i++)

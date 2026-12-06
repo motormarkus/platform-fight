@@ -49,8 +49,8 @@ public class PierreBoss : MonoBehaviour, IEnemyBrain, ICornerBurstBrain
     [Range(0f, 1f)] public float comboChance = 0.8f;
     public Vector2 decisionPause = new Vector2(0.15f, 0.45f);
     [Tooltip("Erikoisliike (tornadopotku tai ylhäältä isku) aikaisintaan näin monen sekunnin välein, kun hero on lähellä.")]
-    public Vector2 specialInterval = new Vector2(5f, 9f);
-    [Range(0f, 1f)] public float specialChance = 0.5f;
+    public Vector2 specialInterval = new Vector2(2.5f, 5f);
+    [Range(0f, 1f)] public float specialChance = 0.9f;
 
     // ---------------- sisäinen tila ----------------
     enum Mode { Dormant, Fight, Act }
@@ -61,7 +61,7 @@ public class PierreBoss : MonoBehaviour, IEnemyBrain, ICornerBurstBrain
     Enemy e;
     Mode mode = Mode.Dormant;
     float modeTime, lastTick = -99f, decisionTimer = 0.5f, animClock, specialCd = 4f;
-    float homeX, zoneMin, zoneMax, patrolTarget, patrolPause;
+    float homeX, zoneMin, zoneMax, patrolTarget, patrolPause; bool fightStarted;
     float runningFor;
     readonly Dictionary<Kind, Atk> atks = new Dictionary<Kind, Atk>();
     List<Step> plan = new List<Step>();
@@ -74,6 +74,7 @@ public class PierreBoss : MonoBehaviour, IEnemyBrain, ICornerBurstBrain
     public Sprite CurrentSprite { get; private set; }
     public bool HasSprite => CurrentSprite != null;
     public bool ArmorNow => mode == Mode.Act && comboRunning;
+    public bool SpecialActive => mode == Mode.Act && (cur.kind == Kind.Tornado || cur.kind == Kind.Overhead);   // erikoisliike: ei katkea
     public bool InterceptHit(int damage, float attackerX, bool knockdown) { return false; }
 
     void Awake()
@@ -81,7 +82,9 @@ public class PierreBoss : MonoBehaviour, IEnemyBrain, ICornerBurstBrain
         e = GetComponent<Enemy>();
         e.brain = this;
         homeX = transform.position.x;
+        if (e.blockSprites != null && e.blockSprites.Length > 0) { e.blockChance = Mathf.Max(e.blockChance, 0.55f); e.maxBlocksInRow = Mathf.Max(e.maxBlocksInRow, 4); e.guardWhenHurt = true; }   // viemärin pomo suojaa useammin, myös kesken kombon
         patrolTarget = homeX;
+        specialChance = Mathf.Max(specialChance, 0.9f); specialInterval = new Vector2(Mathf.Min(specialInterval.x, 2.5f), Mathf.Min(specialInterval.y, 5f));   // tallennettu scene ei saa vanhentaa arvoja
         BuildAttacks();
     }
 
@@ -135,6 +138,7 @@ public class PierreBoss : MonoBehaviour, IEnemyBrain, ICornerBurstBrain
     void StartFight()
     {
         mode = Mode.Fight; modeTime = 0f;
+        if (!fightStarted) { fightStarted = true; homeX = transform.position.x; }   // koti = paikka taistelun alussa (Awake-hetken paikka voi olla vanhentunut)
         zoneMin = homeX - zoneHalfWidth; zoneMax = homeX + zoneHalfWidth;
         e.IsAwake = true;
         e.BrainPhaseSet(Enemy.BrainPhase.Chase);
@@ -226,7 +230,8 @@ public class PierreBoss : MonoBehaviour, IEnemyBrain, ICornerBurstBrain
         float me = transform.position.x;
         float dxm = doX ? dirX * speed * dt : 0f;
         float nx = Mathf.Clamp(me + dxm, zoneMin, zoneMax);
-        e.BrainMove(new Vector2(nx - me, dyMove));
+        float stepX = Mathf.Clamp(nx - me, -Mathf.Abs(dxm) - 0.001f, Mathf.Abs(dxm) + 0.001f);   // ei hyppyä: jos alueen ulkopuolella, palataan askel kerrallaan (aiemmin loikkasi heron toiselle puolelle)
+        e.BrainMove(new Vector2(stepX, dyMove));
     }
 
     void ChoosePlan(float adx)
@@ -236,7 +241,7 @@ public class PierreBoss : MonoBehaviour, IEnemyBrain, ICornerBurstBrain
         if (specialCd <= 0f && adx <= 2.9f && Random.value < specialChance)
         {
             specialCd = Random.Range(specialInterval.x, specialInterval.y);
-            Kind sp = Random.value < 0.5f ? Kind.Tornado : Kind.Overhead;
+            Kind sp = Random.value < 0.6f ? Kind.Tornado : Kind.Overhead;   // pyörähdyspotku (tornado) useammin
             if (!atks.ContainsKey(sp)) sp = sp == Kind.Tornado ? Kind.Overhead : Kind.Tornado;
             if (atks.ContainsKey(sp)) { plan.Add(new Step(sp, true)); decisionTimer = Random.Range(decisionPause.x, decisionPause.y); return; }
         }
@@ -292,11 +297,11 @@ public class PierreBoss : MonoBehaviour, IEnemyBrain, ICornerBurstBrain
         e.BrainPhaseSet(Enemy.BrainPhase.Windup);
         var a = atks[cur.kind];
         float scale = (planPos > 0 || comboRunning) ? comboWindupScale : 1f;
-        tWind = a.impact * a.ft * scale;
+        tWind = a.impact * a.ft * scale * (cur.kind == Kind.Kick ? 0.7f : 1f);
         if (cur.kind == Kind.Tornado || cur.kind == Kind.Overhead) { if (specialSound != null && e.Audio != null) e.Audio.PlayOneShotLeveled(specialSound, specialVolume); }
         else PlayPunchSound();
         tHold = impactHold;
-        tRecFrame = recoverFrameTime * (cur.finisher ? 1.2f : 1f);
+        tRecFrame = recoverFrameTime * (cur.finisher ? 1.2f : 1f) * (cur.kind == Kind.Kick ? 0.7f : 1f);   // kierrepotku nopeammaksi
         curImpact = a.impact; curImpact2 = a.impact2; curFrames = a.frames.Length;
         prevLunge = a.lunge;
     }
@@ -369,7 +374,8 @@ public class PierreBoss : MonoBehaviour, IEnemyBrain, ICornerBurstBrain
         bool last = !second && a.impact2 < 0 || second;
         if (cur.finisher && last || cur.kind == Kind.Kick || cur.kind == Kind.RunPunch || a.wave)
         {
-            bool k = hero.TakeKnockdown(a.damage + (cur.finisher ? finisherBonus : 0), me.x, 4.5f, 5f, e);
+            bool special = a.hitsBack || a.wave;   // tornadopotku ja iskuaalto lennättävät kauas
+            bool k = hero.TakeKnockdown(a.damage + (cur.finisher ? finisherBonus : 0), me.x, special ? 14f : 4.5f, special ? 7f : 5f, e);
             if (k) { HitFx.Freeze(0.1f); CameraFollow.Shake(a.wave ? 0.3f : 0.2f, 0.18f); }
             return;
         }

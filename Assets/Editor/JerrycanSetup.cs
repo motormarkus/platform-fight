@@ -87,4 +87,34 @@ public static class JerrycanSetup
         }
         finally { if (openedHere && scene.IsValid()) EditorSceneManager.CloseScene(scene, true); }
     }
+
+    [MenuItem("Beat em up/Yksittäiset valikot/450. Viemärit: jerrygallonat (Bricktown ja Slidaho)", false, 450)]
+    static void PlaceSewerJerrycans()
+    {
+        if (EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode) { Debug.LogWarning("Beat em up: lopeta pelitila ensin."); return; }
+        var areas = Object.FindObjectsByType<Area>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(a => a.areaName == "Viemäri" || a.areaName == "Viemäri (katu)").ToArray();
+        if (areas.Length == 0) { Debug.LogWarning("Beat em up: viemäreitä ei löytynyt avoimesta scenestä (153 ja 156)."); return; }
+        float[] fx = { 0.07f, 0.14f, 0.23f, 0.31f, 0.38f, 0.43f, 0.47f, 0.5f, 0.53f, 0.57f, 0.62f, 0.69f, 0.77f, 0.86f, 0.93f }, fd = { 0.5f, 0.7f, 0.35f, 0.65f, 0.3f, 0.75f, 0.45f, 0.62f, 0.3f, 0.72f, 0.4f, 0.6f, 0.35f, 0.7f, 0.5f };   // tiheä keskellä (pomon alue): ketjureaktio
+        int n = 0;
+        foreach (var a in areas)
+        {
+            string tag = a.areaName == "Viemäri" ? "Slidahon" : "Bricktownin";
+            string rootName = tag + " viemärin jerrygallonat";
+            foreach (var old in a.gameObject.scene.GetRootGameObjects().Where(g => g.name == rootName).ToArray()) Undo.DestroyObjectImmediate(old);
+            var root = new GameObject(rootName);
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, a.gameObject.scene);
+            Undo.RegisterCreatedObjectUndo(root, rootName);
+            for (int i = 0; i < fx.Length; i++)
+            {
+                var go = new GameObject("Viemärin gallona " + (i + 1));
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, a.gameObject.scene);
+                go.transform.SetParent(root.transform, false);
+                float x = Mathf.Lerp(a.walkMinX, a.walkMaxX, fx[i]);
+                go.transform.position = new Vector3(x, Mathf.Lerp(a.minDepthY + 0.6f, a.MaxDepthAtX(x, a.maxDepthY) - 0.45f, fd[i]), 0f);
+                go.AddComponent<Jerrycan>(); n++;
+            }
+            EditorSceneManager.MarkSceneDirty(a.gameObject.scene);
+        }
+        Debug.Log("Beat em up: viemäreihin lisätty " + n + " jerrygallonaa (" + areas.Length + " viemäriä). Tallenna scene (Ctrl+S). Ajamatta Unityssä.");
+    }
 }

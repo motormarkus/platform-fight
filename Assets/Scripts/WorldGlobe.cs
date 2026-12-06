@@ -58,18 +58,14 @@ public class WorldGlobe : MonoBehaviour
     {
         var kb = Keyboard.current;
         var pad = Gamepad.current;
-        bool padMap = pad != null && pad.selectButton.wasPressedThisFrame;   // ohjaimen kartta-nappi (Select / Back)
-        bool toggle = (kb != null && kb.f8Key.wasPressedThisFrame) || padMap;
+        // kartta aukeaa taukovalikon "Matkusta"-rivistä (OpenFromMenu); F8 on vain editorin testinappi
+        bool toggle = Application.isEditor && kb != null && kb.f8Key.wasPressedThisFrame;
         if (globe == null)
         {
-            if (toggle && (!padMap || (Time.timeScale > 0f && Players.Primary != null)))
-            {
-                if (!TestFree && !Clues.Open(Clues.GlobePass)) { notice = "Maailmanpallo aukeaa, kun Rex antaa lentolipun (vankilan katolla)"; noticeUntil = Time.unscaledTime + 3f; }
-                else Open();
-            }
+            if (toggle) TryOpen();
             return;
         }
-        if (toggle || (kb != null && kb.escapeKey.wasPressedThisFrame) || (pad != null && pad.buttonEast.wasPressedThisFrame)) { Close(); return; }
+        if (toggle || (kb != null && kb.escapeKey.wasPressedThisFrame) || (pad != null && (pad.buttonEast.wasPressedThisFrame || pad.selectButton.wasPressedThisFrame))) { Close(); return; }
 
         float dt = Time.unscaledDeltaTime;
         // lentokonekursori: vasen tatti / ristiohjain liikuttaa konetta ruudulla, kun kone on kohteen päällä, A (alanappi) matkustaa
@@ -286,7 +282,21 @@ public class WorldGlobe : MonoBehaviour
             GUI.color = Color.white; GUI.matrix = old;
         }
         bool padOn = Gamepad.current != null;
-        GUI.Label(new Rect(0, Screen.height - 36f, Screen.width, 30f), padOn ? "Tatti = pyöritä palloa, kunnes kohde on koneen alla   A = matkusta   B / Select = sulje" : "Veto = pyöritä   Klikkaus / Tab = valitse   Enter = matkusta   Esc / F8 = sulje", labelStyle);
+        GUI.Label(new Rect(0, Screen.height - 36f, Screen.width, 30f), padOn ? "Tatti = pyöritä palloa, kunnes kohde on koneen alla   A = matkusta   B = sulje" : "Veto = pyöritä   Klikkaus / Tab = valitse   Enter = matkusta   Esc / F8 = sulje", labelStyle);
+    }
+
+    /// Auki oleva pallo tai juuri suljettu (Esc ei saa samalla avata taukovalikkoa).
+    public static bool IsOpen => instance != null && (instance.globe != null || Time.frameCount <= instance.closedFrame);
+    int closedFrame = -1;
+
+    /// Taukovalikon "Matkusta": avaa maailmanpallon, jos lentolippu on, eikä pelaaja ole pyörän selässä.
+    public static void OpenFromMenu() { if (instance != null) instance.TryOpen(); }
+
+    void TryOpen()
+    {
+        if (!TestFree && !Clues.Open(Clues.GlobePass)) { notice = "Maailmanpallo aukeaa, kun Rex antaa lentolipun (vankilan katolla)"; noticeUntil = Time.unscaledTime + 3f; }
+        else if (Players.All.Exists(q => q != null && q.Riding)) { notice = "Nouse ensin pyörän selästä"; noticeUntil = Time.unscaledTime + 2f; }   // matka pyörän selästä jättäisi pelaajan ajotilaan
+        else Open();
     }
 
     void Open()
@@ -344,7 +354,7 @@ public class WorldGlobe : MonoBehaviour
     {
         if (globe != null) Destroy(globe.gameObject);
         if (cam != null) Destroy(cam.gameObject);
-        globe = null; cam = null; places.Clear();
+        globe = null; cam = null; places.Clear(); closedFrame = Time.frameCount + 1;
         Time.timeScale = prevTimeScale <= 0f ? 1f : prevTimeScale;
     }
 
