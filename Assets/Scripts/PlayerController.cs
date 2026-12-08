@@ -630,6 +630,15 @@ public class PlayerController : MonoBehaviour, IBottleHolder
         }
     }
 
+    /// Kyynärpää maksaa aina staminaa (myös lyöntisarjan jälkeen, jolloin ketjupanssari tekisi muut liikkeet ilmaisiksi); pärinä, piirakkasota ja lauta ovat ilmaisia.
+    bool ElbowPay()
+    {
+        if (Boosted || PieWar.Active || Skating) return true;
+        if (stamina < ElbowStamina) { StaminaEmptyTime = Time.time; return false; }
+        stamina -= ElbowStamina; staminaRest = staminaRegenWait;
+        return true;
+    }
+    const float ElbowStamina = 10f;   // kyynärpää (eteen, eteen + lyönti) kuluttaa staminaa; kombon sisällä ilmainen
     void StartElbow()
     {
         moveHit = false; attackHit = false; elbowQueued = false; spinQueued = false; dashArmedUntil = -9f;
@@ -2068,7 +2077,7 @@ public class PlayerController : MonoBehaviour, IBottleHolder
                     break;
                 }
                 if (Skating && HasSkatePunch && punchPressed) { StartSkatePunch(); break; }   // laudalta omat lyönnit
-                if (punchPressed && Time.time <= dashArmedUntil && HasMoveArt && Bottle.HeldBy(this) == null && carried == null) { StartElbow(); break; }   // eteen, eteen + lyönti: kyynärpää
+                if (punchPressed && Time.time <= dashArmedUntil && HasMoveArt && Bottle.HeldBy(this) == null && carried == null && ElbowPay()) { StartElbow(); break; }   // eteen, eteen + lyönti: kyynärpää
                 if (punchPressed && punchCombo.Length > 0) { StartComboHit(0); break; }
                 if (kickPressed && Time.time <= dashArmedUntil && HasKneeStrikeArt && UseStamina(pushStamina))
                 {
@@ -2136,6 +2145,7 @@ public class PlayerController : MonoBehaviour, IBottleHolder
                         airVel = new Vector2((facingRight ? 1f : -1f) * moveSpeedX * 0.8f, 0f);
                         scissor = true; scissorTime = 0f; scissorHit1 = scissorHit2 = false;
                     }
+                    if (Skating) WearBoard(2f);   // hyppy kuluttaa lautaa
                     Enter(State.Air);
                 }
                 break;
@@ -2297,7 +2307,7 @@ public class PlayerController : MonoBehaviour, IBottleHolder
                 }
                 if (rubySpinQueued && stateTime >= cancelAt) { rubySpinQueued = false; facingRight = spinFaceRight; spinArmedUntil = -9f; if (UseStamina(pushStamina)) { StartRubySpin(true); break; } }
                 if (rubyAxeQueued && stateTime >= cancelAt) { rubyAxeQueued = false; if (UseStamina(pushStamina)) { StartAxeKick(true); break; } }
-                if (elbowQueued && stateTime >= cancelAt) { StartElbow(); break; }
+                if (elbowQueued && stateTime >= cancelAt) { if (ElbowPay()) { StartElbow(); break; } elbowQueued = false; }
                 if (spinQueued && stateTime >= cancelAt) { StartSpinPunch(); break; }
                 if (comboScissorQueued && stateTime >= cancelAt) { comboScissorQueued = false; if (TryComboScissor()) break; }
                 if (backKickQueued && stateTime >= cancelAt) { backKickQueued = false; StartSoloKick(true, facingRight ? 1 : -1); break; }
@@ -2947,6 +2957,8 @@ public class PlayerController : MonoBehaviour, IBottleHolder
                 blockStun -= dt;
                 if (!blockReleasing)
                 {
+                    // alas + suojaus: alasväistö myös suojauksesta (suojaus pidetty jo pohjassa)
+                    if (blockHeld && move.y < -0.5f && duckReady && HasDuck && !Skating && Time.time >= nextDuckTime && Bottle.HeldBy(this) == null && carried == null) { duckReady = false; StartDuck(); break; }
                     // suojaus + lyönti kesken vihun hyökkäyksen/kombon: counter-isku (nopea, katkaisee sarjan)
                     if ((punchPressed || Time.time < counterBufferUntil) && StartCounterIfPossible()) break;
                     // suojasta suoraan puskuun (lyönti tai puskunappi)
@@ -3772,6 +3784,7 @@ public class PlayerController : MonoBehaviour, IBottleHolder
             bool kd = knockdown || drunkKnock || skateHit >= SkateLaunchMinSpeed;
             if (e.TakeHit(damage, me.x, kd))
             {
+                if (skateHit >= SkateLaunchMinSpeed && !e.JustBlocked) WearBoard(4f);   // lauta kuluu osumista
                 if (skateHit >= SkateLaunchMinSpeed && kd && !e.JustBlocked && !IsDrunk) e.Launch(side * SkateLaunchX(e, skateHit), drunkLaunchUp * (0.7f + 0.3f * Mathf.Min(1.6f, skateHit / skateSpeedX)));
                 // merimieskänni: kaatunut vihu lentää ruudun poikki ja kaataa matkalla muita
                 if (IsDrunk && kd && !e.JustBlocked) e.Launch(side * drunkLaunchX * UnityEngine.Random.Range(0.85f, 1.15f) * (knockdown && UnityEngine.Random.value < drunkFarChance ? 1.9f : 1f), drunkLaunchUp);   // kaatava isku (alakoukku) lennättää välillä paljon kauemmas
@@ -3796,6 +3809,19 @@ public class PlayerController : MonoBehaviour, IBottleHolder
                 heavy |= knockdown;
                 HitSpark.Spawn(new Vector3(p.x - side * 0.4f, p.y + 0.8f, 0f), false, Mathf.RoundToInt(-p.y * 100f) + 5);
             }
+        }
+        // nyrkkeilysäkki (Roccon kämppä): heiluu iskusta
+        foreach (var bag in PunchingBag.All.ToArray())
+        {
+            if (bag == null) continue;
+            Vector3 p = bag.transform.position;
+            float dx = Mathf.Sign(p.x - me.x) * Mathf.Max(0f, Mathf.Abs(p.x - me.x) - bag.halfWidth);
+            bool inFront = facingRight ? dx >= -0.3f && dx <= reach + 0.3f : dx <= 0.3f && dx >= -reach - 0.3f;
+            if (!inFront || Mathf.Abs(p.y - me.y) > attackDepth) continue;
+            bag.Hit(p.x >= me.x ? 1f : -1f, damage, knockdown);
+            any = true;
+            heavy |= knockdown;
+            HitSpark.Spawn(new Vector3(p.x - side * 0.4f, p.y + 1.6f, 0f), false, Mathf.RoundToInt(-p.y * 100f) + 5);
         }
         // biljardipöytä: potkut ja lyönnit hajottavat vähitellen
         foreach (var ob in Obstacle.All.ToArray())
@@ -4070,7 +4096,7 @@ public class PlayerController : MonoBehaviour, IBottleHolder
     }
     bool ChainArmorHit(int damage, float attackerX, Enemy attacker)
     {
-        if (invulnTimer > 0f || !ChainArmor || (attacker != null && attacker.CornerBurstOn)) return false;
+        if (invulnTimer > 0f || !ChainArmor || (attacker != null && attacker.InterruptStrike)) return false;
         bool fromRight = attackerX > transform.position.x;
         PlayClip(hurtSounds);
         HitFx.OnHit(false);
@@ -4210,7 +4236,24 @@ public class PlayerController : MonoBehaviour, IBottleHolder
         var b = LooseBoard.FindRideable(transform.position);
         if (b == null) return;
         b.Take();
+        if (BoardCondition.Health <= 0f) { BoardCondition.Health = 40f; GameHUD.Popup(Loc.T("Löytölauta: huonossa kunnossa"), transform.position + new Vector3(0f, 3.2f, 0f), new Color(1f, 0.85f, 0.4f)); }
         Skating = true; skateVel = Vector2.zero; skateClock = 0f; skatePushing = false;
+    }
+
+    /// Rullalauta kuluu; palauttaa true, jos se hajosi (hahmo putoaa laudalta eikä lauta jää maahan).
+    bool WearBoard(float amount)
+    {
+        if (!Skating) return false;
+        BoardCondition.Health -= amount;
+        if (BoardCondition.Health > 0f) return false;
+        BoardCondition.Health = 0f;
+        Skating = false; skatePushing = false; skateVel = Vector2.zero;
+        if (boardProp != null) boardProp.enabled = false;
+        Clues.Remove(ShopCounter.SkateboardId);   // inventaarion lauta häviää
+        PlaySkateOneShot(false, 1.4f);
+        if (CameraFollow.Instance != null) CameraFollow.Shake(0.25f, 0.2f);
+        GameHUD.Popup(Loc.T("Lauta hajosi!"), transform.position + new Vector3(0f, 3.2f, 0f), new Color(1f, 0.5f, 0.3f));
+        return true;
     }
 
     /// Pois laudalta: lauta jää maahan (tai jatkaa matkaa vauhdin mukana).
@@ -4390,7 +4433,7 @@ public class PlayerController : MonoBehaviour, IBottleHolder
             case State.KneeDash: case State.DropKick: case State.SoloKick: case State.BigHook: case State.Special: case State.SkatePunch:
                 if (s != State.SkatePunch && s != State.Ground && s != State.JumpSquat && s != State.Air && s != State.Landing) skateVel *= 0.25f;
                 return;
-            default: Dismount(false); return;
+            default: if (!WearBoard(12f)) Dismount(false); return;   // kaatuminen laudalta: lauta kuluu (tai hajoaa)
         }
     }
 

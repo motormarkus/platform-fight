@@ -18,6 +18,7 @@ public class Dancer : MonoBehaviour
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
+        DancerTip.TryAttach(gameObject);   // lavatanssijat ovat tipattavia
         if (!keepOrder) PlayerController.SortByFrameNumber(sprites);
         sr.flipX = flipX;
         clock = startFrame * frameTime;

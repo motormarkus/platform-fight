@@ -452,6 +452,7 @@ public class Crate : MonoBehaviour
             Vector3 p = e.transform.position;
             if (Mathf.Abs(p.x - me.x) > hitRadiusX || Mathf.Abs(p.y - me.y) > EnemyHitRadiusY) continue;
             if (alreadyHit.Contains(e) || e == thrownBy) continue;
+            if (HasRoll && !breakable && thrownBy == null && e.TryDeflectBarrel(this)) return true;   // Metsuri lyö tynnyrin takaisin pelaajaa kohti
             // isku tulee lentosuunnasta: vihollinen kaatuu samaan suuntaan
             if (e.TakeHit(throwDamage, me.x - Mathf.Sign(vel.x), true)) { any = true; alreadyHit.Add(e); }
         }

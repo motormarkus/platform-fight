@@ -268,11 +268,11 @@ public static partial class BeatEmUpSetup
                 var down = new GameObject("Vegas: katon hissi").AddComponent<Door>();
                 down.transform.SetParent(doorRoot.transform, false); down.transform.position = new Vector3(roofElevX, area.maxDepthY - 0.3f, 0f);
                 down.prompt = "Mene hissillä kasinolle"; down.here = area; down.target = casino; down.spawnPoint = new Vector2(casElevX - 2.6f, casY);
-                down.halfWidth = 1.6f; down.maxDistanceFromWall = 2.4f; down.onGround = true; down.groundHalfDepth = 1.6f;
+                down.halfWidth = 1.2f; down.maxDistanceFromWall = 2.4f; down.onGround = true; down.groundHalfDepth = 1.0f;
                 var up = new GameObject("Vegas: kasinon hissi").AddComponent<Door>();
                 up.transform.SetParent(doorRoot.transform, false); up.transform.position = new Vector3(casElevX, casino.maxDepthY - 0.3f, 0f);
                 up.prompt = "Mene hissillä katolle"; up.here = casino; up.target = area; up.spawnPoint = new Vector2(roofElevX - 2.6f, roofY);
-                up.halfWidth = 1.6f; up.maxDistanceFromWall = 2.4f; up.onGround = true; up.groundHalfDepth = 1.6f;
+                up.halfWidth = 1.2f; up.maxDistanceFromWall = 2.4f; up.onGround = true; up.groundHalfDepth = 1.0f;
             }
             EditorUtility.SetDirty(casino);
 

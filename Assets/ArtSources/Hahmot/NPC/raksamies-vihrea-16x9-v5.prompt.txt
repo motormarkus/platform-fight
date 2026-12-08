@@ -1,0 +1,11 @@
+Generation mode: built-in image_gen
+Edit target: raksamies-vihrea-16x9-v4.png
+
+Final prompt:
+Use case: precise-object-edit.
+Edit target: the supplied construction worker image on green background.
+Make ONE composition-only change: add substantially more empty green space ABOVE the character's helmet. Preserve the existing character's exact identity, neutral closed-mouth expression, average body build, face, hard hat, workwear, colors, pose, proportions, outlines, hand-painted shading, and all details. Do not redesign or restyle him.
+Output remains a wide landscape 16:9 image. Uniformly reduce the entire existing full-body character to about 75 percent of its current displayed height, preserving all proportions and keeping him horizontally centered. Position the helmet top at about 20 percent of the canvas height from the top edge, and the bottom of the boots at about 94 percent of canvas height. Thus the upper one fifth of the canvas must be completely empty green, with roughly 6 percent clear green margin under his boots. The whole body must remain visible.
+For a 1536 by 864 canvas, the top of the helmet should be around y=173 and the lowest boot sole around y=812. Apply these proportional margins to any output resolution. Adding this visibly large uninterrupted band of headroom is the critical requested change.
+Background must remain perfectly flat vivid chroma green #00FF00 edge to edge, including all newly empty areas. No floor line, shadows, gradients, extra people, objects, text, watermarks or panels. The character is merely smaller within the same 16:9 green canvas and placed lower to provide much more headroom. Keep the existing neutral expression: absolutely no smile or smirk.
+

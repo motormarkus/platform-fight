@@ -85,7 +85,7 @@ public static partial class BeatEmUpSetup
                 var d = new GameObject(name).AddComponent<Door>();
                 d.transform.SetParent(doorRoot.transform, false); d.transform.position = new Vector3(x, here.maxDepthY - 0.3f, 0f);
                 d.prompt = prompt; d.here = here; d.target = target; d.spawnPoint = spawn;
-                d.halfWidth = 1.6f; d.maxDistanceFromWall = 2.4f; d.onGround = true; d.groundHalfDepth = 1.6f;
+                d.halfWidth = 1.2f; d.maxDistanceFromWall = 2.4f; d.onGround = true; d.groundHalfDepth = 1.0f;
                 return d;
             }
             Vector2 At(Area a, float x) => new Vector2(x, Mathf.Lerp(a.maxDepthY, a.minDepthY, 0.12f));

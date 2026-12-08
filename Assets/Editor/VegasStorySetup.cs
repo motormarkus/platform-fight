@@ -56,7 +56,7 @@ public static partial class BeatEmUpSetup
             if (lippisTmpl == null) { Info("Lippistä ei löytynyt Thaitownista (malli)."); return; }
             var report = new List<string>();
 
-            float H = 2f * CamHalf, imgW = 5120f / (1844f / H);
+            float H = 2f * CamHalf, imgW = 3840f / (1632f / H);
 
             // ---------------- baari: Violetin kiitos ----------------
             foreach (var old in violet.GetComponents<NpcTalk>()) Object.DestroyImmediate(old);
@@ -154,14 +154,14 @@ public static partial class BeatEmUpSetup
             EditorUtility.SetDirty(yw);
 
             var door = FindDoor("Motelli: ovi " + VegasStoryRoom + " sisään");
-            if (door != null) { door.requiredClue = VegasMotelYard; door.lockedClueText = "Ovi on lukossa. Pihalla on vielä jengiläisiä."; EditorUtility.SetDirty(door); }
+            if (door != null) { door.requiredClue = VegasMotelYard; door.lockedClueText = "Ovi on lukossa. Pihalla on vielä jengiläisiä."; var mk = door.GetComponent<DoorMarker>() ?? door.gameObject.AddComponent<DoorMarker>(); mk.showClue = VegasMotelYard; mk.hideClue = VegasSafeKey; EditorUtility.SetDirty(mk); EditorUtility.SetDirty(door); }
             else report.Add("Huoneen " + VegasStoryRoom + " ovea ei löytynyt (aja 404).");
 
             // ---------------- huone 203 ----------------
             var roomRoot = new GameObject("Huoneen " + VegasStoryRoom + " jengi");
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(roomRoot, scene);
             Undo.RegisterCreatedObjectUndo(roomRoot, "Huoneen jengi");
-            float rppu = 1844f / H, rx0 = room.walkMinX - imgW * 0.05f;   // huoneen kuvan vasen reuna (404: walkMinX = X0 + 5 % kuvasta)
+            float rppu = 1632f / H, rx0 = room.walkMinX - imgW * 0.05f;   // huoneen kuvan vasen reuna (404: walkMinX = X0 + 5 % kuvasta)
             Vector3 RoomSpot(float px, float depth)
             {
                 float x = rx0 + px / rppu;
@@ -170,11 +170,11 @@ public static partial class BeatEmUpSetup
             }
             var inside = new List<Enemy>
             {
-                BuildRegina(regina, roomRoot.transform, "Regina (huone " + VegasStoryRoom + " 1)", RoomSpot(4300f, 0.35f)),
-                Lippis(roomRoot.transform, RoomSpot(5300f, 0.70f)),
-                BuildRegina(regina, roomRoot.transform, "Regina (huone " + VegasStoryRoom + " 2)", RoomSpot(6300f, 0.55f)),
-                Lippis(roomRoot.transform, RoomSpot(7400f, 0.30f)),
-                BuildRegina(regina, roomRoot.transform, "Regina (huone " + VegasStoryRoom + " 3)", RoomSpot(8300f, 0.75f)),
+                BuildRegina(regina, roomRoot.transform, "Regina (huone " + VegasStoryRoom + " 1)", RoomSpot(3000f, 0.35f)),
+                Lippis(roomRoot.transform, RoomSpot(3800f, 0.70f)),
+                BuildRegina(regina, roomRoot.transform, "Regina (huone " + VegasStoryRoom + " 2)", RoomSpot(4700f, 0.55f)),
+                Lippis(roomRoot.transform, RoomSpot(5600f, 0.30f)),
+                BuildRegina(regina, roomRoot.transform, "Regina (huone " + VegasStoryRoom + " 3)", RoomSpot(6500f, 0.75f)),
             };
             foreach (var e in inside) { e.wakeDistance = 30f; e.idleFacing = -1; EditorUtility.SetDirty(e); }
             var rw = roomRoot.AddComponent<ClearWatch>();
@@ -188,7 +188,7 @@ public static partial class BeatEmUpSetup
             // kassakaappi (Assets/Sprites/Props/kassakaappi.png, 6 kuvaa: suljettu -> auki) takaseinän vieressä vaatekaapin ja keittiön välissä (kuvassa px ~4700)
             var safe = new GameObject("Kassakaappi (huone " + VegasStoryRoom + ")").AddComponent<ClueSpot>();
             safe.transform.SetParent(roomRoot.transform, false);
-            float sx = rx0 + 4700f / rppu;
+            float sx = rx0 + 3650f / rppu;
             float sy = room.MaxDepthAtX(sx, room.maxDepthY) - 0.12f;
             safe.transform.position = new Vector3(sx, sy, 0f);
             var safeFrames = ImportSafeFrames(rppu);
@@ -239,7 +239,7 @@ public static partial class BeatEmUpSetup
         var ti = (TextureImporter)AssetImporter.GetAtPath(path);
         if (ti == null) return null;
         ti.textureType = TextureImporterType.Sprite; ti.spriteImportMode = SpriteImportMode.Multiple; ti.alphaIsTransparency = true; ti.mipmapEnabled = false;
-        ti.spritePixelsPerUnit = 410f * roomPpu / 360f;   // rungon korkeus ~410 px -> 360 huoneen kuvan px
+        ti.spritePixelsPerUnit = 410f * roomPpu / 320f;   // rungon korkeus ~410 px -> 320 huoneen kuvan px
         ti.textureCompression = TextureImporterCompression.CompressedHQ; ti.maxTextureSize = 4096;
 #pragma warning disable 618
         var metas = new SpriteMetaData[n];

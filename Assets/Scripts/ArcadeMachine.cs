@@ -17,6 +17,7 @@ public class ArcadeMachine : MonoBehaviour
     public float useHalfWidth = 1.7f, useDepth = 1.9f;
     [Tooltip("Vain ilman koneen kuvaa: ruudun leveys ja korkeus yläpuolella.")]
     public float screenWidth = 3.4f, screenLift = 2.7f;
+    public const int PlayCost = 5;   // yksi peli maksaa 5 mk
     bool near; float msgAt = -9f; string blockedMsg;
     GUIStyle box;
 
@@ -84,6 +85,8 @@ public class ArcadeMachine : MonoBehaviour
         {
             foreach (var b in FindObjectsByType<SalsaBrawl>(FindObjectsSortMode.None))
                 if (b != null && b.Ongoing && b.area == Area.Current) { blockedMsg = "Nyt ei ole aikaa pelata: hallissa on tappelu!"; msgAt = Time.unscaledTime; return; }
+            if (q.money < PlayCost) { blockedMsg = "Ei tarpeeksi rahaa: peli maksaa 5 mk"; msgAt = Time.unscaledTime; return; }
+            q.money -= PlayCost;   // kolikko koneeseen
             blockedMsg = null;
             if (game == Game.Karate) KarateGame.Begin(q); else if (game == Game.Pinball) FlipperGame.Begin(q); else StarShooter.Begin(q);
         }
@@ -102,7 +105,7 @@ public class ArcadeMachine : MonoBehaviour
             box.normal.textColor = Color.white;
         }
         float W = Screen.width, H = Screen.height, w = H * 0.8f, h = H * 0.065f;
-        string txt = msg ? (blockedMsg != null ? Loc.T(blockedMsg) : Loc.T(machineName) + ": " + Loc.T("peli ei ole vielä valmis.")) : "[E]  " + Loc.T("Pelaa") + " " + Loc.T(machineName);
+        string txt = msg ? (blockedMsg != null ? Loc.T(blockedMsg) : Loc.T(machineName) + ": " + Loc.T("peli ei ole vielä valmis.")) : "[E]  " + Loc.T("Pelaa") + " " + Loc.T(machineName) + " (" + PlayCost + " mk)";
         GUI.Box(new Rect((W - w) * 0.5f, H * 0.82f, w, h), txt, box);
     }
 }

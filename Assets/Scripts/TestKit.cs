@@ -7,7 +7,10 @@ using UnityEngine;
 #if UNITY_EDITOR
 public class TestKit : MonoBehaviour
 {
-    const string Pref = "TF_TestKit", MinePref = "TF_TestKitMine";
+    const string Pref = "TF_TestKit", MinePref = "TF_TestKitMine", FlatPref = "TF_TestKitFlat";
+
+    [UnityEditor.MenuItem("Total Fist/Testipaketti: aloita Roccon kämpältä päälle–pois")]
+    static void ToggleFlat() { UnityEditor.EditorPrefs.SetBool(FlatPref, !UnityEditor.EditorPrefs.GetBool(FlatPref, true)); Debug.Log("[TestKit] aloitus Roccon kämpältä " + (UnityEditor.EditorPrefs.GetBool(FlatPref, true) ? "PÄÄLLÄ" : "POIS")); }
 
     [UnityEditor.MenuItem("Total Fist/Testipaketti: aloita Vankilasta päälle–pois")]
     static void ToggleMine() { UnityEditor.EditorPrefs.SetBool(MinePref, !UnityEditor.EditorPrefs.GetBool(MinePref, true)); Debug.Log("[TestKit] aloitus Vankilasta " + (UnityEditor.EditorPrefs.GetBool(MinePref, true) ? "PÄÄLLÄ" : "POIS")); }
@@ -23,7 +26,7 @@ public class TestKit : MonoBehaviour
     }
 
     float until;
-    void Start() { until = Time.unscaledTime + 20f; }
+    void Start() { until = Time.unscaledTime + 1800f; }   // odottaa pelin alkua (otsikkovalikko voi olla auki pitkään; ennen 20 s riitti vain jos valitsi heti)
 
     void Update()
     {
@@ -37,7 +40,14 @@ public class TestKit : MonoBehaviour
             if (!Clues.Has(CaveDarkness.TorchId)) Clues.Add(CaveDarkness.TorchId, CaveDarkness.TorchName, "Soihtu. Sytytä se inventaariosta pimeässä luolassa.", null, false);
             if (!Clues.Has(ShopCounter.MatchesClueId)) Clues.Add(ShopCounter.MatchesClueId, ShopCounter.MatchesName, "Tulitikut. Pidä poimintanappia pohjassa jerrygallonan vieressä.", null, false);
             Debug.Log("[TestKit] taskuun: hodari, lihis, pizza, Bööni, rullalauta, soihtu");
-            if (UnityEditor.EditorPrefs.GetBool(MinePref, true) && FindFirstObjectByType<GameStart>() == null)   // scenen oma Aloituskohta (aloitusvalikot 331/338/420/421) voittaa
+            var flat = UnityEditor.EditorPrefs.GetBool(FlatPref, true) ? Area.Find("Roccon kämppä") : null;
+            if (flat != null && FindFirstObjectByType<GameStart>() == null)   // peli alkaa Roccon kämpän sisältä (nyrkkeilysäkki)
+            {
+                var gs0 = new GameObject("TestKit aloitus: Roccon kämppä").AddComponent<GameStart>();
+                gs0.area = flat; gs0.position = PunchingBag.RoomStart(flat);
+                Debug.Log("[TestKit] aloitus: Roccon kämppä");
+            }
+            else if (UnityEditor.EditorPrefs.GetBool(MinePref, true) && FindFirstObjectByType<GameStart>() == null)   // scenen oma Aloituskohta (aloitusvalikot 331/338/420/421) voittaa
             {
                 var gs = new GameObject("TestKit aloitus: Vankila").AddComponent<GameStart>();   // peli alkaa Kuuasemalta
                 gs.areaName = "Vankila"; gs.sceneName = "Vankila"; gs.position = new Vector2(85004f, -2.2f);   // vankilan sisäpiha, portin luona (valikko 353)
@@ -70,6 +80,7 @@ public class TestKit : MonoBehaviour
             BossPerks.GrantAll();
             if (!had) { var u = UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(sn); if (u != null) while (!u.isDone) yield return null; }
         }
+        yield return Resources.UnloadUnusedAssets();   // ladatut Viidakko/Vegas jättivät ~4 GB kuvamuistia
         Debug.Log("[TestKit] kyvyt: luurankokutsu " + BossPerks.HasSkeletonCall + ", härkä " + BossPerks.HasBull);
         Destroy(gameObject);
     }

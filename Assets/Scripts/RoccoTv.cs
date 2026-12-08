@@ -53,6 +53,20 @@ public class RoccoTv : MonoBehaviour
 #endif
     }
 
+    /// Lähetyksen ohitus: Enter, Esc, E (toimintanappi), hyppy tai Start-nappi (ohjain).
+    static bool SkipPressed()
+    {
+        if (EnterPressed()) return true;
+#if ENABLE_INPUT_SYSTEM
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) return true;
+#else
+        if (Input.GetKeyDown(KeyCode.Escape)) return true;
+#endif
+        foreach (var p in Players.All)
+            if (p != null && (CoopInput.Pick(p.playerIndex) || CoopInput.Jump(p.playerIndex) || CoopInput.StartPressed(p.playerIndex))) return true;
+        return false;
+    }
+
     void Update()
     {
         near = false;
@@ -77,7 +91,7 @@ public class RoccoTv : MonoBehaviour
         SetScripted(true);
         playing = true; t = 0f; fade = 0f;
         yield return null;   // E-painallus ei saa ohittaa heti
-        while (t < length && !EnterPressed())
+        while (t < length && !SkipPressed())
         {
             t += Time.unscaledDeltaTime;
             fade = Mathf.Clamp01(Mathf.Min(t / 0.5f, (length - t) / 0.5f));
@@ -139,9 +153,12 @@ public class RoccoTv : MonoBehaviour
             GUI.Label(rect, s.text, subStyle);
             break;
         }
-        var hint = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.LowerRight, fontSize = Mathf.Max(12, Screen.height / 50) };
-        hint.normal.textColor = new Color(1f, 1f, 1f, 0.6f * fade);
-        GUI.Label(new Rect(0, 0, Screen.width - 16f, Screen.height - 6f), "Enter = ohita", hint);
+        var hint = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.LowerRight, fontSize = Mathf.Max(16, Screen.height / 34), fontStyle = FontStyle.Bold };
+        string skipText = Loc.T("Ohita: Enter, Esc, E tai Start");
+        hint.normal.textColor = new Color(0f, 0f, 0f, fade);
+        GUI.Label(new Rect(2f, 2f, Screen.width - 22f, Screen.height - 10f), skipText, hint);
+        hint.normal.textColor = new Color(1f, 1f, 1f, 0.9f * fade);
+        GUI.Label(new Rect(0, 0, Screen.width - 24f, Screen.height - 12f), skipText, hint);
         GUI.color = Color.white;
     }
 }

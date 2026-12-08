@@ -98,11 +98,11 @@ public static partial class BeatEmUpSetup
                 var toStreet = new GameObject("Vegas: kasinon vasen ovi ulos").AddComponent<Door>();
                 toStreet.transform.SetParent(doorRoot.transform, false); toStreet.transform.position = new Vector3(inX, casino.maxDepthY - 0.3f, 0f);
                 toStreet.prompt = "Mene ulos kadulle"; toStreet.here = casino; toStreet.target = area; toStreet.spawnPoint = new Vector2(outX, outY);
-                toStreet.halfWidth = 1.8f; toStreet.maxDistanceFromWall = 2.4f; toStreet.onGround = true; toStreet.groundHalfDepth = 1.6f;
+                toStreet.halfWidth = 1.2f; toStreet.maxDistanceFromWall = 2.4f; toStreet.onGround = true; toStreet.groundHalfDepth = 1.0f;
                 var toCasino = new GameObject("Vegas: kasinon ulko-ovi sisään").AddComponent<Door>();
                 toCasino.transform.SetParent(doorRoot.transform, false); toCasino.transform.position = new Vector3(outX, area.maxDepthY - 0.3f, 0f);
                 toCasino.prompt = "Mene kasinolle"; toCasino.here = area; toCasino.target = casino; toCasino.spawnPoint = new Vector2(inX, inY);
-                toCasino.halfWidth = 1.8f; toCasino.maxDistanceFromWall = 2.4f; toCasino.onGround = true; toCasino.groundHalfDepth = 1.6f;
+                toCasino.halfWidth = 1.2f; toCasino.maxDistanceFromWall = 2.4f; toCasino.onGround = true; toCasino.groundHalfDepth = 1.0f;
             }
             EditorUtility.SetDirty(area);
 

@@ -117,9 +117,9 @@ public class WorldGlobe : MonoBehaviour
 
         if ((kb != null && kb.tabKey.wasPressedThisFrame) || (pad != null && pad.rightShoulder.wasPressedThisFrame)) { padCursor = false; Select((selected + 1) % places.Count); }
         if (pad != null && pad.leftShoulder.wasPressedThisFrame) { padCursor = false; Select((selected + places.Count - 1) % places.Count); }
-        if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+        if (Time.unscaledTime - openedAt > 0.3f && kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
         { Travel(places[selected]); if (globe == null) return; }
-        if (pad != null && pad.buttonSouth.wasPressedThisFrame)
+        if (Time.unscaledTime - openedAt > 0.3f && pad != null && pad.buttonSouth.wasPressedThisFrame)
         {
             if (!padCursor || hover >= 0) { Travel(places[padCursor ? hover : selected]); if (globe == null) return; }
             else { notice = "Vie kone kohteen päälle"; noticeUntil = Time.unscaledTime + 1.5f; }
@@ -288,6 +288,7 @@ public class WorldGlobe : MonoBehaviour
     /// Auki oleva pallo tai juuri suljettu (Esc ei saa samalla avata taukovalikkoa).
     public static bool IsOpen => instance != null && (instance.globe != null || Time.frameCount <= instance.closedFrame);
     int closedFrame = -1;
+    float openedAt;   // valikon vahvistusnappi ei saa heti matkustaa (muuten pallo sulkeutui samalla painalluksella ja kone lähti Korvatunturille)
 
     /// Taukovalikon "Matkusta": avaa maailmanpallon, jos lentolippu on, eikä pelaaja ole pyörän selässä.
     public static void OpenFromMenu() { if (instance != null) instance.TryOpen(); }
@@ -345,6 +346,7 @@ public class WorldGlobe : MonoBehaviour
         cam.depth = 100f;
         cam.allowHDR = false;
         var al = cgo.GetComponent<AudioListener>(); if (al != null) Destroy(al);
+        openedAt = Time.unscaledTime;
         lat = tLat = 20f; lon = tLon = 20f;
         cursor = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f); padCursor = false; hover = -1; planeAngle = 0f;
         Select(1);

@@ -1403,7 +1403,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
         brain = GetComponent<IEnemyBrain>();
         // uusi rokkimimmi (valikko 73) asetti herätysetäisyydeksi -1 (rauhallinen baarin asiakas): dinerin, peltihallin ja junan rokkimimmit hyökkäävät kuten muut vihut
         if (displayName == "Rokkimimmi" && wakeDistance < 0f && (name.StartsWith("Dinerin") || name.StartsWith("Peltihallin") || name.Contains("(vaunu"))) { wakeDistance = name.Contains("(vaunu") ? 8f : 12f; wakeOnFightRadius = 0f; }
-        if (displayName == "Rokkimimmi") { maxHealth = Mathf.Max(maxHealth, 125); health = maxHealth; }   // rokkimimmin energia 125
+        if (displayName == "Rokkimimmi") { maxHealth = Mathf.Max(maxHealth, 125); health = maxHealth; }
+        if (displayName == "Pierre") { getUpTime = Mathf.Min(getUpTime, 0.7f); knockArtScale = 1.05f; }   // viemärin Pierre: nopeampi ylösnousu, makaava kuva 5 % isompi (oli pystyssä seisovaa pienempi)   // rokkimimmin energia 125
         if (displayName == "Rokkimimmi" && combos != null && combos.Length > 0) { comboChance = Mathf.Max(comboChance, 0.85f); altChance = Mathf.Min(altChance, 0.1f); }   // kombo (JSJPK) useammin: yksittäinen potku ei vie vuoroa
         if (displayName == "Romuukko") { tireRearmTime = Mathf.Min(tireRearmTime, 8f); clinchChance = Mathf.Max(clinchChance, 0.5f); tireThrowChance = 1f; }   // erikoisliikkeet (rengas, karhunpuristus) useammin
         if (displayName == "Romuukko" || displayName == "Horhe")
@@ -1587,6 +1588,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
             var tpThrow = TPV("heitto"); if (tpThrow.Length > 0) { throwSounds = tpThrow; altWindupSounds = tpThrow; }
             var tpTalk = TPV("speak"); if (tpTalk.Length > 0) { tauntSounds = tpTalk; tauntPause = new Vector2(8f, 16f); tauntNoRepeat = true; tauntOnWakeChance = 0.8f; talksWhenCalm = false; ownTauntTimer = true; }
         }
+        if (displayName == "Betty") noEdgeDrop = true;
         if (displayName == "Betty")   // äänet Resources/Sfx/Betty: kipu, iskut (hit + polvipotku), taklaus, kaatuminen, ylösnousu, voitto ja puhe; sama kaikissa sceneissä
         {
             var bt = Resources.LoadAll<AudioClip>("Sfx/Betty");
@@ -1711,6 +1713,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
             var lpTalk = LV("speak"); if (lpTalk.Length > 0) { tauntSounds = lpTalk; tauntPause = new Vector2(6f, 12f); tauntNoRepeat = true; tauntOnWakeChance = 0.6f; talksWhenCalm = true; ownTauntTimer = true; }   // puhuu sekä rauhassa että tapellessa
             var lpUp = LV("nousu"); if (lpUp.Length > 0) getUpVoice = lpUp[0];
         }
+        // pelihallin melu: nämä eivät puhu rauhassa ennen tappelua (vain heränneinä)
+        if (displayName == "Jakuza" || displayName == "Tanya") { talksWhenCalm = false; quietUntilFight = true; }
         if (displayName == "Metsuri")
         {
             appearAfterOthers = true;   // katon pomo tulee vasta, kun muut on voitettu (myös vanhoissa sceneissä)
@@ -3048,6 +3052,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
         moveSpeedX = footMoveSpeedX; moveSpeedY = footMoveSpeedY;
     }
 
+    bool quietUntilFight;   // Jakuza ja Tanya eivät puhu, kun tappelu ei ole käynnissä (vihu ei ole herännyt)
+
     void Enter(State s)
     {
         if (s != State.Airborne) { stairTumble = false; creamSlip = false; }
@@ -3229,6 +3235,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
     /// Soittaa yhden huudon (vain yksi vihu kerrallaan, tauko seuraavaan).
     void SayTaunt()
     {
+        if (quietUntilFight && !awake) return;
         if (tauntSounds == null || tauntSounds.Length == 0 || audioSource == null || Time.time < NextTaunt || !CanSpeakNow()) return;
         var pool = Damaged && damagedTauntSounds != null && damagedTauntSounds.Length > 0 ? damagedTauntSounds : tauntSounds;
         if (!awake && calmTauntSounds != null && calmTauntSounds.Length > 0)   // rauhassa mukana myös vain idleen tarkoitetut repliikit
@@ -3506,9 +3513,14 @@ public class Enemy : MonoBehaviour, IBottleHolder
             return;
         }
 
-        bool inRange = Mathf.Abs(me.x - p.x) <= (grabIntent ? grabRange : attackRange) && Mathf.Abs(me.y - p.y) <= depthTolerance;
+        // ennakko: lataus alkaa hieman ennen lyöntietäisyyttä (pelaaja on tulossa kohti), muuten hero ehtii aina lyödä ensin latauksen aikana
+        float lead = (!grabIntent && NoExternalBrain && attackRank <= 1 && !player.IsDown) ? 0.7f : 0f;
+        bool inRange = Mathf.Abs(me.x - p.x) <= (grabIntent ? grabRange : attackRange + lead) && Mathf.Abs(me.y - p.y) <= depthTolerance;
         // vuoroaan odottavakin lyö, jos pelaaja on tullut viereen (holdGround)
         bool myTurn = attackRank <= 1 || closeTimer > (holdGround ? 0.35f : 0.6f);
+        // pelaaja tulee lyöntietäisyydelle: vihu reagoi nopeasti (jäljellä oleva odotus lyhenee), ei jää tuijottamaan sekunteja
+        if (inRange && !wasInAttackRange && myTurn && NoExternalBrain && !grabIntent) cooldown = Mathf.Min(cooldown, 0.25f);
+        wasInAttackRange = inRange;
         if (inRange && myTurn && cooldown <= 0f && retreatTimer <= 0f && !player.IsDown)
         {
             moving = false;
@@ -3537,6 +3549,26 @@ public class Enemy : MonoBehaviour, IBottleHolder
             Move(step);
         }
         else moving = false;
+    }
+
+    float nextDeflectAt;
+    [Tooltip("Tynnyrin lyönti takaisin (Metsuri): todennäköisyys, että pelaajan heittämä tynnyri lyödään takaisin sen sijaan että se osuu. Vaatii punchesBarrels.")]
+    public float barrelDeflectChance = 0.55f;
+    /// Pelaajan heittämä tynnyri on osumassa: vihu lyö sen takaisin pelaajaa kohti (jos ehtii, ei ole kesken iskun tai kaatumisen ja arpa osuu). True = tynnyri torjuttu, ei vahinkoa.
+    public bool TryDeflectBarrel(Crate c)
+    {
+        if (!punchesBarrels || c == null || IsDead || player == null || Time.time < nextDeflectAt) return false;
+        if (state != State.Idle && state != State.Chase && state != State.Recover && state != State.Block) return false;
+        if (Random.value > barrelDeflectChance) return false;
+        nextDeflectAt = Time.time + 3.5f;
+        float toward = player.transform.position.x >= transform.position.x ? 1f : -1f;
+        facingRight = toward > 0f;
+        SetAttack('-');                 // tavallinen isku
+        punchLanded = true;             // ei osu itse pelaajaan
+        Enter(State.Punch);
+        if (c.Kick(toward, this, barrelDamage, barrelThrowSpeed) && CameraFollow.Instance != null) CameraFollow.Shake(0.1f, 0.12f);
+        Debug.Log("[Metsuri] löi tynnyrin takaisin");
+        return true;
     }
 
     /// Isku osuu tynnyriin: tynnyri lähtee vierimään pelaajaa kohti ja kaataa vihut ja pelaajan tieltään.
@@ -4366,6 +4398,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
     public float BurstLaunchSpeed => displayName == "Warden" ? 15.5f : 9.5f;
     public float BurstLaunchUp => displayName == "Warden" ? 7.5f : 6.5f;
     public bool IsBellying => state == State.Belly;
+    /// Vihun keskeytysisku (vastaisku / vatsatöytäisy / purkaus): menee heron ketjupanssarin läpi, muuten jaksotettu lyöntisarja estäisi sen ikuisesti.
+    public bool InterruptStrike => counterActive || IsBellying || CornerBurstOn;
 
     /// Aivo käynnistää purkauksen itse (ei nurkassa): iskut lennättävät heron sivuun dur sekunnin ajan.
     public void BeginBurstWindow(float dur)
@@ -4560,6 +4594,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
     public Enemy duelFoe;
     [Tooltip("Pysyy omalla kerroksellaan (SiteLevels): ei lähde tikkaille heron perään.")]
     public bool stayOnLevel;
+    [Tooltip("Ei putoa kerroksen reunan yli heitettynä/lyötynä (pysähtyy reunaan): pomotappelu jää omalle kerrokselle.")]
+    public bool noEdgeDrop;
     /// Kaatumassa, maassa tai nousemassa (ei kannata lyödä).
     public bool DownOrRising => state == State.Down || state == State.GetUp || state == State.Airborne || state == State.Dead;
     public float Height => height;
@@ -4587,6 +4623,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
     }
 
     float metsuriBurstCd;
+    bool wasInAttackRange;
     int hitPressure; float hitPressureAt;      // osumia ilman omaa iskua (3 s sisällä): kolmannen jälkeen seuraava isku saa panssarin
     bool counterActive;                       // yleinen vastaisku käynnissä (panssari, lyhyt lataus)
     [Tooltip("Montako osumaa (peräkkäin, alle 0.9 s välein) otetaan ennen kuin vihu lyö takaisin, kun ei olla kombossa.")]
@@ -5147,6 +5184,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
                     if (state == State.Belly) return attackArtScale * 1.05f;
                     if (usingAlt && (state == State.Windup || state == State.Punch || state == State.Recover)) return attackArtScale * 1.07f;   // taklaus 7 % isommaksi (kyyryssä näytti pienemmältä)
                 }
+                if (displayName == "Rekkamies" && usingUppercut && state == State.Windup && body != null && Has(uppercutSprites) && uppercutSprites.Length > 3 && (body.sprite == uppercutSprites[2] || body.sprite == uppercutSprites[3])) return attackArtScale * 1.10f;   // alakoukun kuvat 2 ja 3 ovat pienempiä kuin muut: +10 %
                 return attackArtScale;   // Metsurin vanhat vatsatöytäisykuvat ovat n. 5 % pienempiä kuin uudet taistelukuvat (mitattu saappaista)
             case State.Airborne: case State.Down: case State.Dead: case State.GetUp: case State.Held: case State.Yanked:
                 return knockArtScale;
@@ -5495,7 +5533,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
     Sprite[] AtkSprites => usingCap ? capSprites : usingCapCross ? capCrossSprites : usingDoubleKick ? doubleKickSprites : usingAlt ? altAttackSprites : usingUppercut ? uppercutSprites : usingPunch3 ? punch3Sprites : usingPunch2 ? punch2Sprites : punchSprites;
     int PunchImpact => Mathf.Clamp(usingCap ? capImpactFrame : usingCapCross ? capCrossImpactFrame : usingDoubleKick ? doubleKickImpactFrame : usingAlt ? altImpactFrame : usingUppercut ? uppercutImpactFrame : usingPunch3 ? punch3ImpactFrame : usingPunch2 ? punch2ImpactFrame : punchImpactFrame, 0, AtkSprites.Length - 1);
     float CurrentWindup => (usingCap ? capWindupTime : usingCapCross ? capCrossWindup : usingDoubleKick ? Mathf.Max(0.1f, doubleKickImpactFrame * Mathf.Max(0.01f, doubleKickFrameTime)) : usingAlt ? (altAnimationFrameTime > 0f ? Mathf.Max(0.01f, altImpactFrame * altAnimationFrameTime) : (windupTime + altExtraWindup) * altTimeScale) : usingUppercut ? (ChargedUppercut ? uppercutChargeTime : uppercutWindupTime) : usingPunch3 ? punch3WindupNow : windupTime)
-                           * (comboSeq != null && comboPos > 0 ? comboWindupScale : 1f) * (counterActive ? 0.6f : 1f) * (usingPunch2 && !usingAlt && !usingUppercut && !usingPunch3 ? punch2TimeScale : 1f);
+                           * (comboSeq != null && comboPos > 0 ? comboWindupScale : 1f) * (counterActive ? 0.6f : 1f) * (usingPunch2 && !usingAlt && !usingUppercut && !usingPunch3 ? punch2TimeScale : 1f)
+                           * (NoExternalBrain && !counterActive ? 0.65f : 1f);   // vihut vaarallisempia: lataus lyhyempi (hero ei ehdi aina lyödä ensin)
     [Tooltip("Toisen iskun (S, suora) vedon ja palautuksen aikakerroin; alle 1 = nopeampi.")] public float punch2TimeScale = 1f;
     float CurrentRecover => (usingPunch2 && !usingAlt && !usingUppercut && !usingPunch3 && !usingCap && !usingCapCross && !usingDoubleKick ? punch2TimeScale : 1f) * CurrentRecoverBase;
     float CurrentRecoverBase => usingCap ? capRecoverTime : usingCapCross ? capCrossRecover + CapPickTime : usingDoubleKick ? Mathf.Max(0.1f, (doubleKickSprites.Length - doubleKickImpactFrame) * Mathf.Max(0.01f, doubleKickFrameTime)) : usingAlt ? (altAnimationFrameTime > 0f ? Mathf.Max(0.01f, (altAttackSprites.Length - altImpactFrame) * altAnimationFrameTime) : punchRecoverTime * altTimeScale) : usingUppercut ? uppercutRecoverTime : usingPunch3 ? punch3RecoverTime : punchRecoverTime;

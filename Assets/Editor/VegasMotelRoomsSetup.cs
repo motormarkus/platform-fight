@@ -7,7 +7,7 @@ using UnityEngine;
 
 /// <summary>
 /// Valikko 404: motellin huoneet ovien taakse (ei vastaanottoa). 8 huonetta: alakerta 101–103 (katutason ovet), yläkerta 201–205 (parvekkeen ovet).
-/// Kolme sisustusta vuorotellen (turkoosi, persikka, puupaneeli; kukin 10240x1844 kahtena 5120x1844-palana, Assets/Sprites/Taustat/vegas_motellihuone_*_1/2.png).
+/// Kolme sisustusta vuorotellen (turkoosi, persikka, puupaneeli; kukin 7680x1632 kahtena 3840x1632-palana, Assets/Sprites/Taustat/vegas_motellihuone_*_1/2.png).
 /// Huoneen ovi kuvan vasemmassa reunassa = ovi takaisin ulos (kadulle tai parvekkeelle). Huoneet omina alueinaan x 113000 + i * 400.
 /// Oven kohdat motellikuvassa (10240 leveä, ovet levennetty: Tools/MotelAssets/widen_doors.py). Aja valikko 403 ensin.
 /// </summary>
@@ -36,7 +36,7 @@ public static partial class BeatEmUpSetup
             foreach (var o in scene.GetRootGameObjects().Where(g => g.name == "Motellin huoneet" || g.name == "Motellin huoneiden ovet" || g.name.StartsWith("Alue: Motellihuone ")).ToArray()) Undo.DestroyObjectImmediate(o);
 
             float H = 2f * CamHalf, cy = CamY, top = cy + CamHalf;
-            float ppu = 1844f / H, imgW = 5120f / ppu, W = 1672f / (941f / H), totalW = 2f * imgW;
+            float ppu = 1632f / H, imgW = 3840f / ppu, W = 1672f / (941f / H), totalW = 2f * imgW;
             float mx0 = motel.zoneMinX;
             float MX(float px) => mx0 + px / ppu;
             float streetY = motel.streetMax - 0.3f, balconyY = motel.levelY[1];
@@ -84,7 +84,7 @@ public static partial class BeatEmUpSetup
                 var area = ReuseArea("Alue: " + areaName);
                 UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(area.gameObject, scene);
                 area.areaName = areaName; area.useSidewalk = false;
-                area.maxDepthY = top - 0.58f * H; area.minDepthY = top - 0.985f * H;   // lattia alkaa jalkalistasta (~54 % kuvan korkeudesta)
+                area.maxDepthY = top - 0.62f * H; area.minDepthY = top - 0.985f * H;   // lattia alkaa jalkalistasta (~54 % kuvan korkeudesta)
                 area.walkMinX = X0 + imgW * 0.05f; area.walkMaxX = X0 + totalW - imgW * 0.06f;
                 area.camMinX = X0 + W * 0.5f; area.camMaxX = Mathf.Max(area.camMinX, X0 + totalW - W * 0.5f);
                 area.camSize = CamHalf; area.camRiseY = 0f; area.camOffsetY = 0f; area.backScale = 1f; area.depthLimits = new Vector2[0];
@@ -94,7 +94,7 @@ public static partial class BeatEmUpSetup
                 // ovi: motellin ovi (katu tai parveke) <-> huoneen vasemman reunan ovi (~4,4 % kuvan leveydestä)
                 float outX = MX(px), outY = lv == 0 ? streetY : balconyY;
                 float inX = X0 + totalW * 0.044f, inY = Mathf.Lerp(area.maxDepthY, area.minDepthY, 0.15f);
-                MakeDoor("Motelli: ovi " + no + " sisään", "Mene huoneeseen " + no, street, area, outX, outY, new Vector2(inX + 2.2f, inY), 1.3f, lv == 0 ? 1.0f : 0.6f);
+                MakeDoor("Motelli: ovi " + no + " sisään", no == 203 ? "Mene huoneeseen 203" : "Mene sisään", street, area, outX, outY, new Vector2(inX + 2.2f, inY), 1.3f, lv == 0 ? 1.0f : 0.6f);
                 MakeDoor("Motelli: huoneen " + no + " ovi ulos", lv == 0 ? "Mene ulos kadulle" : "Mene ulos parvekkeelle", area, street, inX, area.maxDepthY - 0.3f,
                          new Vector2(outX, lv == 0 ? motel.streetMax - 0.6f : balconyY - 0.05f), 1.8f, 1.6f);
             }
@@ -113,6 +113,14 @@ public static partial class BeatEmUpSetup
     {
         batch = true;
         try { Step("404 motellin huoneet", AddVegasMotelRooms); }
+        finally { batch = false; }
+    }
+
+    /// <summary>Motellin huoneet (404) ja Vegasin juoni (436) peräkkäin: huoneet uusiksi, sitten kassakaappi, jengi ja nuoli.</summary>
+    public static void RunVegasMotelRoomsStoryBatch()
+    {
+        batch = true;
+        try { Step("404 motellin huoneet", AddVegasMotelRooms); Step("436 Vegasin juoni", AddVegasStory); }
         finally { batch = false; }
     }
 }

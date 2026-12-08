@@ -211,7 +211,7 @@ public class SiteLevels : MonoBehaviour
         int lv = LevelOf(p.y);
         var hero = en.Hero;
         bool inSite = siteMaxX <= siteMinX || (p.x >= siteMinX && p.x <= siteMaxX);
-        if (lv > 0 && !free && OverDropEdge(lv, p.x))   // lyöty/heitetty laatan pään yli: putoaa kadulle
+        if (lv > 0 && !free && !en.noEdgeDrop && OverDropEdge(lv, p.x))   // lyöty/heitetty laatan pään yli: putoaa kadulle
         {
             float ny = LandY(0, p.y); en.DropToLevel(ny, FallDamage(p.y - ny));
             return;

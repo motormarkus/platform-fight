@@ -1,0 +1,2093 @@
+fileFormatVersion: 2
+guid: e73ece28b47ded74aa1e08075da2fc88
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4295746178332631317
+    second: sakki_sheet_0
+  - first:
+      213: -2951360394151127681
+    second: sakki_sheet_1
+  - first:
+      213: 8399932932686928065
+    second: sakki_sheet_2
+  - first:
+      213: -5063422473055390589
+    second: sakki_sheet_3
+  - first:
+      213: -470435932235624597
+    second: sakki_sheet_4
+  - first:
+      213: -1202370623365137731
+    second: sakki_sheet_5
+  - first:
+      213: 7550941448409307815
+    second: sakki_sheet_6
+  - first:
+      213: 6801028651164582701
+    second: sakki_sheet_7
+  - first:
+      213: 5569558694678363349
+    second: sakki_sheet_8
+  - first:
+      213: 1552461561256636519
+    second: sakki_sheet_9
+  - first:
+      213: -8752112963060722809
+    second: sakki_sheet_10
+  - first:
+      213: 7206866502507554044
+    second: sakki_sheet_11
+  - first:
+      213: 6806248715085516889
+    second: sakki_sheet_12
+  - first:
+      213: 7096121195431292668
+    second: sakki_sheet_13
+  - first:
+      213: 8873403373199357444
+    second: sakki_sheet_14
+  - first:
+      213: 2274818593362246736
+    second: sakki_sheet_15
+  - first:
+      213: -1559893302205369117
+    second: sakki_sheet_16
+  - first:
+      213: -3492585783953806352
+    second: sakki_sheet_17
+  - first:
+      213: -7887589933926236989
+    second: sakki_sheet_18
+  - first:
+      213: 782622106821412165
+    second: sakki_sheet_19
+  - first:
+      213: -4752276994484238968
+    second: sakki_sheet_20
+  - first:
+      213: 7366318419674362078
+    second: sakki_sheet_21
+  - first:
+      213: 171428955542115217
+    second: sakki_sheet_22
+  - first:
+      213: 5521098229180532985
+    second: sakki_sheet_23
+  - first:
+      213: -7253071088096131520
+    second: sakki_sheet_24
+  - first:
+      213: 6978574847875522178
+    second: sakki_sheet_25
+  - first:
+      213: 3927523264493377977
+    second: sakki_sheet_26
+  - first:
+      213: 7945202270673816980
+    second: sakki_sheet_27
+  - first:
+      213: 6074928120278412344
+    second: sakki_sheet_28
+  - first:
+      213: 7573015759314598905
+    second: sakki_sheet_29
+  - first:
+      213: 2051027665591408360
+    second: sakki_sheet_30
+  - first:
+      213: 1297128509109212184
+    second: sakki_sheet_31
+  - first:
+      213: -2395416161525866459
+    second: sakki_sheet_32
+  - first:
+      213: -7450380779436205371
+    second: sakki_sheet_33
+  - first:
+      213: 3537120935925326658
+    second: sakki_sheet_34
+  - first:
+      213: -3141039569775049907
+    second: sakki_sheet_35
+  - first:
+      213: 4440505907823555279
+    second: sakki_sheet_36
+  - first:
+      213: 6638702780225818618
+    second: sakki_sheet_37
+  - first:
+      213: 17866507240364805
+    second: sakki_sheet_38
+  - first:
+      213: -7045337105713690124
+    second: sakki_sheet_39
+  - first:
+      213: 8471514315780323954
+    second: sakki_sheet_40
+  - first:
+      213: -2951369157252456186
+    second: sakki_sheet_41
+  - first:
+      213: 1614856745861637110
+    second: sakki_sheet_42
+  - first:
+      213: -6243944480498052932
+    second: sakki_sheet_43
+  - first:
+      213: -1173569346191310615
+    second: sakki_sheet_44
+  - first:
+      213: -1044223399110721198
+    second: sakki_sheet_45
+  - first:
+      213: -4013542692150316403
+    second: sakki_sheet_46
+  - first:
+      213: 7130303683344094059
+    second: sakki_sheet_47
+  - first:
+      213: -7740410701663289213
+    second: sakki_sheet_48
+  - first:
+      213: 4709780177464479638
+    second: sakki_sheet_49
+  - first:
+      213: -3719393963991035093
+    second: sakki_sheet_50
+  - first:
+      213: -476984164370556578
+    second: sakki_sheet_51
+  - first:
+      213: 6758873768659745026
+    second: sakki_sheet_52
+  - first:
+      213: -5889165204608615346
+    second: sakki_sheet_53
+  - first:
+      213: -8362468942875178499
+    second: sakki_sheet_54
+  - first:
+      213: 6615033051339608180
+    second: sakki_sheet_55
+  - first:
+      213: 8605792338880576058
+    second: sakki_sheet_56
+  - first:
+      213: -5422874769426242293
+    second: sakki_sheet_57
+  - first:
+      213: 7519882021454476061
+    second: sakki_sheet_58
+  - first:
+      213: -8882982572510748622
+    second: sakki_sheet_59
+  - first:
+      213: -8273211140903200827
+    second: sakki_sheet_60
+  - first:
+      213: 497548589726706054
+    second: sakki_sheet_61
+  - first:
+      213: -2327379102841087225
+    second: sakki_sheet_62
+  - first:
+      213: 6909965704021557031
+    second: sakki_sheet_63
+  - first:
+      213: -5148945118419749924
+    second: sakki_sheet_64
+  - first:
+      213: -5088517918156958770
+    second: sakki_sheet_65
+  - first:
+      213: 7199575335675609465
+    second: sakki_sheet_66
+  - first:
+      213: 5877984663186479646
+    second: sakki_sheet_67
+  - first:
+      213: 5779476371395528830
+    second: sakki_sheet_68
+  - first:
+      213: 5900389009016299585
+    second: sakki_sheet_69
+  - first:
+      213: -1967395396729553912
+    second: sakki_sheet_70
+  - first:
+      213: -3307875967184808751
+    second: sakki_sheet_71
+  - first:
+      213: 8651183641609336955
+    second: sakki_sheet_72
+  - first:
+      213: 886544472306669963
+    second: sakki_sheet_73
+  - first:
+      213: -6050196723525792199
+    second: sakki_sheet_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sakki_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 143
+        width: 340
+        height: 881
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51122cca36e8d9b30800000000000000
+      internalID: 4295746178332631317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 0
+        width: 739
+        height: 1008
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f751776cb59aa07d0800000000000000
+      internalID: -2951360394151127681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 871
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c8d8ed5f7e829470800000000000000
+      internalID: 8399932932686928065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 505
+        width: 441
+        height: 501
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 384bdc1861c1bb9b0800000000000000
+      internalID: -5063422473055390589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 801
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6f0489130da879f0800000000000000
+      internalID: -470435932235624597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 831
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbab4f9d942505fe0800000000000000
+      internalID: -1202370623365137731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 833
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aad530ad355ac860800000000000000
+      internalID: 7550941448409307815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 823
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d234beb568b126e50800000000000000
+      internalID: 6801028651164582701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 823
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dcfdffbf1c0b4d40800000000000000
+      internalID: 5569558694678363349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 783
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 760762e80937b8510800000000000000
+      internalID: 1552461561256636519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 783
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7839caa71af3a8680800000000000000
+      internalID: -8752112963060722809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 797
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf4ef9186eee30460800000000000000
+      internalID: 7206866502507554044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 793
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95091a33527a47e50800000000000000
+      internalID: 6806248715085516889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 791
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfe6dc061ac7a7260800000000000000
+      internalID: 7096121195431292668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 777
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 406fc48ca59a42b70800000000000000
+      internalID: 8873403373199357444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 765
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c7fc94577c19f10800000000000000
+      internalID: 2274818593362246736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 718
+        width: 29
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4b98a6e452a5ae0800000000000000
+      internalID: -1559893302205369117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 759
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fbaad7ebb7d78fc0800000000000000
+      internalID: -3492585783953806352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 725
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cc316eceb6a98290800000000000000
+      internalID: -7887589933926236989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 635
+        width: 41
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 545457ed8ae6cda00800000000000000
+      internalID: 782622106821412165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 695
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885818d80458c0eb0800000000000000
+      internalID: -4752276994484238968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 663
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed07b13039b6a3660800000000000000
+      internalID: 7366318419674362078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 659
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193dd4f0ab9016200800000000000000
+      internalID: 171428955542115217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_23
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 647
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f808506691ee9c40800000000000000
+      internalID: 5521098229180532985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_24
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 630
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 046cf57164ae75b90800000000000000
+      internalID: -7253071088096131520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_25
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 629
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e981e99d0e8d060800000000000000
+      internalID: 6978574847875522178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_26
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 629
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b9d533a99d518630800000000000000
+      internalID: 3927523264493377977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_27
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 593
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49dc324ae57034e60800000000000000
+      internalID: 7945202270673816980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_28
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 597
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ce93560fa7e4450800000000000000
+      internalID: 6074928120278412344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_29
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 597
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fbb164a5b1c81960800000000000000
+      internalID: 7573015759314598905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_30
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 595
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e613188bc6b67c10800000000000000
+      internalID: 2051027665591408360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_31
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 582
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8149c7da183500210800000000000000
+      internalID: 1297128509109212184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_32
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 551
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 520650b41b5c1ced0800000000000000
+      internalID: -2395416161525866459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_33
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 549
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ca9e48a72eea9890800000000000000
+      internalID: -7450380779436205371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_34
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 547
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2432d6130c0661130800000000000000
+      internalID: 3537120935925326658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_35
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 13
+        width: 180
+        height: 481
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d43cc1a3729c864d0800000000000000
+      internalID: -3141039569775049907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_36
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 461
+        width: 53
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc2b8daa898df9d30800000000000000
+      internalID: 4440505907823555279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_37
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 14
+        width: 231
+        height: 484
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff02c85109612c50800000000000000
+      internalID: 6638702780225818618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_38
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 13
+        width: 185
+        height: 483
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50b50716e797f3000800000000000000
+      internalID: 17866507240364805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_39
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 402
+        width: 35
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f98e0bea3fe93e90800000000000000
+      internalID: -7045337105713690124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_40
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 277
+        width: 53
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27af8bdd26dd09570800000000000000
+      internalID: 8471514315780323954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_41
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 400
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6016ce47361aa07d0800000000000000
+      internalID: -2951369157252456186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_42
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 373
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f3e93c87af196610800000000000000
+      internalID: 1614856745861637110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_43
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 366
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb017aaa39d0959a0800000000000000
+      internalID: -6243944480498052932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_44
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 367
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e0caf0c5e4a6bfe0800000000000000
+      internalID: -1173569346191310615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_45
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 350
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 251caddd95c2281f0800000000000000
+      internalID: -1044223399110721198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_46
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 327
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82f387af280d48c0800000000000000
+      internalID: -4013542692150316403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_47
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 339
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63526a0c6de3f260800000000000000
+      internalID: 7130303683344094059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_48
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 297
+        width: 9
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3804abf2a79849490800000000000000
+      internalID: -7740410701663289213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_49
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 307
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f42ff2e108c5140800000000000000
+      internalID: 4709780177464479638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_50
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 285
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b23159c55ee026cc0800000000000000
+      internalID: -3719393963991035093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_51
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 221
+        width: 37
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59d43ffd696169f0800000000000000
+      internalID: -476984164370556578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_52
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 277
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2097baee1e75ccd50800000000000000
+      internalID: 6758873768659745026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_53
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 0
+        width: 105
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4c76b3d27b754ea0800000000000000
+      internalID: -5889165204608615346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_54
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 75
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df940be7dca82fb80800000000000000
+      internalID: -8362468942875178499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_55
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 49
+        width: 17
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 470d09223815dcb50800000000000000
+      internalID: 6615033051339608180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_56
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 114
+        width: 21
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3a31c9698aed6770800000000000000
+      internalID: 8605792338880576058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_57
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 69
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b05abeaf0241eb4b0800000000000000
+      internalID: -5422874769426242293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_58
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 143
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13f3a14bdcfb5860800000000000000
+      internalID: 7519882021454476061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_59
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 179
+        width: 57
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 230e2831a6e49b480800000000000000
+      internalID: -8882982572510748622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_60
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 47
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c719aafc46af2d80800000000000000
+      internalID: -8273211140903200827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_61
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 47
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68928256ec5a7e600800000000000000
+      internalID: 497548589726706054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_62
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 73
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b5d75790d73bfd0800000000000000
+      internalID: -2327379102841087225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_63
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 39
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72f365e723125ef50800000000000000
+      internalID: 6909965704021557031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_64
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 141
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd3fb90f1b54b88b0800000000000000
+      internalID: -5148945118419749924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_65
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 175
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec35b0fd9e3f169b0800000000000000
+      internalID: -5088517918156958770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_66
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 47
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971cb907f970ae360800000000000000
+      internalID: 7199575335675609465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_67
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 93
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a9c6488ebc29150800000000000000
+      internalID: 5877984663186479646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_68
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 175
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e784bc88323d43050800000000000000
+      internalID: 5779476371395528830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_69
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 38
+        width: 117
+        height: 236
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1402907ca8462e150800000000000000
+      internalID: 5900389009016299585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_70
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 71
+        width: 33
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80c32357f4862b4e0800000000000000
+      internalID: -1967395396729553912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_71
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 103
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4d5ee65501812d0800000000000000
+      internalID: -3307875967184808751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_72
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 15
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b787bc4afad2f0870800000000000000
+      internalID: 8651183641609336955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_73
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 16
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b89dc6d1083ad4c00800000000000000
+      internalID: 886544472306669963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakki_sheet_74
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 15
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93e4301a222690ca0800000000000000
+      internalID: -6050196723525792199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sakki_sheet_0: 4295746178332631317
+      sakki_sheet_1: -2951360394151127681
+      sakki_sheet_10: -8752112963060722809
+      sakki_sheet_11: 7206866502507554044
+      sakki_sheet_12: 6806248715085516889
+      sakki_sheet_13: 7096121195431292668
+      sakki_sheet_14: 8873403373199357444
+      sakki_sheet_15: 2274818593362246736
+      sakki_sheet_16: -1559893302205369117
+      sakki_sheet_17: -3492585783953806352
+      sakki_sheet_18: -7887589933926236989
+      sakki_sheet_19: 782622106821412165
+      sakki_sheet_2: 8399932932686928065
+      sakki_sheet_20: -4752276994484238968
+      sakki_sheet_21: 7366318419674362078
+      sakki_sheet_22: 171428955542115217
+      sakki_sheet_23: 5521098229180532985
+      sakki_sheet_24: -7253071088096131520
+      sakki_sheet_25: 6978574847875522178
+      sakki_sheet_26: 3927523264493377977
+      sakki_sheet_27: 7945202270673816980
+      sakki_sheet_28: 6074928120278412344
+      sakki_sheet_29: 7573015759314598905
+      sakki_sheet_3: -5063422473055390589
+      sakki_sheet_30: 2051027665591408360
+      sakki_sheet_31: 1297128509109212184
+      sakki_sheet_32: -2395416161525866459
+      sakki_sheet_33: -7450380779436205371
+      sakki_sheet_34: 3537120935925326658
+      sakki_sheet_35: -3141039569775049907
+      sakki_sheet_36: 4440505907823555279
+      sakki_sheet_37: 6638702780225818618
+      sakki_sheet_38: 17866507240364805
+      sakki_sheet_39: -7045337105713690124
+      sakki_sheet_4: -470435932235624597
+      sakki_sheet_40: 8471514315780323954
+      sakki_sheet_41: -2951369157252456186
+      sakki_sheet_42: 1614856745861637110
+      sakki_sheet_43: -6243944480498052932
+      sakki_sheet_44: -1173569346191310615
+      sakki_sheet_45: -1044223399110721198
+      sakki_sheet_46: -4013542692150316403
+      sakki_sheet_47: 7130303683344094059
+      sakki_sheet_48: -7740410701663289213
+      sakki_sheet_49: 4709780177464479638
+      sakki_sheet_5: -1202370623365137731
+      sakki_sheet_50: -3719393963991035093
+      sakki_sheet_51: -476984164370556578
+      sakki_sheet_52: 6758873768659745026
+      sakki_sheet_53: -5889165204608615346
+      sakki_sheet_54: -8362468942875178499
+      sakki_sheet_55: 6615033051339608180
+      sakki_sheet_56: 8605792338880576058
+      sakki_sheet_57: -5422874769426242293
+      sakki_sheet_58: 7519882021454476061
+      sakki_sheet_59: -8882982572510748622
+      sakki_sheet_6: 7550941448409307815
+      sakki_sheet_60: -8273211140903200827
+      sakki_sheet_61: 497548589726706054
+      sakki_sheet_62: -2327379102841087225
+      sakki_sheet_63: 6909965704021557031
+      sakki_sheet_64: -5148945118419749924
+      sakki_sheet_65: -5088517918156958770
+      sakki_sheet_66: 7199575335675609465
+      sakki_sheet_67: 5877984663186479646
+      sakki_sheet_68: 5779476371395528830
+      sakki_sheet_69: 5900389009016299585
+      sakki_sheet_7: 6801028651164582701
+      sakki_sheet_70: -1967395396729553912
+      sakki_sheet_71: -3307875967184808751
+      sakki_sheet_72: 8651183641609336955
+      sakki_sheet_73: 886544472306669963
+      sakki_sheet_74: -6050196723525792199
+      sakki_sheet_8: 5569558694678363349
+      sakki_sheet_9: 1552461561256636519
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -38,6 +38,15 @@ public static class Loc
     static readonly Dictionary<string, string> En = new Dictionary<string, string>
     {
         { "Suutele Auroraa", "Kiss Aurora" },
+        // Työmaaukko (katujen kävelijä)
+        { "Nää sekopäät ryöstelee ja riehuu täällä ihan vapaasti. Minkä takia täsä vielä verojakin maksetaan.", "These lunatics rob and rampage around here totally unchecked. Why are we even paying taxes?" },
+        { "On tämä saatana työmaa.", "This damn place is one hell of a construction site." },
+        // Nainen (katujen kävelijä)
+        { "Mul on uudet ripset, eiks oo kauniit?", "I got new lashes, aren't they pretty?" }, { "Voi kiitos, hihihi.", "Oh, thank you, hehehe." }, { "Haista paska sitten.", "Well, piss off then." },
+        { "Pysytään positiivisena.", "Let's stay positive." }, { "Looking good.", "Looking good." }, { "Täytyy mennä... moi!", "Gotta go... bye!" }, { "Kauhee kiire himaan.", "I'm in such a rush to get home." },
+        { "Kyllä", "Yes" }, { "No ei ees huomaa", "Can't even tell" },
+        { "Vittu onneksi on perjantai, lähen samperiin bisselle.", "Damn, thank God it's Friday. I'm off to the bar for a beer." },
+        { "Se o vähä komssii komssaa tää homma nyt.", "This whole thing is kind of so-so right now." },
         // Vegasin juoni (valikko 436)
         { "Puhu Violetille", "Talk to Violet" }, { "Puhu Candille", "Talk to Candi" }, { "Selvä", "OK" }, { "Seuraava", "Next" },
         { "{hero}! Sinä teit sen! Siskoni on turvassa, ja Donin suunnitelma meni myttyyn.", "{hero}! You did it! My sister is safe, and Don's plan fell apart." },

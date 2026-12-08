@@ -1,0 +1,17 @@
+Generation mode: built-in image_gen
+Edit target: raksamies-vihrea-16x9-v2.png
+Primary style reference: Assets/Sprites/Myyjat/pablo_idle_00.png
+Secondary style reference: Assets/Resources/Sini/idle_00.png
+
+Final prompt:
+Use case: style-transfer.
+Asset type: ONE construction worker NPC illustration for the existing 2D game represented by the reference sprites.
+Input images: Image 1 is the EDIT TARGET, the overly realistic construction worker on a green widescreen canvas. Image 2 is Pablo, an existing male shopkeeper NPC: PRIMARY STYLE REFERENCE. Image 3 is Sini, an existing female NPC: SECONDARY STYLE REFERENCE. Images 2 and 3 supply drawing style only; do not copy their identities, clothing, or backgrounds into the output.
+Primary request: Completely redraw the construction worker in the same clearly illustrated cartoon game-sprite style as Pablo and Sini. The previous rendering is too realistic. Closely match the style of the actual supplied existing game sprites, particularly Pablo.
+Style to match: Clean strong dark outlines surrounding the silhouette and describing clothing folds, simplified drawn face, hand-drawn cartoon facial proportions, warm flat skin colors, large solid color areas, restrained cel shading using only 2 or 3 distinct tones per material, few broad stylized folds. Smooth clean fabric. Ordinary readable game NPC silhouette, slightly stylized adult proportions. The result should look like it was drawn by the same artist as Pablo and Sini and belong beside them in a side-scrolling game. Keep the rendering deliberately simple, with the amount of detail appropriate to their roughly 300-pixel-high sprites. Do not make a high-detail concept painting.
+Character: Ordinary average-build male construction worker in his 40s, normal shoulders and arms, regular waist and legs, relaxed approachable expression. Yellow hard hat, orange safety vest with gray reflective stripes over a plain dark T-shirt, navy work trousers with knee patches, simple brown work belt with one small pouch, brown safety boots. No exaggerated muscles. Relaxed standing pose with hands down, body and face angled slightly toward screen right. Full body from helmet to both boot soles.
+Canvas/composition: Landscape 16:9 widescreen canvas. Exactly ONE character centered, taking about 82 percent of canvas height, generous empty green space left and right and a clear margin above helmet and under boots. Keep the body undistorted.
+Background: Perfect flat vivid chroma green #00FF00 edge to edge, including between arms and torso and under boots. No scenery, floor, horizon, cast shadow, gradient, green spill, transparent checkerboard, or black background.
+Avoid: Photorealism, semi-realistic painted skin, pores, hair-by-hair rendering, arm hair texture, veins, scuffs and scratches, grunge, dirt patterns, fabric grain, painterly brush texture, detailed muscles, glossy 3D shading, volumetric realism. No extra characters, duplicated poses, sprite sheet, panels, text, watermark, or logos.
+Invariants: Preserve the idea of a normal construction worker, the full-body relaxed stance facing right, the bright green background, and 16:9 landscape framing. CHANGE the art style decisively to match the supplied existing game NPC sprites.
+

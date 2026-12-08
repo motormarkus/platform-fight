@@ -8,9 +8,9 @@ using UnityEngine;
 /// Ovien välissä on myöhemmin käytävä (kuvat tulossa): silloin katu-ovi vie käytävään ja käytävän pää kämppään.</summary>
 public static partial class BeatEmUpSetup
 {
-    const float RoccoFlatX0 = 59000f, RoccoFlatFloorPx = 715f, RoccoFlatZoom = 0.78f;   // pääsceneen (Bricktown 40000–60000), sama kuvasuhde kuin Sinin kämpällä
-    const float RoccoFlatDoorPx = 2804f, RoccoStreetDoorX = 0.35f, RoccoCorrX0 = 59200f, RoccoCorrFloorPx = 738f, RoccoCorrDoorPx = 277f, RoccoElevatorPx = 4586f, RoccoTvPx = 952f, RoccoLaundryX0 = 59400f, RoccoLaundryFloorPx = 715f, RoccoLaundryElevPx = 702f, RoccoLaundryDoorPx = 2945f, RoccoLobbyX0 = 59600f, RoccoLobbyFloorPx = 735f, RoccoLobbyStreetPx = 182f, RoccoLobbyGreenPx = 1314f, RoccoLobbyElevPx = 2090f;   // käytävä: oven 313 ja hissin kohdat kuvassa (px)                       // kämpän ulko-ovi (kuvan px) ja katuoven x
-    static readonly Vector2[] RoccoFlatWindowsPx = { new Vector2(611f, 328f), new Vector2(2600f + 1300f, 330f), new Vector2(2600f + 2480f, 300f) };   // läpinäkyvien ikkunoiden keskikohdat koko kämpän kuvassa (px; vasen kuva ensin: makuuhuoneen ikkuna, sitten aloituskuvan kaksi)
+    const float RoccoFlatX0 = 59000f, RoccoFlatFloorPx = 695f, RoccoFlatZoom = 0.78f;   // pääsceneen (Bricktown 40000–60000), sama kuvasuhde kuin Sinin kämpällä
+    const float RoccoFlatDoorPx = 2155f, RoccoStreetDoorX = 0.35f, RoccoCorrX0 = 59200f, RoccoCorrFloorPx = 712f, RoccoCorrDoorPx = 213f, RoccoElevatorPx = 3530f, RoccoTvPx = 732f, RoccoLaundryX0 = 59400f, RoccoLaundryFloorPx = 715f, RoccoLaundryElevPx = 702f, RoccoLaundryDoorPx = 2945f, RoccoLobbyX0 = 59600f, RoccoLobbyFloorPx = 715f, RoccoLobbyStreetPx = 140f, RoccoLobbyGreenPx = 1015f, RoccoLobbyElevPx = 1615f;   // käytävä: oven 313 ja hissin kohdat kuvassa (px)                       // kämpän ulko-ovi (kuvan px) ja katuoven x
+    static readonly Vector2[] RoccoFlatWindowsPx = { new Vector2(470f, 392f), new Vector2(2000f + 1000f, 392f), new Vector2(2000f + 1945f, 390f) };   // läpinäkyvien ikkunoiden keskikohdat koko kämpän kuvassa (px; vasen kuva ensin: makuuhuoneen ikkuna, sitten aloituskuvan kaksi)
 
     [MenuItem("Beat em up/341. Roccon kämppä + 3. kerroksen käytävä (pelin aloitusovi kadulla)", false, 341)]
     public static void CreateRoccoFlat()
@@ -29,15 +29,20 @@ public static partial class BeatEmUpSetup
         float camS = CamHalf * RoccoFlatZoom;
         float imgW = 2600f / ppu, hU = 1000f / ppu, halfW = camS * 16f / 9f;
         float top = CamY - camS + hU;
+        // kämpän uudet kuvat ovat 2000 x 908 (käytävä ja aula 2600 x 1000): kämpälle oma mittakaava, jotta kuva täyttää kameran korkeuden
+        const float FlatW = 2000f, FlatH = 908f;
+        float fppu = FlatH / (2f * CamHalf) / ArcadeScale / RoccoFlatZoom, fimgW = FlatW / fppu;
+        float FX(float px) => RoccoFlatX0 + px / fppu;
+        float FY(float row) => top - row / fppu;
         float X(float px) => RoccoFlatX0 + px / ppu;
         float Y(float row) => top - row / ppu;
-        Sprite Import(string path)
+        Sprite Import(string path, float pxPerUnit = -1f)
         {
             var ti = AssetImporter.GetAtPath(path) as TextureImporter;
             if (ti == null) { AssetDatabase.ImportAsset(path); ti = AssetImporter.GetAtPath(path) as TextureImporter; }
             if (ti == null) return null;
             ti.textureType = TextureImporterType.Sprite; ti.spriteImportMode = SpriteImportMode.Single;
-            ti.spritePixelsPerUnit = ppu; ti.filterMode = FilterMode.Bilinear;
+            ti.spritePixelsPerUnit = pxPerUnit > 0f ? pxPerUnit : ppu; ti.filterMode = FilterMode.Bilinear;
             ti.textureCompression = TextureImporterCompression.Uncompressed; ti.maxTextureSize = 4096;
             ti.mipmapEnabled = false; ti.alphaIsTransparency = true; ti.SaveAndReimport();   // ikkunalasit ovat läpinäkyviä
             return AssetDatabase.LoadAssetAtPath<Sprite>(path);
@@ -49,28 +54,28 @@ public static partial class BeatEmUpSetup
         var area = ReuseArea("Alue: Roccon kämppä");
         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(area.gameObject, scene);
         area.areaName = "Roccon kämppä";
-        float totalW = 2f * imgW;
+        float totalW = 2f * fimgW;
         for (int i = 0; i < files.Length; i++)
         {
-            var spr = Import(T + files[i] + ".png");
+            var spr = Import(T + files[i] + ".png", fppu);
             if (spr == null) continue;
             var bg = new GameObject(files[i]); bg.transform.SetParent(root.transform, false);
             var sr = bg.AddComponent<SpriteRenderer>(); sr.sprite = spr; sr.sortingOrder = -10000;
-            bg.transform.position = new Vector3(RoccoFlatX0 + imgW * (i + 0.5f), top - hU * 0.5f, 0f);
+            bg.transform.position = new Vector3(RoccoFlatX0 + fimgW * (i + 0.5f), top - hU * 0.5f, 0f);
         }
 
         // tyhjät taulut aloituskuvan seinällä: omat kuvat rocco_kampa_taulu_1.png (vasen) ja _2.png (oikea) venytetään taulun sisäosaan (px: x, rivi, leveys, korkeus)
-        var frames = new[] { new Rect(739f, 131f, 168f, 264f), new Rect(954f, 132f, 161f, 262f) };
+        var frames = new[] { new Rect(565f, 235f, 138f, 208f), new Rect(727f, 235f, 136f, 208f) };
         for (int i = 0; i < frames.Length; i++)
         {
             string fp = T + "rocco_kampa_taulu_" + (i + 1) + ".png";
             if (!System.IO.File.Exists(fp)) continue;
-            var fs = Import(fp);
+            var fs = Import(fp, fppu);
             if (fs == null) continue;
             var fr = frames[i];
             var go = new GameObject("Taulu " + (i + 1)); go.transform.SetParent(root.transform, false);
             var fsr = go.AddComponent<SpriteRenderer>(); fsr.sprite = fs; fsr.sortingOrder = -9990;
-            go.transform.position = new Vector3(X(2600f + fr.x + fr.width * 0.5f), Y(fr.y + fr.height * 0.5f), 0f);
+            go.transform.position = new Vector3(FX(2000f + fr.x + fr.width * 0.5f), FY(fr.y + fr.height * 0.5f), 0f);
             go.transform.localScale = new Vector3(fr.width / fs.rect.width, fr.height / fs.rect.height, 1f);
         }
 
@@ -79,12 +84,12 @@ public static partial class BeatEmUpSetup
         if (cityTi != null)
         {
             cityTi.textureType = TextureImporterType.Sprite; cityTi.spriteImportMode = SpriteImportMode.Single;
-            cityTi.spritePixelsPerUnit = ppu; cityTi.filterMode = FilterMode.Bilinear;
+            cityTi.spritePixelsPerUnit = fppu; cityTi.filterMode = FilterMode.Bilinear;
             cityTi.textureCompression = TextureImporterCompression.Uncompressed; cityTi.mipmapEnabled = false; cityTi.SaveAndReimport();
             var citySpr = AssetDatabase.LoadAssetAtPath<Sprite>(cityPath);
             for (int i = 0; i < RoccoFlatWindowsPx.Length; i++)
             {
-                var winCenter = new Vector2(X(RoccoFlatWindowsPx[i].x), Y(RoccoFlatWindowsPx[i].y));
+                var winCenter = new Vector2(FX(RoccoFlatWindowsPx[i].x), FY(RoccoFlatWindowsPx[i].y));
                 var cg = new GameObject("Yökaupunki " + (i + 1)); cg.transform.SetParent(root.transform, false);
                 var csr = cg.AddComponent<SpriteRenderer>(); csr.sprite = citySpr; csr.sortingOrder = -10200;
                 cg.transform.position = new Vector3(winCenter.x, winCenter.y, 0f);
@@ -94,12 +99,12 @@ public static partial class BeatEmUpSetup
         }
 
         area.useSidewalk = false;
-        area.maxDepthY = Y(RoccoFlatFloorPx);
+        area.maxDepthY = FY(RoccoFlatFloorPx);
         area.minDepthY = CamY - camS + 0.9f;
         area.camSize = camS; area.camRiseY = 0f; area.camOffsetY = 0f; area.backScale = 1f;
         area.camMinX = RoccoFlatX0 + halfW;
         area.camMaxX = Mathf.Max(area.camMinX, RoccoFlatX0 + totalW - halfW);
-        area.walkMinX = X(110f); area.walkMaxX = X(5200f - 110f);
+        area.walkMinX = FX(110f); area.walkMaxX = FX(2f * FlatW - 110f);
         area.depthLimits = new Vector2[0];
         EditorUtility.SetDirty(area);
 
@@ -115,20 +120,20 @@ public static partial class BeatEmUpSetup
         corr.areaName = "Roccon käytävä";
         for (int i = 0; i < cFiles.Length; i++)
         {
-            var spr = Import(T + cFiles[i] + ".png");
+            var spr = Import(T + cFiles[i] + ".png", fppu);
             if (spr == null) continue;
             var bg = new GameObject(cFiles[i]); bg.transform.SetParent(cRoot.transform, false);
             var sr = bg.AddComponent<SpriteRenderer>(); sr.sprite = spr; sr.sortingOrder = -10000;
-            bg.transform.position = new Vector3(RoccoCorrX0 + imgW * (i + 0.5f), top - hU * 0.5f, 0f);
+            bg.transform.position = new Vector3(RoccoCorrX0 + fimgW * (i + 0.5f), top - hU * 0.5f, 0f);
         }
-        float CX(float px) => RoccoCorrX0 + px / ppu;
+        float CX(float px) => RoccoCorrX0 + px / fppu;
         corr.useSidewalk = false;
-        corr.maxDepthY = Y(RoccoCorrFloorPx);
+        corr.maxDepthY = FY(RoccoCorrFloorPx);
         corr.minDepthY = CamY - camS + 0.9f;
         corr.camSize = camS; corr.camRiseY = 0f; corr.camOffsetY = 0f; corr.backScale = 1f;
         corr.camMinX = RoccoCorrX0 + halfW;
         corr.camMaxX = Mathf.Max(corr.camMinX, RoccoCorrX0 + totalW - halfW);
-        corr.walkMinX = CX(110f); corr.walkMaxX = CX(5200f - 150f);
+        corr.walkMinX = CX(110f); corr.walkMaxX = CX(2f * FlatW - 150f);
         corr.depthLimits = new Vector2[0];
         EditorUtility.SetDirty(corr);
 
@@ -151,21 +156,21 @@ public static partial class BeatEmUpSetup
         var lobby = ReuseArea("Alue: Roccon talon aula");
         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(lobby.gameObject, scene);
         lobby.areaName = "Roccon talon aula";
-        var lobbySpr = Import(T + "rocco_aula.png");
+        var lobbySpr = Import(T + "rocco_aula.png", fppu);
         if (lobbySpr != null)
         {
             var bg = new GameObject("rocco_aula"); bg.transform.SetParent(aRoot.transform, false);
             var sr = bg.AddComponent<SpriteRenderer>(); sr.sprite = lobbySpr; sr.sortingOrder = -10000;
-            bg.transform.position = new Vector3(RoccoLobbyX0 + imgW * 0.5f, top - hU * 0.5f, 0f);
+            bg.transform.position = new Vector3(RoccoLobbyX0 + fimgW * 0.5f, top - hU * 0.5f, 0f);
         }
-        float AX(float px) => RoccoLobbyX0 + px / ppu;
+        float AX(float px) => RoccoLobbyX0 + px / fppu;
         lobby.useSidewalk = false;
-        lobby.maxDepthY = Y(RoccoLobbyFloorPx);
+        lobby.maxDepthY = FY(RoccoLobbyFloorPx);
         lobby.minDepthY = CamY - camS + 0.9f;
         lobby.camSize = camS; lobby.camRiseY = 0f; lobby.camOffsetY = 0f; lobby.backScale = 1f;
         lobby.camMinX = RoccoLobbyX0 + halfW;
-        lobby.camMaxX = Mathf.Max(lobby.camMinX, RoccoLobbyX0 + imgW - halfW);
-        lobby.walkMinX = AX(110f); lobby.walkMaxX = AX(2600f - 110f);
+        lobby.camMaxX = Mathf.Max(lobby.camMinX, RoccoLobbyX0 + fimgW - halfW);
+        lobby.walkMinX = AX(110f); lobby.walkMaxX = AX(FlatW - 110f);
         lobby.depthLimits = new Vector2[0];
         EditorUtility.SetDirty(lobby);
         Vector2 LobbySpawn(float px) => new Vector2(AX(px), Mathf.Lerp(lobby.maxDepthY, lobby.minDepthY, 0.4f));
@@ -284,13 +289,13 @@ public static partial class BeatEmUpSetup
         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(sw.gameObject, scene);
         Undo.RegisterCreatedObjectUndo(sw.gameObject, "Hissin valinta");
         sw.whenOpen = new[] { cellarDoor.gameObject };
-        NewDoor("Käytävä: 313", "Mene kämppään", corr, area, new Vector3(CX(RoccoCorrDoorPx), corr.maxDepthY, 0f), new Vector2(X(RoccoFlatDoorPx + 150f), Mathf.Lerp(area.maxDepthY, area.minDepthY, 0.4f)), 1.6f, 3f);
-        NewDoor("Roccon kämpältä kadulle", "Ulos käytävään", area, corr, new Vector3(X(RoccoFlatDoorPx), area.maxDepthY, 0f), CorrSpawn(RoccoCorrDoorPx + 160f), 2f, 3f);
+        NewDoor("Käytävä: 313", "Mene kämppään", corr, area, new Vector3(CX(RoccoCorrDoorPx), corr.maxDepthY, 0f), new Vector2(FX(RoccoFlatDoorPx + 150f), Mathf.Lerp(area.maxDepthY, area.minDepthY, 0.4f)), 1.6f, 3f);
+        NewDoor("Roccon kämpältä kadulle", "Ulos käytävään", area, corr, new Vector3(FX(RoccoFlatDoorPx), area.maxDepthY, 0f), CorrSpawn(RoccoCorrDoorPx + 160f), 2f, 3f);
         // televisio (vasen kuva, px ~952): telkkarin luo mentäessä TV-lähetys (video) alkaa pyöriä ruudulla selostuksen ajan
         var tvGo = new GameObject("Roccon TV");
         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(tvGo, scene);
         Undo.RegisterCreatedObjectUndo(tvGo, "Roccon TV");
-        var rtv = tvGo.AddComponent<RoccoTv>(); rtv.area = area; rtv.tvX = X(RoccoTvPx); rtv.range = 2.2f;
+        var rtv = tvGo.AddComponent<RoccoTv>(); rtv.area = area; rtv.tvX = FX(RoccoTvPx); rtv.range = 2.2f;
         tvGo.transform.position = new Vector3(rtv.tvX, area.maxDepthY, 0f);
         EditorSceneManager.MarkSceneDirty(scene);
         Info("Roccon kämppä ja käytävä luotu (x " + RoccoFlatX0.ToString("0") + " ja " + RoccoCorrX0.ToString("0") + "). Katuovi x " + RoccoStreetDoorX.ToString("0.00") + " vie käytävään hissin eteen, hissi vie takaisin kadulle, ovi 313 (vasemmalla) vie kämppään ja kämpän ovi takaisin 313:n eteen.\n\nTallenna scene (Ctrl+S).");

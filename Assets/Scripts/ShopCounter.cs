@@ -315,6 +315,9 @@ public class ShopCounter : MonoBehaviour
     public const string MatchesName = "Tulitikut", MatchesClueId = "esine_Tulitikut";
     public const string SkateboardName = "Rullalauta", SkateboardId = "esine_Rullalauta";   // Kanikonttorin rullalauta: inventaarioon, taukovalikosta jalkojen eteen
 
+    /// Rullalaudan hinta nousee 20 mk jokaisesta aiemmasta ostosta.
+    static int Price(Item it) => it.price + ((it.give == "lauta" || it.name == SkateboardName) ? BoardCondition.Bought * BoardCondition.PriceStep : 0);
+
     void Buy(Item it)
     {
         if (it.name == TurboName && Clues.Has(TurboClueId)) { Say(Loc.T("Sinulla on jo turbokengät.")); return; }
@@ -324,13 +327,13 @@ public class ShopCounter : MonoBehaviour
         if (it.name == AmazonBrain.HeadbandName && Clues.Has(AmazonBrain.HeadbandId)) { Say(Loc.T("Sinulla on jo otsapanta.")); return; }
         if (!string.IsNullOrEmpty(it.give))
         {
-            if (pc.money < it.price) { Say(Loc.T("Ei riitä markat!")); return; }
+            if (pc.money < Price(it)) { Say(Loc.T("Ei riitä markat!")); return; }
             Vector3 at = pc.transform.position + Vector3.right * (pc.FacingRight ? 1.4f : -1.4f);
-            if (it.give == "pannu") { pc.money -= it.price; Pan.SpawnDropped(at); Say(Loc.T("Pannu putosi lattialle edessäsi. Poimi se.")); }
+            if (it.give == "pannu") { pc.money -= Price(it); Pan.SpawnDropped(at); Say(Loc.T("Pannu putosi lattialle edessäsi. Poimi se.")); }
             else if (it.give == "lauta")
             {
                 if (pc.boardSprite == null) { Say(Loc.T("Lautaa ei ole tällä hetkellä saatavilla.")); return; }
-                pc.money -= it.price;
+                pc.money -= Price(it); BoardCondition.OnBought();
                 bool outside = hasBoardAt || boardDoor != null;
                 if (outside) { pendingBoard = pc.boardSprite; pendingFallback = at; }   // ilmestyy vasta, kun pelaaja astuu ulos (toisen alueen laudan peli poistaisi heti)
                 else LooseBoard.Spawn(pc.boardSprite, at, 0f, null);
@@ -338,7 +341,7 @@ public class ShopCounter : MonoBehaviour
             }
             else
             {
-                pc.money -= it.price;
+                pc.money -= Price(it); if (it.name == SkateboardName) BoardCondition.OnBought();
                 Clues.Add("esine_" + it.name, it.name, it.name == "Lumilauta" ? Loc.T("Lumilauta. Gondoli vie nyt lumirinteelle.") : it.name == SkateboardName ? Loc.T("Rullalauta. Ota se taukovalikosta (Ota rullalauta), niin se putoaa jalkojesi eteen. Astu päälle.") : it.name == TurboName ? Loc.T("Turbokengät. Juokseminen ei enää kuluta staminaa.") : it.name == AmazonBrain.HeadbandName ? Loc.T("Amazon-otsapanta. Mene amatsonin viereen ja paina E, niin hän taistelee rinnallasi.") : it.name == CaveDarkness.TorchName ? Loc.T("Soihtu. Sytytä se taukovalikosta pimeässä luolassa, niin valo seuraa sinua.") : it.name == MatchesName ? Loc.T("Tulitikut. Pidä poimintanappia pohjassa jerrygallonan vieressä, niin se syttyy. Sen jälkeen aikaa on 3 sekuntia.") : Loc.T("Ostettu panttilainaamosta. Käyttö selviää myöhemmin."), it.name == AmazonBrain.HeadbandName ? "Kirjeet/amazon_otsapanta" : null, false);
                 Say(Loc.T("Ostit: ") + Loc.T(it.name) + ". " + Loc.T("Se on tapauskansiossa."));
             }
@@ -349,8 +352,8 @@ public class ShopCounter : MonoBehaviour
         if (!string.IsNullOrEmpty(it.takeaway))
         {
             if (pc.PocketFoodFull) { Say(Loc.T(PlayerController.HasExtraPocket ? "Tasku on täynnä: siihen mahtuu kolme evästä ja Bööni." : "Tasku on täynnä: siihen mahtuu kaksi evästä ja Bööni.")); return; }
-            if (pc.money < it.price) { Say(Loc.T("Ei riitä markat!")); return; }
-            pc.money -= it.price;
+            if (pc.money < Price(it)) { Say(Loc.T("Ei riitä markat!")); return; }
+            pc.money -= Price(it);
             pc.StorePocketFood(it.takeaway);
             Speak(purchaseLines);
             HitFx.PlayPickup(false);
@@ -360,8 +363,8 @@ public class ShopCounter : MonoBehaviour
         if (it.name == "Bööni")
         {
             if (pc.HasBooni) { Say(Loc.T("Taskussa on jo Bööni.")); return; }
-            if (pc.money < it.price) { Say(Loc.T("Ei riitä markat!")); return; }
-            pc.money -= it.price;
+            if (pc.money < Price(it)) { Say(Loc.T("Ei riitä markat!")); return; }
+            pc.money -= Price(it);
             pc.StoreBooni();
             Speak(purchaseLines);
             HitFx.PlayPickup(false);
@@ -370,8 +373,8 @@ public class ShopCounter : MonoBehaviour
         }
         bool rum = it.name == "Rommi";
         if (!rum && pc.health >= pc.maxHealth && (it.stamina <= 0 || pc.stamina >= pc.maxStamina)) { Say(Loc.T("Energia on jo täynnä.")); return; }
-        if (pc.money < it.price) { Say(Loc.T("Ei riitä markat!")); return; }
-        pc.money -= it.price;
+        if (pc.money < Price(it)) { Say(Loc.T("Ei riitä markat!")); return; }
+        pc.money -= Price(it);
         Speak(purchaseLines);
         int got = pc.Heal(it.heal);
         int st = pc.AddStamina(it.stamina);
@@ -490,13 +493,13 @@ public class ShopCounter : MonoBehaviour
             var it = items[i];
             bool s = i == sel;
             if (s) Fill(new Rect(panel.x + 30 * u, y - 4 * u, pw - 60 * u, 56 * u), new Color(1f, 0.25f, 0.7f, 0.35f));
-            bool affordable = pc.money >= it.price;
+            bool affordable = pc.money >= Price(it);
             row.normal.textColor = s ? Color.white : (affordable ? new Color(0.9f, 0.9f, 0.9f) : new Color(0.5f, 0.45f, 0.5f));
             row.alignment = TextAnchor.MiddleLeft;
             GUI.Label(new Rect(panel.x + 60 * u, y, 700 * u, 48 * u), (s ? "> " : "   ") + Loc.T(it.name), row);
             row.alignment = TextAnchor.MiddleRight;
             GUI.Label(new Rect(panel.x + 740 * u, y, 170 * u, 48 * u), !string.IsNullOrEmpty(it.takeaway) ? (it.takeaway == "pizza" ? Loc.T("TÄYSI") : (it.takeaway == "hotdog" ? "25 %" : "35 %")) : it.heal >= 999 ? Loc.T("TÄYSI") : "+" + it.heal, row);
-            GUI.Label(new Rect(panel.x + 930 * u, y, 190 * u, 48 * u), it.price + " mk", row);
+            GUI.Label(new Rect(panel.x + 930 * u, y, 190 * u, 48 * u), Price(it) + " mk", row);
             y += 62 * u;
         }
 

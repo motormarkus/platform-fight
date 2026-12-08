@@ -186,7 +186,9 @@ public class HitFx : MonoBehaviour
         float old = Time.timeScale;
         Time.timeScale = 0.02f;
         while (Time.unscaledTime < stopUntil) yield return null;
-        Time.timeScale = old <= 0.05f ? 1f : old;
+        // jos inventaario oli auki hitstopin alussa (hidastus 0,2) mutta sulkeutui sillä välin, ei palauteta sen hidastusta: aika jäisi hitaaksi
+        bool staleInventorySlow = Mathf.Approximately(old, InventoryView.SlowScale) && !InventoryView.IsOpen;
+        Time.timeScale = old <= 0.05f || staleInventorySlow ? 1f : old;
         stopping = false;
     }
 

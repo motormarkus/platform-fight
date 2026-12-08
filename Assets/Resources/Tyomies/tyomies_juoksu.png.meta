@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: f3c0d2e12108f5b4bb92dd3e19fc51ef
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7845349733331775890
+    second: tyomies_juoksu_0
+  - first:
+      213: -8588677673399060970
+    second: tyomies_juoksu_1
+  - first:
+      213: 8700967613900048373
+    second: tyomies_juoksu_2
+  - first:
+      213: 729047836643846257
+    second: tyomies_juoksu_3
+  - first:
+      213: -3689188800800524507
+    second: tyomies_juoksu_4
+  - first:
+      213: 7837677043191812313
+    second: tyomies_juoksu_5
+  - first:
+      213: -8760691183170201579
+    second: tyomies_juoksu_6
+  - first:
+      213: 88706843209432895
+    second: tyomies_juoksu_7
+  - first:
+      213: -5068825235468579808
+    second: tyomies_juoksu_8
+  - first:
+      213: 2036353364380697537
+    second: tyomies_juoksu_9
+  - first:
+      213: -2549773919724293718
+    second: tyomies_juoksu_10
+  - first:
+      213: -3323926386426604907
+    second: tyomies_juoksu_11
+  - first:
+      213: -122956158990340055
+    second: tyomies_juoksu_12
+  - first:
+      213: 5722246315589154435
+    second: tyomies_juoksu_13
+  - first:
+      213: -3164420125160292967
+    second: tyomies_juoksu_14
+  - first:
+      213: -3170348059555757831
+    second: tyomies_juoksu_15
+  - first:
+      213: 1801866512533471443
+    second: tyomies_juoksu_16
+  - first:
+      213: 1039672844064656077
+    second: tyomies_juoksu_17
+  - first:
+      213: 518676078482637700
+    second: tyomies_juoksu_18
+  - first:
+      213: -5619041203394327461
+    second: tyomies_juoksu_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 16384
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tyomies_juoksu_0
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 3590
+        width: 249
+        height: 709
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29132f9140840ec60800000000000000
+      internalID: 7845349733331775890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_1
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 3592
+        width: 232
+        height: 709
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61678ba2923eec880800000000000000
+      internalID: -8588677673399060970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_2
+      rect:
+        serializedVersion: 2
+        x: 1761
+        y: 3595
+        width: 285
+        height: 713
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f7c0b4f1fb00c870800000000000000
+      internalID: 8700967613900048373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_3
+      rect:
+        serializedVersion: 2
+        x: 2494
+        y: 3595
+        width: 324
+        height: 724
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1786c6f05291e1a00800000000000000
+      internalID: 729047836643846257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_4
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 2701
+        width: 362
+        height: 726
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5277fe2f45e5dccc0800000000000000
+      internalID: -3689188800800524507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_5
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 2705
+        width: 400
+        height: 724
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d09ea7beb505cc60800000000000000
+      internalID: 7837677043191812313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_6
+      rect:
+        serializedVersion: 2
+        x: 1670
+        y: 2705
+        width: 401
+        height: 722
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5185e38f8c5cb6680800000000000000
+      internalID: -8760691183170201579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_7
+      rect:
+        serializedVersion: 2
+        x: 2446
+        y: 2702
+        width: 369
+        height: 716
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ff4a667662b3100800000000000000
+      internalID: 88706843209432895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_8
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 1807
+        width: 320
+        height: 707
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c0c5bdd4ae7a9b0800000000000000
+      internalID: -5068825235468579808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_9
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 1808
+        width: 318
+        height: 699
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c345198894924c10800000000000000
+      internalID: 2036353364380697537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_10
+      rect:
+        serializedVersion: 2
+        x: 1756
+        y: 1810
+        width: 313
+        height: 695
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa1374911226d9cd0800000000000000
+      internalID: -2549773919724293718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_11
+      rect:
+        serializedVersion: 2
+        x: 2562
+        y: 1809
+        width: 294
+        height: 700
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5929e7dff8a0fd1d0800000000000000
+      internalID: -3323926386426604907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_12
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 913
+        width: 313
+        height: 709
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9203f6c560c2b4ef0800000000000000
+      internalID: -122956158990340055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_13
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 918
+        width: 340
+        height: 713
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 386bafdc4b0896f40800000000000000
+      internalID: 5722246315589154435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_14
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 915
+        width: 358
+        height: 722
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d39b779a8b514d0800000000000000
+      internalID: -3164420125160292967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_15
+      rect:
+        serializedVersion: 2
+        x: 2484
+        y: 909
+        width: 369
+        height: 731
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f084dfac39a004d0800000000000000
+      internalID: -3170348059555757831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_16
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 10
+        width: 371
+        height: 729
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d0ca34eb04810910800000000000000
+      internalID: 1801866512533471443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_17
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 5
+        width: 358
+        height: 725
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dca081971f8ad6e00800000000000000
+      internalID: 1039672844064656077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_18
+      rect:
+        serializedVersion: 2
+        x: 1737
+        y: 6
+        width: 333
+        height: 718
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48343733525b23700800000000000000
+      internalID: 518676078482637700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_juoksu_19
+      rect:
+        serializedVersion: 2
+        x: 2530
+        y: 6
+        width: 291
+        height: 711
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5cc565ebc72502b0800000000000000
+      internalID: -5619041203394327461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tyomies_juoksu_0: 7845349733331775890
+      tyomies_juoksu_1: -8588677673399060970
+      tyomies_juoksu_10: -2549773919724293718
+      tyomies_juoksu_11: -3323926386426604907
+      tyomies_juoksu_12: -122956158990340055
+      tyomies_juoksu_13: 5722246315589154435
+      tyomies_juoksu_14: -3164420125160292967
+      tyomies_juoksu_15: -3170348059555757831
+      tyomies_juoksu_16: 1801866512533471443
+      tyomies_juoksu_17: 1039672844064656077
+      tyomies_juoksu_18: 518676078482637700
+      tyomies_juoksu_19: -5619041203394327461
+      tyomies_juoksu_2: 8700967613900048373
+      tyomies_juoksu_3: 729047836643846257
+      tyomies_juoksu_4: -3689188800800524507
+      tyomies_juoksu_5: 7837677043191812313
+      tyomies_juoksu_6: -8760691183170201579
+      tyomies_juoksu_7: 88706843209432895
+      tyomies_juoksu_8: -5068825235468579808
+      tyomies_juoksu_9: 2036353364380697537
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

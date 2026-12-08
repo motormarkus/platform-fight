@@ -1,0 +1,949 @@
+fileFormatVersion: 2
+guid: 737c60e1500a494da072962894ac7193
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5692913024913928306
+    second: tyomies_kavely_0
+  - first:
+      213: -5450206742735956338
+    second: tyomies_kavely_1
+  - first:
+      213: -5840023697647442992
+    second: tyomies_kavely_2
+  - first:
+      213: 8030911202361312149
+    second: tyomies_kavely_3
+  - first:
+      213: 917503306253080408
+    second: tyomies_kavely_4
+  - first:
+      213: -5570273916524187683
+    second: tyomies_kavely_5
+  - first:
+      213: -36473920399844126
+    second: tyomies_kavely_6
+  - first:
+      213: 9044590402385308019
+    second: tyomies_kavely_7
+  - first:
+      213: -3841239593402913011
+    second: tyomies_kavely_8
+  - first:
+      213: -3551935819260229523
+    second: tyomies_kavely_9
+  - first:
+      213: 3562921096984745260
+    second: tyomies_kavely_10
+  - first:
+      213: -8269768800790386245
+    second: tyomies_kavely_11
+  - first:
+      213: 2888822689624714396
+    second: tyomies_kavely_12
+  - first:
+      213: -1069562606780842788
+    second: tyomies_kavely_13
+  - first:
+      213: -1106164097746527955
+    second: tyomies_kavely_14
+  - first:
+      213: -1797914128850498811
+    second: tyomies_kavely_15
+  - first:
+      213: 3846419828007631844
+    second: tyomies_kavely_16
+  - first:
+      213: 1798873567876165516
+    second: tyomies_kavely_17
+  - first:
+      213: 747646685875700302
+    second: tyomies_kavely_18
+  - first:
+      213: -4103475443450520973
+    second: tyomies_kavely_19
+  - first:
+      213: 8615292792105611750
+    second: tyomies_kavely_20
+  - first:
+      213: 1026068007193975720
+    second: tyomies_kavely_21
+  - first:
+      213: -5064971698997463027
+    second: tyomies_kavely_22
+  - first:
+      213: -7927126575330761250
+    second: tyomies_kavely_23
+  - first:
+      213: -5095865998758068715
+    second: tyomies_kavely_24
+  - first:
+      213: 1715020798502323469
+    second: tyomies_kavely_25
+  - first:
+      213: -2951884065472285130
+    second: tyomies_kavely_26
+  - first:
+      213: -7430277478099009591
+    second: tyomies_kavely_27
+  - first:
+      213: 6863952823001509656
+    second: tyomies_kavely_28
+  - first:
+      213: -8265631119023474924
+    second: tyomies_kavely_29
+  - first:
+      213: 1451351944448569244
+    second: tyomies_kavely_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 16384
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tyomies_kavely_0
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 6291
+        width: 247
+        height: 718
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f8fc424c5bef0b0800000000000000
+      internalID: -5692913024913928306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_1
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 6285
+        width: 254
+        height: 724
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e86d8ca08d9fc54b0800000000000000
+      internalID: -5450206742735956338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_2
+      rect:
+        serializedVersion: 2
+        x: 1809
+        y: 6289
+        width: 263
+        height: 720
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d36cd5836114fea0800000000000000
+      internalID: -5840023697647442992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_3
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 6289
+        width: 267
+        height: 720
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 593837f5037837f60800000000000000
+      internalID: 8030911202361312149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_4
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 5391
+        width: 271
+        height: 722
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85716795560abbc00800000000000000
+      internalID: 917503306253080408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_5
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 5389
+        width: 274
+        height: 722
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddfa3ffa26962b2b0800000000000000
+      internalID: -5570273916524187683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_6
+      rect:
+        serializedVersion: 2
+        x: 1806
+        y: 5387
+        width: 274
+        height: 722
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec5003a92b6e7ff0800000000000000
+      internalID: -36473920399844126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_7
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 5386
+        width: 274
+        height: 720
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3796519fc07d48d70800000000000000
+      internalID: 9044590402385308019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_8
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 4486
+        width: 269
+        height: 722
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0fad0a01fc21bac0800000000000000
+      internalID: -3841239593402913011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_9
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 4482
+        width: 258
+        height: 726
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d68020cf03df4bec0800000000000000
+      internalID: -3551935819260229523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_10
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 4481
+        width: 245
+        height: 729
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c25558c4cd9027130800000000000000
+      internalID: 3562921096984745260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_11
+      rect:
+        serializedVersion: 2
+        x: 2576
+        y: 4482
+        width: 243
+        height: 731
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb9e74e3711eb3d80800000000000000
+      internalID: -8269768800790386245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_12
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 3586
+        width: 236
+        height: 733
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9c6b2a3ee8271820800000000000000
+      internalID: 2888822689624714396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_13
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 3586
+        width: 225
+        height: 735
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc79c5d9762821f0800000000000000
+      internalID: -1069562606780842788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_14
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 3586
+        width: 207
+        height: 737
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2917822d9d16a0f0800000000000000
+      internalID: -1106164097746527955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_15
+      rect:
+        serializedVersion: 2
+        x: 2601
+        y: 3588
+        width: 188
+        height: 737
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50bc53520a68c07e0800000000000000
+      internalID: -1797914128850498811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_16
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 2692
+        width: 190
+        height: 737
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ebf961547a316530800000000000000
+      internalID: 3846419828007631844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_17
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 2692
+        width: 192
+        height: 740
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f2919aaf1e6f810800000000000000
+      internalID: 1798873567876165516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_18
+      rect:
+        serializedVersion: 2
+        x: 1843
+        y: 2693
+        width: 201
+        height: 739
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e428e1913bc206a00800000000000000
+      internalID: 747646685875700302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_19
+      rect:
+        serializedVersion: 2
+        x: 2611
+        y: 2694
+        width: 236
+        height: 735
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ad79843d68d07c0800000000000000
+      internalID: -4103475443450520973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_20
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1798
+        width: 276
+        height: 733
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e1307d062baf8770800000000000000
+      internalID: 8615292792105611750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_21
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 1798
+        width: 302
+        height: 731
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab903c8a635d3e00800000000000000
+      internalID: 1026068007193975720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_22
+      rect:
+        serializedVersion: 2
+        x: 1807
+        y: 1801
+        width: 313
+        height: 724
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0879db331b95b9b0800000000000000
+      internalID: -5064971698997463027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_23
+      rect:
+        serializedVersion: 2
+        x: 2561
+        y: 1800
+        width: 316
+        height: 722
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed5e9d321603df190800000000000000
+      internalID: -7927126575330761250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_24
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 904
+        width: 318
+        height: 722
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51eb8098fd8d749b0800000000000000
+      internalID: -5095865998758068715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_25
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 906
+        width: 313
+        height: 720
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d054325645afcc710800000000000000
+      internalID: 1715020798502323469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_26
+      rect:
+        serializedVersion: 2
+        x: 1764
+        y: 906
+        width: 305
+        height: 720
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 636736b051dc807d0800000000000000
+      internalID: -2951884065472285130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_27
+      rect:
+        serializedVersion: 2
+        x: 2535
+        y: 906
+        width: 294
+        height: 720
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cfb25f300a52e890800000000000000
+      internalID: -7430277478099009591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_28
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 15
+        width: 274
+        height: 718
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f6b0ac9b8a14f50800000000000000
+      internalID: 6863952823001509656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_29
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 17
+        width: 252
+        height: 718
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417f03a5a449a4d80800000000000000
+      internalID: -8265631119023474924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tyomies_kavely_30
+      rect:
+        serializedVersion: 2
+        x: 1811
+        y: 15
+        width: 241
+        height: 720
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9fede467ec342410800000000000000
+      internalID: 1451351944448569244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tyomies_kavely_0: -5692913024913928306
+      tyomies_kavely_1: -5450206742735956338
+      tyomies_kavely_10: 3562921096984745260
+      tyomies_kavely_11: -8269768800790386245
+      tyomies_kavely_12: 2888822689624714396
+      tyomies_kavely_13: -1069562606780842788
+      tyomies_kavely_14: -1106164097746527955
+      tyomies_kavely_15: -1797914128850498811
+      tyomies_kavely_16: 3846419828007631844
+      tyomies_kavely_17: 1798873567876165516
+      tyomies_kavely_18: 747646685875700302
+      tyomies_kavely_19: -4103475443450520973
+      tyomies_kavely_2: -5840023697647442992
+      tyomies_kavely_20: 8615292792105611750
+      tyomies_kavely_21: 1026068007193975720
+      tyomies_kavely_22: -5064971698997463027
+      tyomies_kavely_23: -7927126575330761250
+      tyomies_kavely_24: -5095865998758068715
+      tyomies_kavely_25: 1715020798502323469
+      tyomies_kavely_26: -2951884065472285130
+      tyomies_kavely_27: -7430277478099009591
+      tyomies_kavely_28: 6863952823001509656
+      tyomies_kavely_29: -8265631119023474924
+      tyomies_kavely_3: 8030911202361312149
+      tyomies_kavely_30: 1451351944448569244
+      tyomies_kavely_4: 917503306253080408
+      tyomies_kavely_5: -5570273916524187683
+      tyomies_kavely_6: -36473920399844126
+      tyomies_kavely_7: 9044590402385308019
+      tyomies_kavely_8: -3841239593402913011
+      tyomies_kavely_9: -3551935819260229523
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

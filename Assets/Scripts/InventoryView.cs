@@ -98,7 +98,7 @@ public class InventoryView : MonoBehaviour
         }
         // rivi 1: varusteet
         if (Clues.Has(ShopCounter.SkateboardId))
-            entries.Add(new Entry { row = 1, label = "Rullalauta", hint = "Ota jalkojen eteen", sprite = pc.boardSprite, use = () => { if (!pc.Skating) pc.DropBoardInFront(); } });
+            entries.Add(new Entry { row = 1, label = "Rullalauta", hint = "Ota jalkojen eteen", desc = "Kunto: " + BoardCondition.Percent + " %. Kuluu vihuihin osuessa, hypyistä ja kaatumisista.", sprite = pc.boardSprite, use = () => { if (!pc.Skating) pc.DropBoardInFront(); } });
         if (Clues.Has(CaveDarkness.TorchId))
             entries.Add(new Entry { row = 1, label = "Soihtu", sprite = Icon("Ikonit/Soihtu"), hint = CaveDarkness.TorchLit ? "Sammuta" : "Sytytä", use = () =>
             {
@@ -128,6 +128,7 @@ public class InventoryView : MonoBehaviour
             return;
         }
         if (!CanShow() || ClosePressed()) { Hide(); return; }
+        if (Time.timeScale <= 0.05f) return;   // osumapysäytys (hitstop) kesken: odotetaan, HitFx palauttaa ajan; muuten valikko sulkeutuisi ja hidastus jäisi päälle
         if (!Mathf.Approximately(Time.timeScale, SlowScale)) { shown = false; return; }   // joku muu otti ajan haltuunsa
 
         var pc = Players.Primary;

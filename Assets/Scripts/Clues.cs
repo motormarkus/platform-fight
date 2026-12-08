@@ -18,6 +18,7 @@ public static class Clues
 
     public static void Clear() { All.Clear(); Latest = null; LatestTime = -99f; }
 
+    public static bool Remove(string id) { int i = IndexOf(id); if (i < 0) return false; All.RemoveAt(i); return true; }
     public static bool Has(string id) => All.Exists(c => c.id == id);
 
     public static int IndexOf(string id) => All.FindIndex(c => c.id == id);
