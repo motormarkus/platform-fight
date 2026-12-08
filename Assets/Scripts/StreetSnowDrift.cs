@@ -19,17 +19,25 @@ public class StreetSnowDrift : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
     {
-        var back = Resources.Load<Texture2D>("Snow/lumi_poly_2");
-        var front = Resources.Load<Texture2D>("Snow/lumi_poly_1");
-        if (back == null && front == null) return;
         var go = new GameObject("Katulumipöly");
         DontDestroyOnLoad(go);
         var d = go.AddComponent<StreetSnowDrift>();
         d.stormOffset = Random.Range(0f, StormCycle);
-        d.Build(back, front);
     }
 
-    static Sprite MakeSprite(Texture2D t) => Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), 100f);
+    bool tried;
+    // kuvat ladataan vasta kun ollaan lumi- tai aavikkoalueella (ei viivytä pelin alkua muilla alueilla)
+    void EnsureBuilt()
+    {
+        if (tried) return;
+        tried = true;
+        var back = Resources.Load<Texture2D>("Snow/lumi_poly_2");
+        var front = Resources.Load<Texture2D>("Snow/lumi_poly_1");
+        if (back == null && front == null) return;
+        Build(back, front);
+    }
+
+    static Sprite MakeSprite(Texture2D t) => Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
 
     void Build(Texture2D back, Texture2D front)
     {
@@ -57,10 +65,11 @@ public class StreetSnowDrift : MonoBehaviour
     void LateUpdate()
     {
         var cam = Camera.main;
-        if (layers == null || cam == null) return;
         var a = Area.Effective;
         bool snow = a != null && a.areaName == AreaName;
         bool desert = a != null && System.Array.IndexOf(DesertAreas, a.areaName) >= 0;
+        if (layers == null && (snow || desert)) EnsureBuilt();
+        if (layers == null || cam == null) return;
         float storm = 0f;
         if (desert)
         {

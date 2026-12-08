@@ -272,7 +272,18 @@ public class Door : MonoBehaviour
             dest = LastUsed.here;
             pos = LastUsed.transform.position;
         }
-        else LastUsed = this;
+        else
+        {
+            // paluuovi, mutta viimeksi käytetty ovi ei ole tämän kohdealueella (esim. klubista yläkertaan ja takaisin: viimeinen ovi on klubin sisällä): etsitään ovi, josta tänne tultiin
+            if (returnToLastDoor && wanted != null)
+            {
+                Door entry = null;
+                foreach (var d in FindObjectsByType<Door>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                    if (d != null && d != this && !d.returnToLastDoor && d.here == wanted && (d.target == here || (d.target == null && !string.IsNullOrEmpty(d.targetName) && here != null && d.targetName == here.areaName))) { entry = d; break; }
+                if (entry != null) { dest = wanted; pos = entry.transform.position; }
+            }
+            if (!(returnToLastDoor && pos != (Vector3)spawnPoint)) LastUsed = this;
+        }
 
         if (anim != null) anim.Close();
         if (dest != null) dest.Apply(pc);
@@ -342,7 +353,11 @@ public class Door : MonoBehaviour
             : GuardsAlive
             ? (Time.unscaledTime < lockedMsgUntil ? (ClueLocked ? lockedClueText : guardsLockedText) : "[E]  " + Loc.T(prompt) + " (lukossa)")
             : manhole != null && !manhole.IsOpen ? "[E]  " + Loc.T("Nosta viemärin kansi")
-            : "[E]  " + Loc.T(prompt);
+            : "[E]  " + Loc.T(prompt)
+#if UNITY_EDITOR
+              + "   [" + name + "]"   // editorissa oven nimi näkyy kehotteessa (selvittää, mikä ovi kehotteen antaa)
+#endif
+              ;
         float w = Screen.height * 0.45f, h = Screen.height * 0.065f;
         // pitkä teksti jaetaan usealle riville: laatikko leveämmäksi (enintään 90 % ruudusta) ja tarvittaessa korkeammaksi
         float textW = style.CalcSize(new GUIContent(text)).x + Screen.height * 0.06f;

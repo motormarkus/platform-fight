@@ -37,8 +37,8 @@ public class ChapelAftermath : MonoBehaviour
             titleStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
             infoStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
         }
-        titleStyle.fontSize = Mathf.RoundToInt(H * 0.065f); infoStyle.fontSize = Mathf.RoundToInt(H * 0.036f);
-        var title = new Rect(0, H * 0.17f, W, H * 0.09f); var info = new Rect(0, H * 0.26f, W, H * 0.06f);
+        titleStyle.fontSize = Mathf.RoundToInt(H * 0.04f); infoStyle.fontSize = Mathf.RoundToInt(H * 0.024f);
+        var title = new Rect(W * 0.25f, H * 0.02f, W * 0.5f, H * 0.06f); var info = new Rect(W * 0.25f, H * 0.075f, W * 0.5f, H * 0.04f);
         titleStyle.normal.textColor = new Color(0f, 0f, 0f, a); GUI.Label(new Rect(title.x + 3, title.y + 3, title.width, title.height), Loc.T(Title).ToUpper(), titleStyle);
         titleStyle.normal.textColor = new Color(1f, 0.85f, 0.25f, a); GUI.Label(title, Loc.T(Title).ToUpper(), titleStyle);
         infoStyle.normal.textColor = new Color(0f, 0f, 0f, a); GUI.Label(new Rect(info.x + 2, info.y + 2, info.width, info.height), Loc.T(Info), infoStyle);

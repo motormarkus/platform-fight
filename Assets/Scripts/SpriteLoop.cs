@@ -45,6 +45,7 @@ public class SpriteLoop : MonoBehaviour
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
+        DancerTip.TryAttach(gameObject);   // klubin Liz ja Candi (valikko 251) ovat SpriteLoop-olioita, ei Dancer: tippaus kytketään nimen perusteella
         cur = frames;
         loopsLeft = Random.Range(loopsPerSet.x, loopsPerSet.y + 1);
         if (HasAlt)

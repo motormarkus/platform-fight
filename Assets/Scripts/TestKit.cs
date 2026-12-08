@@ -7,7 +7,10 @@ using UnityEngine;
 #if UNITY_EDITOR
 public class TestKit : MonoBehaviour
 {
-    const string Pref = "TF_TestKit", MinePref = "TF_TestKitMine", FlatPref = "TF_TestKitFlat";
+    const string Pref = "TF_TestKit", MinePref = "TF_TestKitMine", FlatPref = "TF_TestKitFlat", ScenePerkPref = "TF_TestKitScenePerks";
+
+    [UnityEditor.MenuItem("Total Fist/Testipaketti: luurankokutsu ja härkä (lataa Viidakon ja Vegasin, ~20 s) päälle–pois")]
+    static void ToggleScenePerks() { UnityEditor.EditorPrefs.SetBool(ScenePerkPref, !UnityEditor.EditorPrefs.GetBool(ScenePerkPref, false)); Debug.Log("[TestKit] luurankokutsu ja härkä pelin alussa " + (UnityEditor.EditorPrefs.GetBool(ScenePerkPref, false) ? "PÄÄLLÄ (latautuu hitaasti)" : "POIS (nopea käynnistys)")); }
 
     [UnityEditor.MenuItem("Total Fist/Testipaketti: aloita Roccon kämpältä päälle–pois")]
     static void ToggleFlat() { UnityEditor.EditorPrefs.SetBool(FlatPref, !UnityEditor.EditorPrefs.GetBool(FlatPref, true)); Debug.Log("[TestKit] aloitus Roccon kämpältä " + (UnityEditor.EditorPrefs.GetBool(FlatPref, true) ? "PÄÄLLÄ" : "POIS")); }
@@ -73,6 +76,12 @@ public class TestKit : MonoBehaviour
         for (int k = 0; k < InventoryView.KeyItemIds.Length; k++)
             if (!Clues.Has(InventoryView.KeyItemIds[k])) Clues.Add(InventoryView.KeyItemIds[k], keyNames[k], keyNames[k] + ".", null, false);
         if (!Clues.Has(HelviDance.NecklaceClue)) Clues.Add(HelviDance.NecklaceClue, "Kaulakoru", "Kaulakoru.", null, false);
+        if (!UnityEditor.EditorPrefs.GetBool(ScenePerkPref, false))
+        {
+            BossPerks.GrantAll();   // ilman Viidakon ja Vegasin latausta (se vei ~20 s joka pelin alussa): liput, elämälisät ja potkutaso tulevat, luurankokutsu ja härkä eivät
+            Debug.Log("[TestKit] kyvyt ilman luurankokutsua ja härkää (nopea käynnistys); kytke ne valikosta Total Fist / Testipaketti: luurankokutsu ja härkä");
+            Destroy(gameObject); yield break;
+        }
         foreach (var sn in new[] { "Viidakko", "Vegas" })
         {
             bool had = UnityEngine.SceneManagement.SceneManager.GetSceneByName(sn).isLoaded;

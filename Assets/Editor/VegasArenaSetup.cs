@@ -58,7 +58,7 @@ public static partial class BeatEmUpSetup
             // katu jatkuu: kävelyalue, kamera, syvyysraja (kadun taso), taustatasot
             street.walkMaxX = ax1 - 1.5f;
             street.camMaxX = Mathf.Max(street.camMinX, ax1 - W * 0.5f);
-            float baseLimit = street.MaxDepthAtX(site.siteMaxX, street.maxDepthY);
+            float baseLimit = street.depthLimits != null && street.depthLimits.Length > 0 ? street.depthLimits[0].y : street.maxDepthY;   // kadun tavallinen takaraja (ei työmaan korkeutta: hahmo käveli areenan seinälle)
             var dl = street.depthLimits.Where(v => v.x <= motelEnd + 0.01f).ToList();
             dl.Add(new Vector2(motelEnd + 2.5f, baseLimit));   // motellin parvekekorkeus päättyy
             dl.Add(new Vector2(ax1, baseLimit));

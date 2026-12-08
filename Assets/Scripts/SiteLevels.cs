@@ -149,7 +149,7 @@ public class SiteLevels : MonoBehaviour
             p.x = Mathf.MoveTowards(p.x, Mathf.Lerp(cx0, cx1, Mathf.InverseLerp(st.fromY, ty, p.y)), 10f * dt);
             p.y = Mathf.MoveTowards(p.y, ty, climbSpeed * dt);
             pl.transform.position = p;
-            pl.Scripted = true; st.scripted = true; pl.ScriptedMove = new Vector2(0f, Mathf.Sign(ty - p.y) * 0.5f);
+            pl.Scripted = true; st.scripted = true; pl.ScriptedMove = new Vector2(Mathf.Abs(cx1 - cx0) > 0.5f ? Mathf.Sign(cx1 - cx0) * 0.45f : 0f, Mathf.Sign(ty - p.y) * 0.5f);   // portaat: katsoo kulkusuuntaan (ei nouse takaperin)
             if (Mathf.Abs(p.y - ty) < 0.02f) { p.x = cx1; pl.transform.position = p; st.ladder = -1; pl.Scripted = false; st.scripted = false; pl.ScriptedMove = Vector2.zero; }
             return;
         }
@@ -186,7 +186,7 @@ public class SiteLevels : MonoBehaviour
     void TryClimb(PlayerController pl, St st, Vector3 p, int from, int to)
     {
         if (laddersLocked) return;
-        int li = NearestLadder(p.x, from, to, 0.6f);
+        int li = NearestLadder(p.x, from, to, 1.6f);   // ennen 0,6: alas pääsy vaati osumaan portaiden päähän tarkasti
         if (li < 0) return;
         st.ladder = li; st.to = to; st.up = to > from; st.fromY = p.y;
     }

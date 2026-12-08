@@ -161,8 +161,8 @@ public class NpcTalk : MonoBehaviour
         if (age >= 0f && age <= 6f)
         {
             float a = Mathf.Clamp01(Mathf.Min(age * 3f, (6f - age) * 2f));
-            titleStyle.fontSize = Mathf.RoundToInt(H * 0.065f); infoStyle.fontSize = Mathf.RoundToInt(H * 0.036f);
-            var title = new Rect(0, H * 0.17f, W, H * 0.09f); var info = new Rect(0, H * 0.26f, W, H * 0.06f);
+            titleStyle.fontSize = Mathf.RoundToInt(H * 0.04f); infoStyle.fontSize = Mathf.RoundToInt(H * 0.024f);
+            var title = new Rect(W * 0.25f, H * 0.02f, W * 0.5f, H * 0.06f); var info = new Rect(W * 0.25f, H * 0.075f, W * 0.5f, H * 0.04f);
             string tt = Loc.T(bannerTitle).ToUpper(), it = Loc.T(bannerInfo);
             titleStyle.normal.textColor = new Color(0f, 0f, 0f, a); GUI.Label(new Rect(title.x + 3, title.y + 3, title.width, title.height), tt, titleStyle);
             titleStyle.normal.textColor = new Color(1f, 0.85f, 0.25f, a); GUI.Label(title, tt, titleStyle);

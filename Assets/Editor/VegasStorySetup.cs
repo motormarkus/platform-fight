@@ -56,7 +56,7 @@ public static partial class BeatEmUpSetup
             if (lippisTmpl == null) { Info("Lippistä ei löytynyt Thaitownista (malli)."); return; }
             var report = new List<string>();
 
-            float H = 2f * CamHalf, imgW = 3840f / (1632f / H);
+            float H = 2f * street.camSize, imgW = 3840f / (1632f / H);   // huoneen mittakaava kadun kameran mukaan (kuten valikko 404)
 
             // ---------------- baari: Violetin kiitos ----------------
             foreach (var old in violet.GetComponents<NpcTalk>()) Object.DestroyImmediate(old);
@@ -118,7 +118,7 @@ public static partial class BeatEmUpSetup
                 go.transform.SetParent(parent, false); go.SetActive(true);
                 go.name = "Lippis (motelli " + (++nL) + ")";
                 var e = go.GetComponent<Enemy>();
-                e.wanderMinX = 0f; e.wanderMaxX = 0f; e.idleFacing = 0; e.duelFoe = null;
+                e.wanderMinX = 0f; e.wanderMaxX = 0f; e.idleFacing = 0; e.duelFoe = null; e.wakeDistance = 14f;   // piha: herää, kun hero tulee lähelle (ei vasta iskusta)
                 go.transform.position = pos;
                 EditorUtility.SetDirty(e);
                 return e;

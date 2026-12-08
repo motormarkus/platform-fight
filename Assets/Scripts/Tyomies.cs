@@ -70,16 +70,39 @@ public class Tyomies : MonoBehaviour
         const int cw = 768, ch = 896, cols = 4;
         var a = new Sprite[count];
         for (int i = 0; i < count; i++)
-            a[i] = Sprite.Create(tex, new Rect((i % cols) * cw, tex.height - (i / cols + 1) * ch, cw, ch), new Vector2(0.5f, 16f / ch), 200f);
+            a[i] = Sprite.Create(tex, new Rect((i % cols) * cw, tex.height - (i / cols + 1) * ch, cw, ch), new Vector2(0.5f, 16f / ch), 200f, 0, SpriteMeshType.FullRect);
         return a;
+    }
+
+    /// Lataa kuvasarjan taustalla (Resources.LoadAsync) ja leikkaa ruudut: ei pysäytä pääsäiettä kuten Resources.Load.
+    static System.Collections.IEnumerator SliceAsync(string res, int count, System.Action<Sprite[]> done)
+    {
+        var rq = Resources.LoadAsync<Texture2D>(res);
+        yield return rq;
+        var tex = rq.asset as Texture2D;
+        if (tex == null) { done(null); yield break; }
+        tex.filterMode = FilterMode.Bilinear;
+        const int cw = 768, ch = 896, cols = 4;
+        var a = new Sprite[count];
+        for (int i = 0; i < count; i++)
+            a[i] = Sprite.Create(tex, new Rect((i % cols) * cw, tex.height - (i / cols + 1) * ch, cw, ch), new Vector2(0.5f, 16f / ch), 200f, 0, SpriteMeshType.FullRect);
+        done(a);
+    }
+
+    System.Collections.IEnumerator LoadSheets()
+    {
+        yield return new WaitForSecondsRealtime(1.5f);   // ei estä sceneen latausta Editorissa
+        yield return SliceAsync("Tyomies/tyomies_idle", 1, r => { idle = r; if (r != null && sr != null && sr.sprite == null) sr.sprite = r[0]; });
+        yield return SliceAsync("Tyomies/tyomies_kavely", 31, r => walk = r);
+        yield return SliceAsync("Tyomies/tyomies_puhe", 46, r => talk = r);
     }
 
     void Awake()
     {
-        walk = Slice("Tyomies/tyomies_kavely", 31); talk = Slice("Tyomies/tyomies_puhe", 46); idle = Slice("Tyomies/tyomies_idle", 1);
+        StartCoroutine(LoadSheets());
         var body = new GameObject("Kuva"); body.transform.SetParent(transform, false);
         sr = body.AddComponent<SpriteRenderer>();
-        if (idle != null) sr.sprite = idle[0];
+        // kuvat latautuvat taustalla (LoadSheets): jättikuvat (satoja Mt) eivät pysäytä pelin alkua
         var sh = new GameObject("Varjo"); sh.transform.SetParent(transform, false);
         shadow = sh.AddComponent<SpriteRenderer>(); shadow.sprite = PlayerController.CreateShadowSprite(); sh.transform.localScale = new Vector3(2.2f, 1.6f, 1f);
         audioSrc = gameObject.AddComponent<AudioSource>(); audioSrc.spatialBlend = 0f; audioSrc.playOnAwake = false;

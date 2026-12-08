@@ -35,10 +35,20 @@ public static partial class BeatEmUpSetup
             if (street == null || motel == null) { Info("Alue \"Vegasin katu\" tai motelli puuttuu: aja valikko 403."); return; }
             foreach (var o in scene.GetRootGameObjects().Where(g => g.name == "Motellin huoneet" || g.name == "Motellin huoneiden ovet" || g.name.StartsWith("Alue: Motellihuone ")).ToArray()) Undo.DestroyObjectImmediate(o);
 
-            float H = 2f * CamHalf, cy = CamY, top = cy + CamHalf;
+            // mitat: huoneen mittakaava kadun kameran mukaan (ei Camera.main: komentoriviajossa se oli eri), ovet piirrettyjen ovien kohdalle motellin kuvien todellisista rajoista
+            SpriteRenderer MotelImg(string n) => motelRoot.GetComponentsInChildren<SpriteRenderer>(true).FirstOrDefault(r => r.sprite != null && r.name.StartsWith(n));
+            var msr0 = MotelImg("Motelli katu 1");
+            if (msr0 == null || MotelImg("Motelli katu 2") == null || MotelImg("Motelli yläosa 1") == null || MotelImg("Motelli yläosa 2") == null) { Info("Motellin kuvia ei löytynyt: aja valikko 403."); return; }
+            float H = 2f * street.camSize, cy = msr0.transform.position.y, top = cy + H * 0.5f;
+            float CamHalfM = H * 0.5f;
             float ppu = 1632f / H, imgW = 3840f / ppu, W = 1672f / (941f / H), totalW = 2f * imgW;
             float mx0 = motel.zoneMinX;
-            float MX(float px) => mx0 + px / ppu;
+            float MX(float px, int lvl)
+            {
+                int k = px < 5120f ? 0 : 1;
+                var r = MotelImg((lvl == 0 ? "Motelli katu " : "Motelli yläosa ") + (k + 1));
+                return r.bounds.min.x + (px - 5120f * k) / 5120f * r.bounds.size.x;
+            }
             float streetY = motel.streetMax - 0.3f, balconyY = motel.levelY[1];
 
             var root = new GameObject("Motellin huoneet");
@@ -60,7 +70,7 @@ public static partial class BeatEmUpSetup
             var rooms = new List<(int no, float px, int lv)>
             {
                 (101, 3172f, 0), (102, 4834f, 0), (103, 6338f, 0),
-                (201, 1572f, 1), (202, 3140f, 1), (203, 4810f, 1), (204, 6342f, 1), (205, 7818f, 1),
+                (201, 1572f, 1), (202, 3140f, 1), (205, 4810f, 1), (204, 6342f, 1), (203, 7818f, 1),   // 203 = oikeanpuoleisin yläkerran ovi (kyltissä lukee 203)
             };
             var sprites = new Dictionary<string, Sprite>();
             foreach (var s in styles) for (int i = 1; i <= 2; i++)
@@ -87,12 +97,12 @@ public static partial class BeatEmUpSetup
                 area.maxDepthY = top - 0.62f * H; area.minDepthY = top - 0.985f * H;   // lattia alkaa jalkalistasta (~54 % kuvan korkeudesta)
                 area.walkMinX = X0 + imgW * 0.05f; area.walkMaxX = X0 + totalW - imgW * 0.06f;
                 area.camMinX = X0 + W * 0.5f; area.camMaxX = Mathf.Max(area.camMinX, X0 + totalW - W * 0.5f);
-                area.camSize = CamHalf; area.camRiseY = 0f; area.camOffsetY = 0f; area.backScale = 1f; area.depthLimits = new Vector2[0];
+                area.camSize = CamHalfM; area.camRiseY = 0f; area.camOffsetY = 0f; area.backScale = 1f; area.depthLimits = new Vector2[0];
                 area.music = street.music; area.musicGain = street.musicGain;
                 EditorUtility.SetDirty(area);
 
                 // ovi: motellin ovi (katu tai parveke) <-> huoneen vasemman reunan ovi (~4,4 % kuvan leveydestä)
-                float outX = MX(px), outY = lv == 0 ? streetY : balconyY;
+                float outX = MX(px, lv), outY = lv == 0 ? streetY : balconyY;
                 float inX = X0 + totalW * 0.044f, inY = Mathf.Lerp(area.maxDepthY, area.minDepthY, 0.15f);
                 MakeDoor("Motelli: ovi " + no + " sisään", no == 203 ? "Mene huoneeseen 203" : "Mene sisään", street, area, outX, outY, new Vector2(inX + 2.2f, inY), 1.3f, lv == 0 ? 1.0f : 0.6f);
                 MakeDoor("Motelli: huoneen " + no + " ovi ulos", lv == 0 ? "Mene ulos kadulle" : "Mene ulos parvekkeelle", area, street, inX, area.maxDepthY - 0.3f,
@@ -120,7 +130,7 @@ public static partial class BeatEmUpSetup
     public static void RunVegasMotelRoomsStoryBatch()
     {
         batch = true;
-        try { Step("404 motellin huoneet", AddVegasMotelRooms); Step("436 Vegasin juoni", AddVegasStory); }
+        try { Step("404 motellin huoneet", AddVegasMotelRooms); Step("436 Vegasin juoni", AddVegasStory); Step("430b areenan takaraja", FixArenaDepth); }
         finally { batch = false; }
     }
 }

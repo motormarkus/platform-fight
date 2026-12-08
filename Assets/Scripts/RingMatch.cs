@@ -26,12 +26,20 @@ public class RingMatch : MonoBehaviour
     [Tooltip("Voitosta Muurin lippu (Clues.WallTicket): viimeisenä pystyssä ollut vastus pudottaa sen.")]
     public bool dropWallTicket = true;
     Enemy lastDown;
+
+    /// Finaali: kun hero on voittanut kehän voittajan (tai kaikki väliin menossa), kehään tulee kovia vihuja aalloittain (ei perusporukkaa).
+    /// Aallot ovat valmiiksi tehtyjä, piilossa olevia kopioita; muurin lippu tulee vasta viimeisen aallon jälkeen.
+    [System.Serializable] public class FinaleWave { public string title, sub; public Enemy[] fighters; public Vector2[] spots; }
+    public FinaleWave[] finale;
+    int waveIndex; bool finaleDone, breakCarried;
+    Enemy finaleLast; string finaleSub, finaleClue;
+    readonly System.Collections.Generic.HashSet<Enemy> koSeen = new System.Collections.Generic.HashSet<Enemy>();
     [Tooltip("Väliin menossa ottelija vaihtaa kohdetta (toinen ottelija tai hero) näin usein (s).")]
     public Vector2 brawlRetarget = new Vector2(1.2f, 2.4f);
     [Tooltip("Väliin menossa heron etäisyys kerrotaan tällä (< 1 = hero houkuttelevampi kohde).")]
     public float brawlHeroBias = 0.8f;
 
-    enum Phase { Waiting, Exhibition, Victory, Challenge, HeroFight, Brawl, HeroWon, HeroLost }
+    enum Phase { Waiting, Exhibition, Victory, Challenge, HeroFight, Brawl, HeroWon, HeroLost, FinaleBreak, Finale, FinaleWait }
     Phase phase = Phase.Waiting;
     float timer;
     Enemy winner, loser;
@@ -46,7 +54,7 @@ public class RingMatch : MonoBehaviour
     Enemy Other(Enemy f) => f == fighterA ? fighterB : fighterA;
 
     void OnEnable() { PlayerController.SparDefeated += OnHeroDefeated; }
-    void OnDisable() { PlayerController.SparDefeated -= OnHeroDefeated; if (phase == Phase.HeroFight || phase == Phase.Brawl) PlayerController.Sparring = false; }
+    void OnDisable() { PlayerController.SparDefeated -= OnHeroDefeated; if (phase == Phase.HeroFight || phase == Phase.Brawl || phase == Phase.Finale || phase == Phase.FinaleBreak) PlayerController.Sparring = false; }
 
     void Start()
     {
@@ -152,7 +160,7 @@ public class RingMatch : MonoBehaviour
 
             case Phase.HeroFight:
                 PlayerController.Sparring = true;
-                if (winner.SparKO) HeroWins(winner, "WTF-mestaruus on sinun", "Voitit " + Gen(winner) + " WTF-areenan kehässä Las Vegasissa.");
+                if (winner.SparKO) AfterWin(winner, "WTF-mestaruus on sinun", "Voitit " + Gen(winner) + " WTF-areenan kehässä Las Vegasissa.");
                 break;
 
             case Phase.Brawl:
@@ -160,7 +168,30 @@ public class RingMatch : MonoBehaviour
                 break;
 
             case Phase.HeroWon:
-                if (timer >= 4f) foreach (var f in Fighters) if (f != null && f.gameObject.activeSelf && f.SparKO) StartCoroutine(CarryOff(f));
+                if (timer >= 4f)
+                {
+                    foreach (var f in Fighters) if (f != null && f.gameObject.activeSelf && f.SparKO) StartCoroutine(CarryOff(f));
+                    if (finale != null) foreach (var w in finale) if (w != null && w.fighters != null) foreach (var f in w.fighters) if (f != null && f.gameObject.activeSelf && f.SparKO) StartCoroutine(CarryOff(f));
+                }
+                break;
+
+            case Phase.FinaleBreak:
+                PlayerController.Sparring = true;
+                if (!breakCarried && timer >= 1.2f)
+                {
+                    breakCarried = true;
+                    foreach (var f in Fighters) if (f != null && f.gameObject.activeSelf) StartCoroutine(CarryOff(f));
+                    if (waveIndex >= 0) foreach (var f in finale[waveIndex].fighters) if (f != null && f.gameObject.activeSelf) StartCoroutine(CarryOff(f));
+                }
+                if (timer >= 3.2f) StartWave(waveIndex + 1);
+                break;
+
+            case Phase.Finale:
+                FinaleUpdate();
+                break;
+
+            case Phase.FinaleWait:
+                if (HeroInRing) StartWave(waveIndex);
                 break;
         }
     }
@@ -236,7 +267,7 @@ public class RingMatch : MonoBehaviour
             f.duelFoe = dOther < dHero ? o : null;
         }
         if (!Standing(fighterA) && !Standing(fighterB))
-            HeroWins(lastDown, "Kaadoit molemmat", "Menit väliin WTF-areenan näytösotteluun Las Vegasissa ja kaadoit sekä Marcusin että Deaconin.");
+            AfterWin(lastDown, "Kaadoit molemmat", "Menit väliin WTF-areenan näytösotteluun Las Vegasissa ja kaadoit sekä Marcusin että Deaconin.");
     }
 
     /// Viimeisenä pystyssä ollut vastus (kaksintaistelun voittaja tai rähinässä viimeksi kaatunut) pudottaa Muurin lipun.
@@ -259,9 +290,99 @@ public class RingMatch : MonoBehaviour
 
     void OnHeroDefeated(PlayerController hero)
     {
-        if ((phase != Phase.HeroFight && phase != Phase.Brawl) || hero == null) return;
+        if ((phase != Phase.HeroFight && phase != Phase.Brawl && phase != Phase.Finale) || hero == null) return;
+        bool inFinale = phase == Phase.Finale;
         phase = Phase.HeroLost;
-        StartCoroutine(HeroLostRoutine(hero));
+        StartCoroutine(inFinale ? FinaleLostRoutine(hero) : HeroLostRoutine(hero));
+    }
+
+    // ---------------- finaali: kovat vihut kehään aalloittain ----------------
+
+    /// Voitto kehässä: jos finaali on määritelty, se alkaa ennen palkintoa.
+    void AfterWin(Enemy last, string subText, string clueText)
+    {
+        if (finale != null && finale.Length > 0 && !finaleDone)
+        {
+            finaleLast = last; finaleSub = subText; finaleClue = clueText;
+            waveIndex = -1; BeginBreak();
+        }
+        else HeroWins(last, subText, clueText);
+    }
+
+    void BeginBreak()
+    {
+        phase = Phase.FinaleBreak; timer = 0f; breakCarried = false;
+        LockRing(true); PlayerController.Sparring = true;
+        var h = Players.Primary;
+        if (h != null) h.health = Mathf.Min(h.maxHealth, h.health + Mathf.RoundToInt(h.maxHealth * 0.35f));   // pieni huilahdus aaltojen välissä
+        var next = finale[waveIndex + 1];
+        Banner(next.title, next.sub, 3f);
+    }
+
+    void StartWave(int i)
+    {
+        waveIndex = i; phase = Phase.Finale; timer = 0f;
+        LockRing(true); PlayerController.Sparring = true;
+        koSeen.Clear();
+        var w = finale[i];
+        for (int k = 0; k < w.fighters.Length; k++)
+        {
+            var f = w.fighters[k]; if (f == null) continue;
+            f.gameObject.SetActive(true); f.enabled = true;
+            foreach (var r in f.GetComponentsInChildren<SpriteRenderer>(true)) { var c = r.color; c.a = 1f; r.color = c; }
+            f.sparring = true; f.sparBelt = false; f.stayOnLevel = true; f.duelFoe = null;
+            f.Renew(f.maxHealth); f.SparReset();
+            Vector2 p = k < w.spots.Length ? w.spots[k] : cornerB;
+            f.transform.position = new Vector3(p.x, p.y, 0f);
+            var h = Players.Primary;
+            f.FacingRight = h != null && h.transform.position.x > p.x;
+            f.IsAwake = true;
+        }
+        Banner("FIGHT!", null, 1.6f);
+    }
+
+    void FinaleUpdate()
+    {
+        PlayerController.Sparring = true;
+        var w = finale[waveIndex];
+        bool allDown = true;
+        foreach (var f in w.fighters)
+        {
+            if (f == null || !f.gameObject.activeSelf) continue;
+            if (f.SparKO) { if (koSeen.Add(f)) { finaleLast = f; Banner("KO!", Name(f) + " IS DOWN", 1.6f); } }
+            else allDown = false;
+        }
+        if (!allDown) return;
+        if (waveIndex + 1 < finale.Length) BeginBreak();
+        else { finaleDone = true; HeroWins(finaleLast, finaleSub, finaleClue); }
+    }
+
+    IEnumerator FinaleLostRoutine(PlayerController hero)
+    {
+        PlayerController.Sparring = false;
+        var w = finale[waveIndex];
+        Enemy near = null;
+        foreach (var f in w.fighters)
+            if (Standing(f) && (near == null || Mathf.Abs(f.transform.position.x - hero.transform.position.x) < Mathf.Abs(near.transform.position.x - hero.transform.position.x))) near = f;
+        hero.SparKnockOut(near != null ? near.transform.position.x : hero.transform.position.x + 1f);
+        Banner("YOU LOSE", near != null ? Name(near) + " WINS" : null, 3.5f);
+        yield return new WaitForSecondsRealtime(1.2f);
+        hero.enabled = false;
+        yield return new WaitForSecondsRealtime(1.6f);
+        for (float t = 0f; t < 0.5f; t += Time.unscaledDeltaTime) { ScreenFader.Alpha = t / 0.5f; yield return null; }
+        ScreenFader.Alpha = 1f;
+        var pos = new Vector3(heroWakeSpot.x, heroWakeSpot.y, 0f);
+        hero.TeleportTo(pos);
+        hero.enabled = true;
+        hero.health = Mathf.Max(hero.health, hero.maxHealth / 2);
+        if (CameraFollow.Instance != null) CameraFollow.Instance.SnapTo(pos.x);
+        foreach (var f in w.fighters) if (f != null) f.gameObject.SetActive(false);   // aalto alkaa alusta, kun hero nousee kehään
+        LockRing(false);
+        yield return new WaitForSecondsRealtime(0.15f);
+        for (float t = 0f; t < 0.4f; t += Time.unscaledDeltaTime) { ScreenFader.Alpha = 1f - t / 0.4f; yield return null; }
+        ScreenFader.Alpha = 0f;
+        timer = 0f; phase = Phase.FinaleWait;
+        Banner("THEY WAIT", "Nouse kehään uudelleen", 3f);
     }
 
     IEnumerator HeroLostRoutine(PlayerController hero)
@@ -323,18 +444,18 @@ public class RingMatch : MonoBehaviour
             style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
             subStyle = new GUIStyle(style) { fontStyle = FontStyle.Bold };
         }
-        style.fontSize = Mathf.RoundToInt(Screen.height * 0.11f);
-        subStyle.fontSize = Mathf.RoundToInt(Screen.height * 0.045f);
+        style.fontSize = Mathf.RoundToInt(Screen.height * 0.05f);   // pieni ja ylhäällä: ei peitä ottelua
+        subStyle.fontSize = Mathf.RoundToInt(Screen.height * 0.026f);
         float a = Mathf.Clamp01((Time.unscaledTime - bannerStart) / 0.3f) * Mathf.Clamp01((bannerUntil - Time.unscaledTime) / 0.4f);
         GUI.depth = -300;
-        var r = new Rect(0f, Screen.height * 0.22f, Screen.width, Screen.height * 0.18f);
+        var r = new Rect(Screen.width * 0.25f, Screen.height * 0.02f, Screen.width * 0.5f, Screen.height * 0.075f);
         style.normal.textColor = new Color(0f, 0f, 0f, 0.8f * a);
         GUI.Label(new Rect(r.x + 4f, r.y + 5f, r.width, r.height), banner, style);
         style.normal.textColor = new Color(1f, 0.82f, 0.2f, a);
         GUI.Label(r, banner, style);
         if (!string.IsNullOrEmpty(sub))
         {
-            var r2 = new Rect(0f, r.yMax, Screen.width, Screen.height * 0.07f);
+            var r2 = new Rect(Screen.width * 0.25f, r.yMax - Screen.height * 0.005f, Screen.width * 0.5f, Screen.height * 0.04f);
             subStyle.normal.textColor = new Color(0f, 0f, 0f, 0.8f * a);
             GUI.Label(new Rect(r2.x + 3f, r2.y + 3f, r2.width, r2.height), sub, subStyle);
             subStyle.normal.textColor = new Color(1f, 1f, 1f, a);
