@@ -14,7 +14,9 @@ public static partial class BeatEmUpSetup
 {
     const float PrisonWardenX0 = 95000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/370. Vankila: Wardenin huone (kaksi kuvaa, ovi henkilökunnan yläkerrasta)", false, 370)]
+#endif
     static void AddWardenRoom()
     {
         if (PlayModeBlocked()) return;
@@ -110,7 +112,9 @@ public static partial class BeatEmUpSetup
         finally { if (openedHere && scene.IsValid()) EditorSceneManager.CloseScene(scene, true); }
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/371. Vankila: Warden pomoksi (jabi, takasuora, haymaker, potkut, uppercut-hyppy, heitto, torjunta)", false, 371)]
+#endif
     static void AddWardenBoss()
     {
         if (PlayModeBlocked()) return;

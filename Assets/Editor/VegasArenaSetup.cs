@@ -12,7 +12,9 @@ using UnityEngine;
 /// </summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/430. Las Vegas: tienpätkä + WTF-areenan julkisivu motellin jälkeen", false, 430)]
+#endif
     static void AddVegasArenaFront()
     {
         if (PlayModeBlocked()) return;

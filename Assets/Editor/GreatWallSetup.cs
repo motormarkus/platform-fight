@@ -18,7 +18,9 @@ public static partial class BeatEmUpSetup
     const string WallScenePath = "Assets/Scenes/Areas/Muuri.unity";
     static readonly string[] WallAreaNames = { "Muurin kiitotie", "Muurin terminaali", "Muurin kanikonttori", "Muuri", "Muurin kuuhissi", "Muurin kuuasema", "Muurin kuun pinta", "Muurin laboratorio", "Muurin käytävä", "Muurin olion huone", "Muurin juhlahalli", "Muurin torni (alakerta)", "Muurin torni (yläkerta)", "Muurin torni (katto)" };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/327. Kiinan muuri: oma scene (kiitotie, terminaali, yläkerta, muuri, kuuhissi)", false, 327)]
+#endif
     static void AddGreatWall()
     {
         if (PlayModeBlocked()) return;
@@ -579,7 +581,9 @@ public static partial class BeatEmUpSetup
         finally { foreach (var sc in opened) if (sc.IsValid()) EditorSceneManager.CloseScene(sc, true); }
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/331. Aloita peli kuuasemalta (testaus)", false, 331)]
+#endif
     static void StartAtMoonStation() { WithLevelScenes(StartAtMoonStationImpl); }
 
     static void StartAtMoonStationImpl()
@@ -612,7 +616,9 @@ public static partial class BeatEmUpSetup
         Info("Peli alkaa nyt kuuasemalta hissin ovelta (x ≈ " + sx.ToString("0.0") + "). Vasen ovi vie kuun pinnalle. Aja 330 ensin, jos muuria ei ole rakennettu. Muissa kentissä tätä ei tarvitse poistaa: aloituskohta korvautuu seuraavalla aloitusvalikolla (esim. 283).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/338. Aloita peli linnakkeen edestä (testaus)", false, 338)]
+#endif
     static void StartAtFortress() { WithLevelScenes(StartAtFortressImpl); }
 
     static void StartAtFortressImpl()

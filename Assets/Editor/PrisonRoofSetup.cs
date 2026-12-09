@@ -12,7 +12,9 @@ public static partial class BeatEmUpSetup
 {
     const float PrisonRoofX0 = 96000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/372. Vankila: katto (hissi, 6 vartijaa, kopteri helikopterikentällä)", false, 372)]
+#endif
     static void AddPrisonRoof()
     {
         if (PlayModeBlocked()) return;

@@ -185,7 +185,9 @@ public static partial class BeatEmUpSetup
         if (addedNames) File.WriteAllLines(areasFile, names);
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/343. Muurin keskitorni: ala-, ylä- ja kattokerros", false, 343)]
+#endif
     static void BuildWallTowerMenu()
     {
         if (PlayModeBlocked()) return;

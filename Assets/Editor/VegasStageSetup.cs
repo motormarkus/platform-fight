@@ -9,7 +9,9 @@ using UnityEngine;
 /// (kopiot Korvatunturin afterski-baarin yläkerran / Thaitownin tanssijoista). Aja valikko 379 ensin.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/385. Las Vegas: baarin lava (bändi, Mary ja Liz tangoissa)", false, 385)]
+#endif
     static void AddVegasStage()
     {
         if (PlayModeBlocked()) return;

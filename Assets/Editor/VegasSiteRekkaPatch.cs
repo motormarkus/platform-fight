@@ -8,7 +8,9 @@ using UnityEngine;
 /// Sama muutos on työmaan rakennusvalikossa (392). Poistaa vain olemassa olevan olion.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/413. Las Vegas: työmaan toinen Rekkamies pois (vain 1)", false, 413)]
+#endif
     static void RemoveSecondRekka()
     {
         if (PlayModeBlocked()) return;

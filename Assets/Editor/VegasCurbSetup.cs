@@ -15,7 +15,9 @@ public static partial class BeatEmUpSetup
 {
     const float VegasCurbPx = 440f, VegasCurbHeightPx = 28f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/405. Las Vegas: jalkakäytävän pykälä kadulle", false, 405)]
+#endif
     static void AddVegasCurb()
     {
         if (PlayModeBlocked()) return;

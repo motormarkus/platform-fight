@@ -19,7 +19,9 @@ public static partial class BeatEmUpSetup
     /// <summary>Alueen sijainnin (x) mukainen scene: kuu 76870–78000 (käytävät, kuuasema, pinta, laboratorio, olion huone), linnake 78990–79290 (sali ja pomohuoneet), muu Muuri.</summary>
     static string WallLevelOfX(float x) => x >= 76870f && x < 78000f ? WallMoonScene : x >= 78990f && x < 79290f ? WallFortScene : WallMainScene;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/349. Muurin scenen jako: Muuri, Kuu ja Linnake omiin sceneihinsä", false, 349)]
+#endif
     static void SplitWallScene()
     {
         if (PlayModeBlocked()) return;
@@ -153,7 +155,9 @@ public static partial class BeatEmUpSetup
              "Rakennusvalikot (327/330 ym.) vaativat yhden scenen: aja 350 ennen niitä ja 349 niiden jälkeen.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/350. Muurin scenen yhdistäminen takaisin yhdeksi (ennen 330:tä)", false, 350)]
+#endif
     static void MergeWallScene()
     {
         if (PlayModeBlocked()) return;

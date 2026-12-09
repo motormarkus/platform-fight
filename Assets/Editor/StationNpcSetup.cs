@@ -12,7 +12,9 @@ using UnityEngine;
 /// </summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/398. Aavikko: juna-aseman NPC:t (Violetti, Nadine, lentoemäntä kävelevät)", false, 398)]
+#endif
     static void AddStationNpcs()
     {
         if (PlayModeBlocked()) return;
@@ -86,7 +88,9 @@ public static partial class BeatEmUpSetup
 {
     /// <summary>Valikko 399: juna-aseman kioski: puinen tiski (junatiski_ylaosa + junatiski_alaosa, kuten ravintolavaunussa) lattialla keskimmäisen lippuluukun edessä, Sohvi tiskin takana ja kauppa (ShopCounter) tiskin edessä.
     /// Tiski estää kävelyn sen taakse (depthLimits). Mallit: Dinerin Sohvi ja tiski (Aavikon scene).</summary>
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/399. Aavikko: juna-aseman tiski, Sohvi sen takana ja kioski", false, 399)]
+#endif
     static void AddStationKiosk()
     {
         if (PlayModeBlocked()) return;

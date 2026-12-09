@@ -11,7 +11,9 @@ public static partial class BeatEmUpSetup
 {
     const float VegasBackX0 = 108000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/387. Las Vegas: bäkkäri (pokeripöytä, Tähtipyssy, Flipper Flapper, Turpaan Vaan)", false, 387)]
+#endif
     static void AddVegasBackroom()
     {
         if (PlayModeBlocked()) return;

@@ -19,7 +19,9 @@ public static partial class BeatEmUpSetup
     public const string VegasVioletThanks = "violetti_kiitos", VegasMotelTask = "tehtava_motelli", VegasMotelYard = "motelli_piha", VegasSafeKey = "motelli_kassakaapin_avain";
     const int VegasStoryRoom = 203;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/436. Las Vegas: juoni (Violetin kiitos, Candi, motellin jengi, huone 203, kassakaappi, ottelulippu)", false, 436)]
+#endif
     static void AddVegasStory()
     {
         if (PlayModeBlocked()) return;

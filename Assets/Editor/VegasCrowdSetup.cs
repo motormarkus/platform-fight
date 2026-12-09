@@ -11,7 +11,9 @@ using UnityEngine;
 /// Aja valikot 376, 378, 379, 380, 382 ja 383 ensin. Ajon voi toistaa: vanhat Vegasin vihut korvataan, mallit säilyvät piilotettuina.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/384. Las Vegas: kaikki vihut (kasino, katu, baari: rähinä, Sohvi, pöydät)", false, 384)]
+#endif
     static void AddVegasCrowd()
     {
         if (PlayModeBlocked()) return;

@@ -6,7 +6,9 @@ using UnityEngine;
 /// <summary>Valikko 426: peli alkaa aluksen hytistä Gustavin jälkeen (Gustav poistetaan, ohjaamon ovi vieressä; Lokki ohjaamossa). Testaus. Vaatii valikot 418 ja 419.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/426. Aloita peli aluksen hytistä Gustavin jälkeen (testaus)", false, 426)]
+#endif
     static void StartAtShipCabin() { WithLevelScenes(StartAtShipCabinImpl); }
 
     static void StartAtShipCabinImpl()

@@ -7,7 +7,9 @@ using UnityEngine;
 /// Jerrygallonan lisäys scenen näkymän keskikohtaan (aseta x ja y käsin jälkeenpäin). Tallenna scene itse.
 public static class JerrycanSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/314. Lisää jerrygallona (scene-näkymän keskelle)", false, 314)]
+#endif
     static void AddJerrycan()
     {
         var sv = SceneView.lastActiveSceneView;
@@ -23,7 +25,9 @@ public static class JerrycanSetup
 
     const string JungleScenePath = "Assets/Scenes/Areas/Viidakko.unity";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/315. Viidakko: jerrygallonat kiitotielle, halliin ja kadulle (poistaa kiitotien amatsonit)", false, 315)]
+#endif
     internal static void PlaceJungleJerrycans()
     {
         if (EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode) { Debug.LogWarning("Beat em up: lopeta pelitila ensin."); return; }
@@ -88,7 +92,9 @@ public static class JerrycanSetup
         finally { if (openedHere && scene.IsValid()) EditorSceneManager.CloseScene(scene, true); }
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/450. Viemärit: jerrygallonat (Bricktown ja Slidaho)", false, 450)]
+#endif
     static void PlaceSewerJerrycans()
     {
         if (EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode) { Debug.LogWarning("Beat em up: lopeta pelitila ensin."); return; }

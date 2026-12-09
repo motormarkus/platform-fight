@@ -12,7 +12,9 @@ public static partial class BeatEmUpSetup
     const float VegasStreetX0 = 104000f;
     const float VegasChapelOverlapFrac = 0.645f;   // kappelikuvan vasen reuna kasinokuvan x-osuudessa (kulmapilari)
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/378. Las Vegas: Strip (kasinon ulkopuoli, baari) ja kasinon vasen ovi", false, 378)]
+#endif
     static void AddVegasStreet()
     {
         if (PlayModeBlocked()) return;

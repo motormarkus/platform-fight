@@ -14,7 +14,9 @@ public static partial class BeatEmUpSetup
 {
     const float SeamPadExtend = 0.025f;   // ~4 px (ppu 154) kummallekin puolelle; float-virhe x ≈ 112 000: 0,008
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/401. Vegas: taustakuvien saumat umpeen (katu, työmaa, konttori, kanttiini)", false, 401)]
+#endif
     static void FixVegasSeams()
     {
         if (PlayModeBlocked()) return;

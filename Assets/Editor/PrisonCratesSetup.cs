@@ -9,7 +9,9 @@ using UnityEngine;
 /// Laatikot jaetaan osastoille, ruokalaan, kuntopihalle, henkilökunnan tiloihin ja katolle. Kuvat: Sprites/Rekvisiitta/laatikko.png (+ laatikko_sirpaleet.png).</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/373. Vankila: rikottavat laatikot (satunnaisesti energiatölkkejä)", false, 373)]
+#endif
     static void AddPrisonBreakableCrates()
     {
         if (PlayModeBlocked()) return;

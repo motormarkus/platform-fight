@@ -7,7 +7,9 @@ using UnityEngine;
 /// Valikko tai komentorivi: -executeMethod BeatEmUpSetup.RunArenaFixesBatch.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/437. Las Vegas: areenan viimeistelyt (ovet, Sohvi, himmennys, kehän valo)", false, 437)]
+#endif
     static void ArenaFixes()
     {
         if (PlayModeBlocked()) return;

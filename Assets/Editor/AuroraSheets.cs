@@ -36,7 +36,9 @@ public static partial class BeatEmUpSetup
         if (sr != null && a[0].Length > 0) sr.sprite = a[0][0];
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/428. Aurora: uudet kuvasarjat laivan kannelle", false, 428)]
+#endif
     static void UpdateAuroraSheets()
     {
         if (PlayModeBlocked()) return;

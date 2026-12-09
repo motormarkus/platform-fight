@@ -53,7 +53,9 @@ public static partial class BeatEmUpSetup
     }
     static Sprite[] Hold(Sprite[] a, Sprite last, int extra) { var l = new List<Sprite>(a); for (int i = 0; i < extra; i++) l.Add(last); return l.ToArray(); }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/409. Las Vegas: taikuri (showbaarin lava, baari, hääkappeli)", false, 409)]
+#endif
     static void AddVegasMagician()
     {
         if (PlayModeBlocked()) return;

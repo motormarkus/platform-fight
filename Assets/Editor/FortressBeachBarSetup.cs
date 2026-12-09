@@ -19,7 +19,9 @@ public static partial class BeatEmUpSetup
     // tiski (kuvan 1 rivit/sarakkeet), Sohvin paikka ja lavan lattiarivi
     const float FortBarCounterX0 = 520f, FortBarCounterX1 = 4770f, FortBarCounterTop = 955f, FortBarCounterBottom = 1220f, FortBarSohviPx = 2600f, FortBarStageFloorRow = 1115f, FortBarStagePx = 7500f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/424. Linnake: rantabaarin sisätilat (tiski + Sohvi, lava + mariachi-bändi, terassi, ovet)", false, 424)]
+#endif
     static void AddFortressBeachBar()
     {
         if (PlayModeBlocked()) return;

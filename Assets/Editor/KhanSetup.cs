@@ -54,7 +54,9 @@ public static partial class BeatEmUpSetup
     }
     static AudioClip KhClip(string n) { return AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Resources/Sfx/Khan/" + n + ".wav"); }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/416. Muuri: Khan (tornin katto, iskut, syöksy, lohikäärmeen henkäys)", false, 416)]
+#endif
     static void AddKhan()
     {
         if (PlayModeBlocked()) return;

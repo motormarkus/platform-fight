@@ -11,7 +11,9 @@ public static partial class BeatEmUpSetup
 {
     const float VegasLobbyX0 = 122000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/407. Las Vegas: kasinon aula (kasino, showbaari ja katu)", false, 407)]
+#endif
     static void AddVegasLobby()
     {
         if (PlayModeBlocked()) return;

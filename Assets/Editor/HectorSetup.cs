@@ -10,7 +10,9 @@ using UnityEngine;
 /// Kaikki liikkeet mukana.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/366. Vankila: vangit (Hector: jabit, suora, potkut, hyppypotku, liukutaklaus)", false, 366)]
+#endif
     static void AddPrisonInmates()
     {
         if (PlayModeBlocked()) return;

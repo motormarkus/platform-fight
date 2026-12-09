@@ -13,7 +13,9 @@ public static partial class BeatEmUpSetup
     const string VegasScenePath = "Assets/Scenes/Areas/Vegas.unity";
     const float VegasX0 = 98000f, VegasCasinoX0 = 99000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/376. Las Vegas: oma scene, parallaksit (taivas, hotellit, palmut) ja kopteri", false, 376)]
+#endif
     static void AddVegas()
     {
         if (PlayModeBlocked()) return;

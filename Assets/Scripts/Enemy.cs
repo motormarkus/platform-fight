@@ -1023,6 +1023,28 @@ public class Enemy : MonoBehaviour, IBottleHolder
         }
     }
     public bool IsDead => state == State.Dead;
+
+    // Kannen liittolaiset (seilorit ja apuri-Puliukko): auttavat rosvoja vastaan; kun rosvot on kaadettu ja pelaaja lyö heitä, he kääntyvät ja tappelevat
+    bool turnSeen; float nextTurnCheck;
+    bool AllyTurnable => displayName == "Seilori" || name.StartsWith("Puliukko (kansi, apuri");
+    bool HostileNear()
+    {
+        foreach (var o in All)
+            if (o != null && o != this && !o.ally && !o.IsDead && o.isActiveAndEnabled && o.awake && Mathf.Abs(o.transform.position.x - transform.position.x) < 25f) return true;
+        return false;
+    }
+    /// Pelaajan isku voi osua liittolaiseen vain, jos hän on ollut rosvojen tappelussa mukana ja vihuja ei enää ole lähellä.
+    public bool TurnsOnHero => ally && AllyTurnable && turnSeen && !HostileNear();
+    public static void TurnAlliesHostile(Vector3 near)
+    {
+        foreach (var o in All.ToArray())
+        {
+            if (o == null || o.IsDead || !o.ally || !o.AllyTurnable || Mathf.Abs(o.transform.position.x - near.x) > 20f) continue;
+            o.ally = false; o.fightsEveryone = false; o.huntsBrawlers = false; o.brawlsWithOthers = false; o.awake = true;
+        }
+    }
+    /// Diagnostiikka (ohi menneen heron iskun loki): vihun tila, liittolaisuus, piilossa-lippu ja etäisyys heroon.
+    public string DiagString(Vector3 me) => name + " [" + state + (ally ? ", ally" : "") + (waitingToAppear ? ", piilossa" : "") + (!enabled ? ", pois" : "") + "] dx=" + (transform.position.x - me.x).ToString("0.0") + " dy=" + (transform.position.y - me.y).ToString("0.00");
     [Tooltip("Otetun vahingon kerroin (aivo voi muuttaa: Tom berserkissä 0,5).")]
     public float damageTakenMul = 1f;
     [Tooltip("Heron (ja esineiden) vahingon kerroin: pomo on lähes voittamaton, kunnes tämä nollataan 1:een (esim. laboratorion robottipomo, kunnes olio on vapautettu). Vihujen keskinäiset iskut eivät vaimene.")]
@@ -1638,7 +1660,6 @@ public class Enemy : MonoBehaviour, IBottleHolder
             var rcUp = RC("nousu"); if (rcUp.Length > 0) { getUpVoices = rcUp; }
             var rcFall = RC("fall"); if (rcFall.Length > 0) fallVoice = rcFall[0];
             var rcWin = RC("voitto"); if (rcWin.Length > 0) { heroDownLaugh = rcWin[Random.Range(0, rcWin.Length)]; knockdownShoutChance = 0.3f; }
-            var rcDead = RC("defeated"); if (rcDead.Length > 0) { deathVoice = rcDead[0]; deathVoiceVolume = 1f; }
             var rcDead = RC("defeated"); if (rcDead.Length > 0) { deathVoice = rcDead[0]; deathVoiceVolume = 1f; }
             var rcMid = RC("puoliva"); if (rcMid.Length > 0) { midHealthVoice = rcMid[0]; lowHealthVolume = 1f; }
             var rcLow = RC("neljannes"); if (rcLow.Length > 0) { lowHealthVoice = rcLow[0]; damagedFraction = 0.25f; lowHealthVolume = 1f; }
@@ -2432,12 +2453,14 @@ public class Enemy : MonoBehaviour, IBottleHolder
                     if (stateTime > endT + 0.8f) Destroy(gameObject);
                     break;
                 }
-                // vilkkuu ja katoaa
-                if (body != null) body.enabled = Mathf.FloorToInt(stateTime * 12f) % 2 == 0;
-                if (stateTime > 1.2f) Destroy(gameObject);
+                // vilkkuu ja katoaa (pitkä kuolinrepliikki saa loppua ennen kuin hahmo alkaa vilkkua ja katoaa)
+                float deathHold = deathVoice != null ? Mathf.Max(0f, deathVoice.length - 1.2f) : 0f;
+                if (body != null) body.enabled = stateTime < deathHold || Mathf.FloorToInt((stateTime - deathHold) * 12f) % 2 == 0;
+                if (stateTime > 1.2f + deathHold) Destroy(gameObject);
                 break;
         }
 
+        if (ally && AllyTurnable && !turnSeen && Time.time >= nextTurnCheck) { nextTurnCheck = Time.time + 0.5f; turnSeen = HostileNear(); }
         Separate(dt);
         if (state == State.Idle || state == State.Chase)
         {

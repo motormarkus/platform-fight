@@ -8,7 +8,9 @@ using UnityEngine;
 /// ja Jakuza (häävieras 2), joka seisoi heidän edessään, siirretään sivuun. Siirtää vain olemassa olevia olioita (ei rakenna kappelia uudelleen). Sama muutos on myös kappelin rakennusvalikossa.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/411. Las Vegas: hääkappelin pariskunta ja taikuri lähemmäs Melviniä", false, 411)]
+#endif
     static void MoveChapelCouple()
     {
         if (PlayModeBlocked()) return;

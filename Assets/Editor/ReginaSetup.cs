@@ -86,7 +86,9 @@ public static partial class BeatEmUpSetup
         return e;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/433. Las Vegas: Regina, motellin jengiläinen (2 motellin eteen)", false, 433)]
+#endif
     static void AddVegasRegina()
     {
         if (PlayModeBlocked()) return;

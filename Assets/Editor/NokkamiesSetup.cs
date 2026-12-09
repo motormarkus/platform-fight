@@ -13,7 +13,9 @@ using UnityEngine;
 /// </summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/395. Las Vegas: Nokkamies (foreman) yläkertaan (suorat, potkut, syöksyt, torjunta)", false, 395)]
+#endif
     static void AddNokkamies()
     {
         if (PlayModeBlocked()) return;

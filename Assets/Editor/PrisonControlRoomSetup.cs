@@ -12,7 +12,9 @@ public static partial class BeatEmUpSetup
 {
     const float PrisonControlX0 = 97000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/375. Vankila: valvontahuone (avainkaappi, sellin E13 avain, 3 vartijaa)", false, 375)]
+#endif
     static void AddPrisonControlRoom()
     {
         if (PlayModeBlocked()) return;

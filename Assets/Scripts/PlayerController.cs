@@ -3775,11 +3775,13 @@ public class PlayerController : MonoBehaviour, IBottleHolder
         bool drunkKnock = IsDrunk && !knockdown && UnityEngine.Random.value < drunkKnockChance;   // kännissä heilautus kaataa
         foreach (var e in Enemy.All.ToArray())
         {
-            if (e == null || e.IsDead || e.ally) continue;   // liittolaiseen ei osu
+            if (e == null || e.IsDead) continue;
+            if (e.ally && !e.TurnsOnHero) continue;   // liittolaiseen ei osu (kannen auttajat kääntyvät, kun rosvot on kaadettu)
             Vector3 p = e.transform.position;
             float dx = p.x - me.x;
             bool inFront = facingRight ? dx >= -0.3f && dx <= reach : dx <= 0.3f && dx >= -reach;
             if (!inFront || Mathf.Abs(p.y - me.y) > attackDepth) continue;
+            if (e.ally) Enemy.TurnAlliesHostile(me);
             float skateHit = SkateHitSpeed;   // laudalta vauhdissa tehty isku kaataa ja lennättää
             bool kd = knockdown || drunkKnock || skateHit >= SkateLaunchMinSpeed;
             if (e.TakeHit(damage, me.x, kd))
@@ -3867,7 +3869,26 @@ public class PlayerController : MonoBehaviour, IBottleHolder
                 ch.Knock(me.x, AttackIsKick);
             }
         if (any) HitFx.OnHit(heavy);
+        else WhiffDiag(me, reach);
         return any;
+    }
+
+    static float nextWhiffLog;
+    /// Loki, kun isku ei osu mihinkään vaikka vihuja on lähellä: kertoo miksi (piirakkasota, liittolainen, korkeusero, tila...). Enintään kerran 2 s välein.
+    void WhiffDiag(Vector3 me, float reach)
+    {
+        if (Time.unscaledTime < nextWhiffLog) return;
+        var sb = new System.Text.StringBuilder();
+        int n = 0;
+        foreach (var e in Enemy.All)
+        {
+            if (e == null || Mathf.Abs(e.transform.position.x - me.x) > reach + 2.5f) continue;
+            if (++n > 6) break;
+            sb.Append("\n   ").Append(e.DiagString(me));
+        }
+        if (n == 0) return;   // ei ketään lähellä: tavallinen ohi huitaisu
+        nextWhiffLog = Time.unscaledTime + 2f;
+        Debug.Log("[Ohi] " + name + " heiluttaa ilmaa: PieWar.Active=" + PieWar.Active + " hero y=" + me.y.ToString("0.00") + " kohdeulottuvuus=" + reach.ToString("0.0") + " syvyysraja=" + attackDepth + " tila=" + state + ", lähivihut:" + sb);
     }
 
     /// Renkaalla lyönti osuu: rengas lyödään edessä olevan vihun päähän (jos vihulla on renkaan kuvat),

@@ -9,7 +9,9 @@ using UnityEngine;
 /// Vaatii 376 ja 406. Ajo uudelleen turvallinen.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/410. Las Vegas: showbaarin ruletti-pöytä ja Sohvi", false, 410)]
+#endif
     static void AddShowbarExtras()
     {
         if (PlayModeBlocked()) return;

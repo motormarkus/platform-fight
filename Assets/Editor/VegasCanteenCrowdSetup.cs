@@ -23,7 +23,9 @@ public static partial class BeatEmUpSetup
         ("Tankki-Tony", 0.42f, 0.35f), ("Tankki-Tony", 1.67f, 0.62f), ("Don", 1.17f, 0.65f),
     };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/396. Las Vegas: kanttiinin väki (3 kovista, 4 mainaria, rekkamies, 2 puliukkoa, 2 prätkäjätkää, samoalainen)", false, 396)]
+#endif
     static void AddVegasCanteenCrowd()
     {
         if (PlayModeBlocked()) return;

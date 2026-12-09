@@ -10,7 +10,9 @@ using UnityEngine;
 /// Huom: valikon 392 uudelleenajo palauttaa kadun rajat; aja sitten 393 uudelleen.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/393. Las Vegas: työmaakonttori kadun jatkoksi työmaan jälkeen (2 kerrosta, ulkoportaat katolle)", false, 393)]
+#endif
     static void AddVegasOffice()
     {
         if (PlayModeBlocked()) return;

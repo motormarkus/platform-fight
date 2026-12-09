@@ -10,7 +10,9 @@ using UnityEngine;
 /// </summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/419. Linnake: aluksen vihut (kuurobotit, Gustav, Lokki) ja syöksykohtaus", false, 419)]
+#endif
     static void AddFortressShipEnemies()
     {
         if (PlayModeBlocked()) return;

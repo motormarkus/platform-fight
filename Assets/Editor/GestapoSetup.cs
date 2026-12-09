@@ -9,7 +9,9 @@ using UnityEngine;
 /// Valikko 334 lisää heitä juhlahalliin (valikko 327/330 tekee hallin). Liikkeet: suora lyönti, etupotku ja hyppypotku; osuma, kaatuminen, maahan ja nousu.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/334. Gestapo: juhlahalliin (idle, kävely, juoksu, hyppypotku)", false, 334)]
+#endif
     static void AddGestapo()
     {
         if (PlayModeBlocked()) return;

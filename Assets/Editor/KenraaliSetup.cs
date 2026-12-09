@@ -13,7 +13,9 @@ using UnityEngine;
 /// </summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/352. Linnake: Kenraali pomohuoneeseen (suorat, heijari, syöksysuora, torjunta)", false, 352)]
+#endif
     static void AddKenraali()
     {
         if (PlayModeBlocked()) return;

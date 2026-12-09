@@ -11,7 +11,9 @@ using UnityEngine;
 /// </summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/435. Las Vegas: Marcus vs Deacon WTF-areenan kehässä (voittaja haastaa heron)", false, 435)]
+#endif
     static void AddVegasArenaFight()
     {
         if (PlayModeBlocked()) return;

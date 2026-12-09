@@ -62,7 +62,9 @@ public static partial class BeatEmUpSetup
         return e;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/333. Kuun laboratorio: robottipomo ja olion ovi", false, 333)]
+#endif
     static void AddLabBossAndBeast()
     {
         if (PlayModeBlocked()) return;

@@ -9,7 +9,9 @@ using UnityEngine;
 /// Valikko 328 lisää heitä Muuri-sceneen: muurille, terminaalin väkeen ja kuuhissin aaltotaisteluun.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/328. Mongolisoturit: muurille, terminaaliin ja kuuhissin taisteluun", false, 328)]
+#endif
     static void AddMongols()
     {
         if (PlayModeBlocked()) return;

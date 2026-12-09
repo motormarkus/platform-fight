@@ -149,7 +149,9 @@ public static partial class BeatEmUpSetup
 
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/340. Linnake: vain halli, ovet ja pöydät (ei koko muuria)", false, 340)]
+#endif
     static void BuildFortressOnly()
     {
         if (PlayModeBlocked()) return;

@@ -10,7 +10,9 @@ public static class PokerWorldTablesSetup
     const string VideoPath = "Assets/ArtSources/Poker/poker-table-idle.mov";
     const string FramePath = "Assets/ArtSources/Poker/poker-table-idle-first-frame.png";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/193. Holdem: omat videopöydät neljään paikkaan", false, 193)]
+#endif
     static void PlaceTables()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) { EditorUtility.DisplayDialog("Pokeripöydät", "Paina ensin Stop.", "OK"); return; }
@@ -108,7 +110,9 @@ public static class PokerWorldTablesSetup
     }
 
     // ---------------- Pokeripöytä Thaitownin hotellin aulaan vasemmalle ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/224. Pokeripöytä: Thaitownin hotellin aulaan vasemmalle", false, 224)]
+#endif
     static void PlaceThaitownTable()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) { EditorUtility.DisplayDialog("Pokeripöytä", "Paina ensin Stop.", "OK"); return; }

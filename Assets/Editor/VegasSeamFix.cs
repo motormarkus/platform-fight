@@ -6,7 +6,9 @@ using System.Linq;
 /// <summary>Vegasin taustakuvien saumat: levennetään kuvia 0,3 %, jotta suurten x-arvojen float-tarkkuus ei jätä rakoa. Ei rakenna mitään uudelleen.</summary>
 public static class VegasSeamFix
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/388. Las Vegas: korjaa taustakuvien saumat", false, 388)]
+#endif
     static void Fix()
     {
         const string path = "Assets/Scenes/Areas/Vegas.unity";

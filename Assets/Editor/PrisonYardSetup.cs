@@ -14,7 +14,9 @@ public static partial class BeatEmUpSetup
     const float PrisonMusicGain = 1.2f;   // +1,6 dB: Vankila.mp3 mitattu -18,1 dBFS (RMS), muu musiikki n. -16,5 dBFS
     const float PrisonX0 = 85000f, PrisonGroundPx = 710f, PrisonMouthPx = 1250f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/353. Vankila: sisäpiha (portti, tietä, terminaalin suu, parallaksit)", false, 353)]
+#endif
     static void AddPrisonYard()
     {
         if (PlayModeBlocked()) return;
@@ -110,7 +112,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Vankilan terminaali (sisäpuoli) ----------------
     const float PrisonTermX0 = 86000f, TermImgW = 2560f, TermImgH = 922f;   // vankila_terminaali_sisa.png
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/354. Vankila: terminaalin sisäpuoli (ovi pihalta)", false, 354)]
+#endif
     static void AddPrisonTerminal()
     {
         if (PlayModeBlocked()) return;
@@ -211,7 +215,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Vankilan käytävä: D-osasto, ensimmäinen osio ----------------
     const float PrisonCorrX0 = 87000f, CorrImgW = 2560f, CorrImgH = 922f;   // vankila_kaytava_d1.png
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/355. Vankila: D-osasto, käytävän ensimmäinen osio (kaksoisovi terminaalista, sellien ovet)", false, 355)]
+#endif
     static void AddPrisonCorridorD()
     {
         if (PlayModeBlocked()) return;
@@ -348,7 +354,9 @@ public static partial class BeatEmUpSetup
 
     /// Korjaa pihan terminaaliovi: valikko 353 luo oven uudelleen lukittuna ja osoittamaan pihaan itseensä (ajettuna 354:n jälkeen yhteys katoaa).
     /// Tämä yhdistää oven takaisin terminaaliin (kuten valikko 354) ilman, että koko vankilaa tarvitsee rakentaa uudelleen.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/353b. Vankila: korjaa pihan ovi terminaaliin (ajettuna 353:n jälkeen)", false, 353)]
+#endif
     static void FixPrisonYardDoor()
     {
         if (PlayModeBlocked()) return;
@@ -375,7 +383,9 @@ public static partial class BeatEmUpSetup
 
     /// Palauttaa puuttuvat terminaalin ovet (valikko 353 poistaa ne ajettaessa): terminaali -> piha, terminaali -> D-osasto ja D-osasto -> terminaali.
     /// Tarvitsee olemassa olevat alueet (353, 354, 355); ei rakenna mitään uudelleen. Ajettavissa uudelleen.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/353c. Vankila: palauta terminaalin ja D-osaston väliset ovet", false, 353)]
+#endif
     static void RestoreTerminalDoors()
     {
         if (PlayModeBlocked()) return;
@@ -421,7 +431,9 @@ public static partial class BeatEmUpSetup
     /// Sellit, joihin pääsee sisälle (ei lukossa). Muut ovat lukossa. Muuta lista, kun tiedät, mihin selleihin pääsee, ja aja valikko 356 uudelleen.
     static readonly int[] PrisonOpenCells = { 1, 2 };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/356. Vankila: sellit D1–D8 (sellikuva, peilikuva; ovet D-osastolta)", false, 356)]
+#endif
     static void AddPrisonCells()
     {
         if (PlayModeBlocked()) return;
@@ -504,7 +516,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Vankilan työpaja: kaksi kuvaa, kaksoisovi vasemmalla (D-osastolta) ja oikealla ----------------
     const float PrisonShopX0 = 89000f, ShopImgW = 2560f, ShopImgH = 922f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/357. Vankila: työpaja (kaksi kuvaa, ovi D-osastolta, suojalaatikot)", false, 357)]
+#endif
     static void AddPrisonWorkshop()
     {
         if (PlayModeBlocked()) return;
@@ -623,7 +637,9 @@ public static partial class BeatEmUpSetup
     // ---------------- E-osasto: toinen selliosasto (sama käytäväkuva kuin D-osastolla), työpajan jälkeen ----------------
     const float PrisonEX0 = 90000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/358. Vankila: E-osasto, toinen sellikäytävä (ovi työpajasta, sellit lukossa)", false, 358)]
+#endif
     static void AddPrisonCorridorE()
     {
         if (PlayModeBlocked()) return;
@@ -732,7 +748,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Vankilan ruokala: kaksi kuvaa, kaksoisovi vasemmalla (E-osastolta) ja oikealla ----------------
     const float PrisonCafeX0 = 91000f, CafeImgW = 2560f, CafeImgH = 922f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/359. Vankila: ruokala (kaksi kuvaa, ovi E-osastolta, suojalaatikot)", false, 359)]
+#endif
     static void AddPrisonCafeteria()
     {
         if (PlayModeBlocked()) return;
@@ -824,7 +842,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Vankilan kuntopiha: kolme kuvaa, kaksoisovi vasemmalla (ruokalasta) ja oikealla, taivasparallaksi ----------------
     const float PrisonYardX0 = 92000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/360. Vankila: kuntopiha (kolme kuvaa, ovi ruokalasta, taivas, suojalaatikot)", false, 360)]
+#endif
     static void AddPrisonExerciseYard()
     {
         if (PlayModeBlocked()) return;
@@ -950,7 +970,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Vankilan henkilökunnan tilat: kaksikerroksinen (portaat, keittiö, pukuhuone), yläkerrassa Wardenin puuovet ----------------
     const float PrisonStaffX0 = 93000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/362. Vankila: henkilökunnan tilat (kaksi kuvaa, kaksi kerrosta, portaat, Wardenin ovi)", false, 362)]
+#endif
     static void AddPrisonStaffArea()
     {
         if (PlayModeBlocked()) return;
@@ -1079,7 +1101,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Vankilan kirjasto + kanttiini (Sohvi myyjänä): kuntopihan ja henkilökunnan tilojen välissä ----------------
     const float PrisonLibX0 = 94000f, LibSohviScale = 1.1f;   // Sohvin koko arvattu; säädä tarvittaessa
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/361. Vankila: kirjasto ja kanttiini (Sohvi myyjänä, ovi kuntopihalta)", false, 361)]
+#endif
     static void AddPrisonLibrary()
     {
         if (PlayModeBlocked()) return;

@@ -6,7 +6,9 @@ using UnityEngine;
 /// <summary>Valikko 420: peli alkaa linnakkeen katolta aluksen luukun edestä (testaus). Vaatii valikon 417 (ja 418 luukulle).</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/420. Aloita peli linnakkeen katolta (aluksen luukun edestä, testaus)", false, 420)]
+#endif
     static void StartAtFortressRoof() { WithLevelScenes(StartAtFortressRoofImpl); }
 
     static void StartAtFortressRoofImpl()
@@ -41,7 +43,9 @@ public static partial class BeatEmUpSetup
 
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/421. Aloita peli Vegasin rakennustyömaalta (testaus)", false, 421)]
+#endif
     static void StartAtVegasSite() { WithLevelScenes(StartAtVegasSiteImpl); }
 
     static void StartAtVegasSiteImpl()

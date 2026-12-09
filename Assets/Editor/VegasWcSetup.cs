@@ -10,7 +10,9 @@ public static partial class BeatEmUpSetup
 {
     const float VegasWcX0Men = 106000f, VegasWcX0Women = 107000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/381. Las Vegas: baarin vessat (miehet, naiset)", false, 381)]
+#endif
     static void AddVegasWc()
     {
         if (PlayModeBlocked()) return;

@@ -19,7 +19,9 @@ public static partial class BeatEmUpSetup
     const float FortBeachPlanePx = 8380f, FortBeachPlaneWaterRow = 1310f;   // vesitaso: px (5 palan ranta) ja veden pinnan rivi
     const float FortBeachX0 = 80600f, FortBeachImgPx = 5000f, FortBeachImgPy = 1884f, FortBeachFloorFar = 1530f, FortBeachFloorNear = 1860f, FortBeachWalkMaxPx = 4650f, FortBeachSpawnPx = 3900f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/423. Linnake: loppuranta (kuutamoranta, 6 parallaksikerrosta, kapselin laskeutumispaikka)", false, 423)]
+#endif
     static void AddFortressBeach()
     {
         if (PlayModeBlocked()) return;

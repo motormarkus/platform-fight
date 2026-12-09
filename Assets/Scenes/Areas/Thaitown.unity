@@ -1131,6 +1131,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -1974,6 +1975,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -2861,6 +2863,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -3804,65 +3807,6 @@ MonoBehaviour:
   leanMaxX: 0
   leanY: 0
   leanSeconds: {x: 6, y: 12}
---- !u!1 &30323428
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 30323429}
-  - component: {fileID: 30323430}
-  m_Layer: 0
-  m_Name: Rexin takki
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &30323429
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 30323428}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128032.164, y: -1.2908477, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 207284961}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &30323430
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 30323428}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ade7ebc65ab6534cb7a4c5201442304, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClueSpot
-  prompt: Ota takki
-  clueId: sviitti_rexin_takki
-  clueTitle: Rexin takki
-  clueText: "S\xE4ngylle on heitetty Rexin nahkatakki. Taskussa ei ole mit\xE4\xE4n.
-    Heid\xE4t on viety t\xE4\xE4lt\xE4."
-  emptyText: "T\xE4\xE4ll\xE4 ei ole en\xE4\xE4 mit\xE4\xE4n."
-  halfWidth: 1.6
-  halfDepth: 2.6
-  requiredClue: 
-  lockedText: Lukossa.
-  closedVisual: {fileID: 0}
-  money: 0
-  anim: {fileID: 0}
-  openFrames: []
-  openFrameTime: 0.09
 --- !u!1 &30604117
 GameObject:
   m_ObjectHideFlags: 0
@@ -4452,6 +4396,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -5443,6 +5388,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -8433,6 +8379,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -9175,6 +9122,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -10634,6 +10582,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -12733,54 +12682,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &156042321
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 156042322}
-  - component: {fileID: 156042323}
-  m_Layer: 0
-  m_Name: Korun tuike
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &156042322
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 156042321}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128027.55, y: 1.9721572, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 207284961}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &156042323
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 156042321}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a68d3def1db30c94f9c1d3d68e13768e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClueGlint
-  clueId: sviitti_chrissyn_koru
-  size: 0.22
-  pulseSpeed: 3.1
-  color: {r: 1, g: 0.97, b: 0.8, a: 1}
 --- !u!1 &160327200
 GameObject:
   m_ObjectHideFlags: 0
@@ -14264,6 +14165,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -15307,6 +15209,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -15536,6 +15439,7 @@ MonoBehaviour:
   depthLimits: []
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 121010.664
   camMaxX: 121091.68
@@ -16436,6 +16340,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -17540,44 +17445,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
---- !u!1 &207284960
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 207284961}
-  m_Layer: 0
-  m_Name: Sviitin vihjeet
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &207284961
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 207284960}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 342348817}
-  - {fileID: 423214487}
-  - {fileID: 1838447443}
-  - {fileID: 156042322}
-  - {fileID: 1385949449}
-  - {fileID: 30323429}
-  - {fileID: 1357290362}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &207817382
 GameObject:
   m_ObjectHideFlags: 0
@@ -17630,6 +17497,7 @@ MonoBehaviour:
   - {x: 128042.64, y: -1.39915}
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 128010.664
   camMaxX: 128031.98
@@ -20646,6 +20514,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -22494,6 +22363,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -22576,6 +22446,111 @@ MonoBehaviour:
   punch2TimeScale: 1
   LastBlockTime: -99
   LastGetUpTime: -99
+--- !u!1 &259663095
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 259663096}
+  - component: {fileID: 259663098}
+  - component: {fileID: 259663097}
+  m_Layer: 0
+  m_Name: Chrissyn koru (kuva)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &259663096
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 259663095}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128027.31, y: 1.4875664, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 748019071}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &259663097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 259663095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0c207cd8587f045b3bf9565bbc5ebe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueHide
+  clueId: sviitti_chrissyn_koru
+--- !u!212 &259663098
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 259663095}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -9900
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: a5a190d368c994d43b46c0f2a7b5a3e4, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 0.7141339, y: 0.19128588}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &261410025
 GameObject:
   m_ObjectHideFlags: 0
@@ -23392,6 +23367,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -24758,6 +24734,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -26192,6 +26169,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -26938,6 +26916,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -29109,6 +29088,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -29460,65 +29440,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
---- !u!1 &342348816
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 342348817}
-  - component: {fileID: 342348818}
-  m_Layer: 0
-  m_Name: Chrissyn koru
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &342348817
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 342348816}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128027.31, y: -1.2908477, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 207284961}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &342348818
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 342348816}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ade7ebc65ab6534cb7a4c5201442304, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClueSpot
-  prompt: Ota koru
-  clueId: sviitti_chrissyn_koru
-  clueTitle: Chrissyn koru
-  clueText: "Y\xF6p\xF6yd\xE4ll\xE4 on Chrissyn hopeinen koru, ketju katkennut. H\xE4n
-    oli t\xE4\xE4ll\xE4, mutta ei en\xE4\xE4."
-  emptyText: "T\xE4\xE4ll\xE4 ei ole en\xE4\xE4 mit\xE4\xE4n."
-  halfWidth: 1.6
-  halfDepth: 2.6
-  requiredClue: 
-  lockedText: Lukossa.
-  closedVisual: {fileID: 0}
-  money: 0
-  anim: {fileID: 0}
-  openFrames: []
-  openFrameTime: 0.09
 --- !u!1 &343009447
 GameObject:
   m_ObjectHideFlags: 0
@@ -30266,6 +30187,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -31979,6 +31901,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -33566,6 +33489,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -33890,6 +33814,7 @@ MonoBehaviour:
   depthLimits: []
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 20010.66
   camMaxX: 20010.66
@@ -34975,6 +34900,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -35682,6 +35608,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -37092,6 +37019,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -38294,6 +38222,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -39599,111 +39528,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &423214486
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 423214487}
-  - component: {fileID: 423214489}
-  - component: {fileID: 423214488}
-  m_Layer: 0
-  m_Name: Chrissyn koru (kuva)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &423214487
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 423214486}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128027.31, y: 1.959405, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 207284961}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &423214488
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 423214486}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d0c207cd8587f045b3bf9565bbc5ebe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClueHide
-  clueId: sviitti_chrissyn_koru
---- !u!212 &423214489
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 423214486}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -9900
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a5a190d368c994d43b46c0f2a7b5a3e4, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 0.7141339, y: 0.19128588}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
 --- !u!1 &425488156
 GameObject:
   m_ObjectHideFlags: 0
@@ -40910,6 +40734,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -42048,6 +41873,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -43326,6 +43152,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -45521,6 +45348,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -46670,6 +46498,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -47836,6 +47665,7 @@ MonoBehaviour:
   depthLimits: []
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 107903.32
   camMaxX: 108250.53
@@ -50240,6 +50070,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -51003,6 +50834,7 @@ MonoBehaviour:
   - {x: 109093.695, y: -1.0803403}
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 109010.664
   camMaxX: 109083.02
@@ -51580,6 +51412,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -52868,6 +52701,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -54055,6 +53889,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -55223,6 +55058,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -55913,6 +55749,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -57113,6 +56950,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -58323,6 +58161,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -58916,6 +58755,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -62215,6 +62055,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -63208,6 +63049,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -64491,6 +64333,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -65094,6 +64937,54 @@ MonoBehaviour:
   arrivalTime: 0.7
   manualOnly: 0
   alreadyBlack: 0
+--- !u!1 &678635345
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 678635346}
+  - component: {fileID: 678635347}
+  m_Layer: 0
+  m_Name: Korun tuike
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &678635346
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678635345}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128027.31, y: 1.6278427, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 748019071}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &678635347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678635345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a68d3def1db30c94f9c1d3d68e13768e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueGlint
+  clueId: sviitti_chrissyn_koru
+  size: 0.34
+  pulseSpeed: 1.9
+  color: {r: 1, g: 0.97, b: 0.8, a: 1}
 --- !u!1 &679651737
 GameObject:
   m_ObjectHideFlags: 0
@@ -67098,6 +66989,54 @@ Transform:
   - {fileID: 1499519827}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &714039564
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 714039565}
+  - component: {fileID: 714039566}
+  m_Layer: 0
+  m_Name: Korun tuike
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &714039565
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 714039564}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128027.55, y: 1.5003188, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 748019071}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &714039566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 714039564}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a68d3def1db30c94f9c1d3d68e13768e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueGlint
+  clueId: sviitti_chrissyn_koru
+  size: 0.22
+  pulseSpeed: 3.1
+  color: {r: 1, g: 0.97, b: 0.8, a: 1}
 --- !u!1 &716062499
 GameObject:
   m_ObjectHideFlags: 0
@@ -68271,6 +68210,44 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+--- !u!1 &748019070
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 748019071}
+  m_Layer: 0
+  m_Name: Sviitin vihjeet
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &748019071
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 748019070}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1040372711}
+  - {fileID: 259663096}
+  - {fileID: 856815224}
+  - {fileID: 714039565}
+  - {fileID: 678635346}
+  - {fileID: 1552685938}
+  - {fileID: 1248488896}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &749542088
 GameObject:
   m_ObjectHideFlags: 0
@@ -69156,6 +69133,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -71313,6 +71291,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -71986,6 +71965,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -72637,6 +72617,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -74057,6 +74038,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -74835,6 +74817,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -76003,6 +75986,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -76784,6 +76768,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -77721,6 +77706,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -78525,6 +78511,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -80871,6 +80858,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -81504,6 +81492,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -82151,6 +82140,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -83109,6 +83099,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -83276,6 +83267,54 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &856815223
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 856815224}
+  - component: {fileID: 856815225}
+  m_Layer: 0
+  m_Name: Korun tuike
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &856815224
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856815223}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128027.086, y: 1.5640807, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 748019071}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &856815225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856815223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a68d3def1db30c94f9c1d3d68e13768e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueGlint
+  clueId: sviitti_chrissyn_koru
+  size: 0.3
+  pulseSpeed: 2.4
+  color: {r: 1, g: 0.97, b: 0.8, a: 1}
 --- !u!1 &857441735
 GameObject:
   m_ObjectHideFlags: 0
@@ -84240,6 +84279,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -86009,6 +86049,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -86646,6 +86687,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -87746,6 +87788,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -88444,6 +88487,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -92188,6 +92232,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -93053,6 +93098,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -94555,6 +94601,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -95248,6 +95295,7 @@ MonoBehaviour:
   depthLimits: []
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 140010.67
   camMaxX: 140069.3
@@ -96078,6 +96126,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -96473,6 +96522,7 @@ MonoBehaviour:
   depthLimits: []
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 125010.664
   camMaxX: 125010.664
@@ -97203,6 +97253,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -97338,6 +97389,7 @@ MonoBehaviour:
   - {x: 130092.07, y: -1.6797026}
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 130010.664
   camMaxX: 130081.41
@@ -98006,6 +98058,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -99542,6 +99595,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -100782,6 +100836,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -100933,6 +100988,65 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 5d46a2e4e6b0b9547833acf86350fb71, type: 3}
   spriteSet: Hummeri
   countMul: 1
+--- !u!1 &1040372710
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1040372711}
+  - component: {fileID: 1040372712}
+  m_Layer: 0
+  m_Name: Chrissyn koru
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1040372711
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1040372710}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128027.31, y: -1.2908477, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 748019071}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1040372712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1040372710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ade7ebc65ab6534cb7a4c5201442304, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueSpot
+  prompt: Ota koru
+  clueId: sviitti_chrissyn_koru
+  clueTitle: Chrissyn koru
+  clueText: "Y\xF6p\xF6yd\xE4ll\xE4 on Chrissyn hopeinen koru, ketju katkennut. H\xE4n
+    oli t\xE4\xE4ll\xE4, mutta ei en\xE4\xE4."
+  emptyText: "T\xE4\xE4ll\xE4 ei ole en\xE4\xE4 mit\xE4\xE4n."
+  halfWidth: 1.6
+  halfDepth: 2.6
+  requiredClue: 
+  lockedText: Lukossa.
+  closedVisual: {fileID: 0}
+  money: 0
+  anim: {fileID: 0}
+  openFrames: []
+  openFrameTime: 0.09
 --- !u!1 &1042435631
 GameObject:
   m_ObjectHideFlags: 0
@@ -102933,6 +103047,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -104362,6 +104477,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -105759,6 +105875,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -106588,6 +106705,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -107185,6 +107303,7 @@ MonoBehaviour:
   depthLimits: []
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 112011.65
   camMaxX: 112058.35
@@ -107816,6 +107935,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -108887,6 +109007,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -111652,6 +111773,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -112758,6 +112880,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -113910,6 +114033,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -114526,6 +114650,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -116695,6 +116820,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -117170,6 +117296,97 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1248488895
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1248488896}
+  - component: {fileID: 1248488897}
+  m_Layer: 0
+  m_Name: Rexin takki (kuva)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1248488896
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1248488895}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128032.164, y: 1.3600425, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 748019071}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1248488897
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1248488895}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -9900
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: fa6fa23a0e3bdd44b825f484077aac25, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.4867163, y: 0.7651435}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &1252591790
 GameObject:
   m_ObjectHideFlags: 0
@@ -118123,6 +118340,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -121003,6 +121221,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -121923,6 +122142,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -122946,6 +123166,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -124485,6 +124706,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -126199,6 +126421,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -127054,6 +127277,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -128085,97 +128309,6 @@ Transform:
   - {fileID: 2123810776}
   m_Father: {fileID: 1055445619}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1357290361
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1357290362}
-  - component: {fileID: 1357290363}
-  m_Layer: 0
-  m_Name: Rexin takki (kuva)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1357290362
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1357290361}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128032.164, y: 1.3600425, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 207284961}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &1357290363
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1357290361}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -9900
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fa6fa23a0e3bdd44b825f484077aac25, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.4867163, y: 0.7651435}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
 --- !u!1 &1358496290
 GameObject:
   m_ObjectHideFlags: 0
@@ -129055,6 +129188,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -130204,54 +130338,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &1385949448
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1385949449}
-  - component: {fileID: 1385949450}
-  m_Layer: 0
-  m_Name: Korun tuike
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1385949449
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1385949448}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128027.31, y: 2.0996811, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 207284961}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1385949450
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1385949448}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a68d3def1db30c94f9c1d3d68e13768e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClueGlint
-  clueId: sviitti_chrissyn_koru
-  size: 0.34
-  pulseSpeed: 1.9
-  color: {r: 1, g: 0.97, b: 0.8, a: 1}
 --- !u!1 &1388823203
 GameObject:
   m_ObjectHideFlags: 0
@@ -132169,6 +132255,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -132831,6 +132918,7 @@ MonoBehaviour:
   depthLimits: []
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 126010.664
   camMaxX: 126093.49
@@ -134955,6 +135043,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -135870,6 +135959,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -137082,6 +137172,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -138070,6 +138161,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -139653,6 +139745,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -140755,6 +140848,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -142108,6 +142202,7 @@ MonoBehaviour:
   - {x: 107061.75, y: -1.1441022}
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 107010.664
   camMaxX: 107051.08
@@ -143009,6 +143104,65 @@ MonoBehaviour:
   keepDebris: 0
   alwaysBreak: 0
   thrownBy: {fileID: 0}
+--- !u!1 &1552685937
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1552685938}
+  - component: {fileID: 1552685939}
+  m_Layer: 0
+  m_Name: Rexin takki
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1552685938
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1552685937}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128032.164, y: -1.2908477, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 748019071}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1552685939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1552685937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ade7ebc65ab6534cb7a4c5201442304, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueSpot
+  prompt: Ota takki
+  clueId: sviitti_rexin_takki
+  clueTitle: Rexin takki
+  clueText: "S\xE4ngylle on heitetty Rexin nahkatakki. Taskussa ei ole mit\xE4\xE4n.
+    Heid\xE4t on viety t\xE4\xE4lt\xE4."
+  emptyText: "T\xE4\xE4ll\xE4 ei ole en\xE4\xE4 mit\xE4\xE4n."
+  halfWidth: 1.6
+  halfDepth: 2.6
+  requiredClue: 
+  lockedText: Lukossa.
+  closedVisual: {fileID: 0}
+  money: 0
+  anim: {fileID: 0}
+  openFrames: []
+  openFrameTime: 0.09
 --- !u!1 &1552941118
 GameObject:
   m_ObjectHideFlags: 0
@@ -143995,6 +144149,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -145683,6 +145838,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -147988,6 +148144,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -148675,6 +148832,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -151411,6 +151569,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -152127,6 +152286,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -153765,6 +153925,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -154482,6 +154643,7 @@ MonoBehaviour:
   depthLimits: []
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 170008.2
   camMaxX: 170070.52
@@ -156084,6 +156246,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -157230,6 +157393,7 @@ MonoBehaviour:
   depthLimits: []
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 116010.664
   camMaxX: 116034.42
@@ -158419,6 +158583,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -161380,6 +161545,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -161996,6 +162162,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -165611,6 +165778,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -166837,6 +167005,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -168301,54 +168470,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
---- !u!1 &1838447442
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1838447443}
-  - component: {fileID: 1838447444}
-  m_Layer: 0
-  m_Name: Korun tuike
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1838447443
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1838447442}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128027.086, y: 2.0359192, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 207284961}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1838447444
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1838447442}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a68d3def1db30c94f9c1d3d68e13768e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClueGlint
-  clueId: sviitti_chrissyn_koru
-  size: 0.3
-  pulseSpeed: 2.4
-  color: {r: 1, g: 0.97, b: 0.8, a: 1}
 --- !u!1 &1840274438
 GameObject:
   m_ObjectHideFlags: 0
@@ -169360,6 +169481,7 @@ MonoBehaviour:
   - {x: 106088.26, y: -2.9485657}
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 106010.664
   camMaxX: 106077.59
@@ -170435,6 +170557,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -171128,6 +171251,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -172046,6 +172170,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -172279,6 +172404,7 @@ MonoBehaviour:
   depthLimits: []
   minDepthLimits: []
   backScale: 1
+  actorScale: 1
   depthLimitsExceedMax: 0
   camMinX: 118010.664
   camMaxX: 118031.98
@@ -173499,6 +173625,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -176115,6 +176242,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -177266,6 +177394,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -180193,6 +180322,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -181519,6 +181649,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -183464,6 +183595,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -185279,6 +185411,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -186118,6 +186251,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -186969,6 +187103,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -187784,6 +187919,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -189744,6 +189880,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -191458,6 +191595,7 @@ MonoBehaviour:
   deathVoice: {fileID: 0}
   lowHealthVoice: {fileID: 0}
   lowHealthVolume: 1
+  midHealthVoice: {fileID: 0}
   damagedIdleSprites: []
   damagedTauntSounds: []
   damagedFraction: 0.3
@@ -192154,4 +192292,4 @@ SceneRoots:
   - {fileID: 1106314003}
   - {fileID: 1462014070}
   - {fileID: 382737690}
-  - {fileID: 207284961}
+  - {fileID: 748019071}

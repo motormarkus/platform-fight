@@ -12,7 +12,9 @@ public static partial class BeatEmUpSetup
 {
     const float MelvinScale = 1.2f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/382. Las Vegas: Melvin (mikkiständi: taklaus, swingi; ständittä jabi, takasuora, potku)", false, 382)]
+#endif
     static void AddVegasMelvin()
     {
         if (PlayModeBlocked()) return;

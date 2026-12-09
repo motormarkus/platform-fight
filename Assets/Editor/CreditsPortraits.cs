@@ -11,7 +11,9 @@ using UnityEngine;
 /// </summary>
 public static class CreditsPortraits
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/427. Lopputekstit: rakenna muotokuvat", false, 427)]
+#endif
     static void Menu() { Run(true); }
 
     public static void RunBatch() { Run(false); }

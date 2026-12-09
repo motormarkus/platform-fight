@@ -7,7 +7,9 @@ using UnityEngine;
 /// <summary>Valikko 390: Sohvi (kasinon baari) kokoon 1,15 suoraan Vegas-scenessä (ei koko erän ajoa).</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/390. Las Vegas: Sohvi kokoon 1,35, tiski vyötäröllä (kasinon baari)", false, 390)]
+#endif
     static void VegasSohviSize()
     {
         if (PlayModeBlocked()) return;

@@ -15,7 +15,9 @@ public static partial class BeatEmUpSetup
     const string BossRoom1AreaName = "Muurin pomohuone 1";
     const float BossRoom1X0 = 79180f, BossRoomImgW = 2172f, BossRoomImgH = 724f, BossRoomLeftDoorPx = 141f, BossRoomRightDoorPx = 2172f + 2009f, HallBossDoorPx = 4f * 1672f + 1530f, BossRoomFloorRow = 560f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/351. Linnake: ensimmäinen pomohuone (tausta, ovi salista, oikea ovi lukossa)", false, 351)]
+#endif
     static void AddFortressBossRoom1()
     {
         if (PlayModeBlocked()) return;

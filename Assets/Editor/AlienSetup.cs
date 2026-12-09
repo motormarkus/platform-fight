@@ -102,7 +102,9 @@ public static partial class BeatEmUpSetup
         return e;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/332. Koe-olento (alien-pomo): laboratorioon (tai kuun pinnan päähän)", false, 332)]
+#endif
     static void AddAlienToMoon()
     {
         if (PlayModeBlocked()) return;

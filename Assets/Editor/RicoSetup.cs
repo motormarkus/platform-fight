@@ -10,7 +10,9 @@ using UnityEngine;
 /// Vangit ja vartijat tappelevat keskenään (fightsEveryone, brawlGroup "Vangit"); sijoitus FreeSpot-apurilla ettei mikään ole päällekkäin.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/368. Vankila: Rico (jabi, takasuora, koukku, etupotku, roundhouse)", false, 368)]
+#endif
     static void AddPrisonRico()
     {
         if (PlayModeBlocked()) return;

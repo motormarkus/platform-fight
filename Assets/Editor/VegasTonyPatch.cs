@@ -12,7 +12,9 @@ public static partial class BeatEmUpSetup
 {
     const int TonyHealth = 442;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/402. Las Vegas: Tankki-Tony (ilmalento yhdellä kuvalla, elämät -15 %)", false, 402)]
+#endif
     static void PatchVegasTonys()
     {
         if (PlayModeBlocked()) return;

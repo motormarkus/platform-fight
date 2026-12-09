@@ -10,7 +10,9 @@ using UnityEngine;
 /// Osuma-, kaatumis-, nousu- ja suojakuvia ei ole vielä: niiden tilalla on väliaikaisesti idle-kuva.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/329. Kuurobotit: kuun pinnalle", false, 329)]
+#endif
     static void AddMoonRobots()
     {
         if (PlayModeBlocked()) return;
@@ -48,7 +50,9 @@ public static partial class BeatEmUpSetup
         finally { if (openedHere && scene.IsValid()) EditorSceneManager.CloseScene(scene, true); }
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/330. Kiinan muuri kerralla (327 muuri, 328 mongolisoturit, 329 kuurobotit, 333 laboratorion pomo ja olio)", false, 330)]
+#endif
     static void BuildWholeWall()
     {
         if (PlayModeBlocked()) return;

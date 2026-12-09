@@ -8,7 +8,9 @@ using UnityEngine;
 /// Valikko 335 lisää hänet juhlahalliin: seisoo, kävelee, elehtii ja tanssii (NpcStroller). Ei taistelija eikä lyötävissä.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/335. Nadine: juhlahalliin (seisoo, kävelee, elehtii, tanssii)", false, 335)]
+#endif
     static void AddNadine()
     {
         if (PlayModeBlocked()) return;

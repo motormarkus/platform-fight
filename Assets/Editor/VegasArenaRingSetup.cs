@@ -55,7 +55,9 @@ public static partial class BeatEmUpSetup
         return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/434. Las Vegas: WTF-areenan katsomo ja kehä (yleisö kannustaa, aulan ovi auki)", false, 434)]
+#endif
     static void AddVegasArenaRing()
     {
         if (PlayModeBlocked()) return;

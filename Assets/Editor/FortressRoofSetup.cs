@@ -15,7 +15,9 @@ public static partial class BeatEmUpSetup
     const string FortRoofAreaName = "Linnakkeen katto";
     const float FortRoofX0 = 79320f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/417. Linnake: katto (5 kuvaa, laukaisualusta, alus, hissi Kenraalin huoneesta)", false, 417)]
+#endif
     static void AddFortressRoof()
     {
         if (PlayModeBlocked()) return;

@@ -7,7 +7,9 @@ using UnityEngine;
 /// <summary>Violetti Vegasin baariin (valikko 386): NpcWalker-kopio Violettista (Muurin juhlahalli): seisoo, kävelee, puhuu, tanssii ja nojaa tiskiin baarin lattialla. Ei taistelija eikä lyötävissä. Aja valikko 379 ensin.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/386. Las Vegas: Violetti baariin (kävelee, tanssii, nojaa tiskiin)", false, 386)]
+#endif
     static void AddVegasViolet()
     {
         if (PlayModeBlocked()) return;

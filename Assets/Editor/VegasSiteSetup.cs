@@ -10,7 +10,9 @@ using UnityEngine;
 /// Huom: valikon 378 uudelleenajo palauttaa kadun alkuperäiseksi; aja sitten 392 uudelleen.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/392. Las Vegas: rakennustyömaa kadun jatkoksi (4 kerrosta, tikkaat, vihut, kaasupullot)", false, 392)]
+#endif
     static void AddVegasSite()
     {
         if (PlayModeBlocked()) return;

@@ -12,7 +12,9 @@ public static partial class BeatEmUpSetup
     const float RoccoFlatDoorPx = 2155f, RoccoStreetDoorX = 0.35f, RoccoCorrX0 = 59200f, RoccoCorrFloorPx = 712f, RoccoCorrDoorPx = 213f, RoccoElevatorPx = 3530f, RoccoTvPx = 732f, RoccoLaundryX0 = 59400f, RoccoLaundryFloorPx = 715f, RoccoLaundryElevPx = 702f, RoccoLaundryDoorPx = 2945f, RoccoLobbyX0 = 59600f, RoccoLobbyFloorPx = 715f, RoccoLobbyStreetPx = 140f, RoccoLobbyGreenPx = 1015f, RoccoLobbyElevPx = 1615f;   // käytävä: oven 313 ja hissin kohdat kuvassa (px)                       // kämpän ulko-ovi (kuvan px) ja katuoven x
     static readonly Vector2[] RoccoFlatWindowsPx = { new Vector2(470f, 392f), new Vector2(2000f + 1000f, 392f), new Vector2(2000f + 1945f, 390f) };   // läpinäkyvien ikkunoiden keskikohdat koko kämpän kuvassa (px; vasen kuva ensin: makuuhuoneen ikkuna, sitten aloituskuvan kaksi)
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/341. Roccon kämppä + 3. kerroksen käytävä (pelin aloitusovi kadulla)", false, 341)]
+#endif
     public static void CreateRoccoFlat()
     {
         if (PlayModeBlocked()) return;
@@ -301,7 +303,9 @@ public static partial class BeatEmUpSetup
         Info("Roccon kämppä ja käytävä luotu (x " + RoccoFlatX0.ToString("0") + " ja " + RoccoCorrX0.ToString("0") + "). Katuovi x " + RoccoStreetDoorX.ToString("0.00") + " vie käytävään hissin eteen, hissi vie takaisin kadulle, ovi 313 (vasemmalla) vie kämppään ja kämpän ovi takaisin 313:n eteen.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/342. Pyykkitupa auki / kiinni (testi, pelin aikana: aulan vihreä ovi vie kellariin)", false, 342)]
+#endif
     static void ToggleLaundryTest()
     {
         if (!EditorApplication.isPlaying) { Info("Aja pelin aikana. Aulan vihreä ovi vie kellarin pyykkituvalle, kun tämä on päällä (sivutehtävä avaa sen myöhemmin)."); return; }

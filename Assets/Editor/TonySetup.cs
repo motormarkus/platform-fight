@@ -12,7 +12,9 @@ public static partial class BeatEmUpSetup
 {
     const float TonyScale = 1.15f, TonyKnockScale = 0.94f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/380. Las Vegas: Tankki-Tony (jabi, takasuora, korkea potku, heitto, suojaus)", false, 380)]
+#endif
     static void AddVegasTony()
     {
         if (PlayModeBlocked()) return;

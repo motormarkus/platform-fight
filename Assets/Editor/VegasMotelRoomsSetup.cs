@@ -15,7 +15,9 @@ public static partial class BeatEmUpSetup
 {
     const float VegasMotelRoomX0 = 113000f, VegasMotelRoomStep = 400f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/404. Las Vegas: motellin huoneet ovien taakse (101–103 alhaalla, 201–205 parvekkeella)", false, 404)]
+#endif
     static void AddVegasMotelRooms()
     {
         if (PlayModeBlocked()) return;

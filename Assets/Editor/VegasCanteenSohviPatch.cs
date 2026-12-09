@@ -7,7 +7,9 @@ using UnityEngine;
 /// <summary>Valikko 412: kanttiinin Sohvi hanan kohdalle (kuvan x ~4007 px) ja jalat 985 px:n kohtaan, jotta hän ei näytä seisovan tiskin sisässä eivätkä kengät näy tiskin alta. Idempotentti: asettaa absoluuttiset paikat. Siirtää vain olemassa olevaa Sohvia (ei rakenna kanttiinia uudelleen).</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/412. Las Vegas: kanttiinin Sohvi hanan kohdalle ja kengät piiloon", false, 412)]
+#endif
     static void FixCanteenSohvi()
     {
         if (PlayModeBlocked()) return;

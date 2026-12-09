@@ -7,7 +7,9 @@ using UnityEngine;
 /// <summary>Valikko 391: kaasupullot Vegasin kadulle (testipaikat; lopullinen paikka rakennustyömaa). Kuva Assets/Sprites/Rekvisiitta/kaasupullo.png. Toiminta GasCylinder.cs.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/391. Las Vegas: kaasupullot kadulle (lyö: sihisee, lähtee rakettina, räjähtää)", false, 391)]
+#endif
     static void AddVegasGas()
     {
         if (PlayModeBlocked()) return;

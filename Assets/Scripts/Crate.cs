@@ -75,6 +75,16 @@ public class Crate : MonoBehaviour
     public int throwDamage = 16;
     [Tooltip("Kuinka läheltä lentävä laatikko osuu viholliseen (x ja syvyys).")]
     public float hitRadiusX = 0.9f, hitRadiusY = 0.5f;
+    [Tooltip("Roskapönttö: kun heitetty esine osuu viholliseen, näistä lentää satunnaisia roskia ulos (koriste).")]
+    public Sprite[] spillSprites;
+    public int spillCount = 7;
+    [Tooltip("Harvoin (hatChance) osuman saanut vihu saa tämän päähänsä muutamaksi sekunniksi.")] public Sprite hatSprite;
+    [Range(0f, 1f)] public float hatChance = 0.2f;
+    Enemy lastHitEnemy;
+    [Tooltip("Kansi, joka lentää irti kun pönttö avautuu.")] public Sprite lidSprite;
+    bool opened;   // kansi on irronnut ja roskat lentäneet: ei savua eikä uutta purkausta
+    /// Vihreä savu nousee, kun pönttö seisoo ehjänä ja kiinni.
+    public bool SmokeActive => spillSprites != null && spillSprites.Length > 0 && !opened && state == State.Idle && !lying;
     [Tooltip("Tavallinen (läpi lentävä) pöytä osuu vihuun syvyyssuunnassa näin monta kertaa laajemmalta kuin laatikko.")]
     public float tableDepthFactor = 1.6f;
     float EnemyHitRadiusY => plowThrough && breakable && !carryUpsideDown ? hitRadiusY * tableDepthFactor : hitRadiusY;
@@ -156,10 +166,25 @@ public class Crate : MonoBehaviour
     }
 
     static AudioClip[] barrelClips; static int lastBarrelClip = -1;
+    static AudioClip[] trashClanks; static int lastTrashClank = -1;
+    static AudioClip trashBreak;
     /// Tynnyrin kolme metalliääntä (Resources/Sfx/Barrel): potkusta, iskusta, heitosta ja osumasta viholliseen.
     void PlayBarrel()
     {
         if (!HasRoll || breakable) return;
+        if (spillSprites != null && spillSprites.Length > 0)
+        {
+            // roskapönttö: omat kaksi kolinaa (Resources/Sfx/Roskis/kolina_*)
+            if (trashClanks == null) trashClanks = System.Array.FindAll(Resources.LoadAll<AudioClip>("Sfx/Roskis"), c => c.name.StartsWith("kolina"));
+            if (trashClanks.Length > 0)
+            {
+                int j = Random.Range(0, trashClanks.Length);
+                if (trashClanks.Length > 1 && j == lastTrashClank) j = (j + 1) % trashClanks.Length;
+                lastTrashClank = j;
+                HitFx.PlayClip(trashClanks[j], Random.Range(0.8f, 0.95f));
+                return;
+            }
+        }
         if (barrelClips == null) barrelClips = Resources.LoadAll<AudioClip>("Sfx/Barrel");
         if (barrelClips.Length == 0) return;
         int i = Random.Range(0, barrelClips.Length);
@@ -390,6 +415,7 @@ public class Crate : MonoBehaviour
                         DustPuff.Spawn(transform.position, Mathf.RoundToInt(-transform.position.y * 100f) + 2, 1.1f);
                         break;
                     }
+                    if (thrown && HasRoll && !breakable) SpillJunk();   // roskapönttö avautuu maahan osuessaan
                     if (thrown && breakable) { HitFx.OnHit(false); LastViolent = true; Break(); }
                     else if (thrown && verticalVel < -5f)
                     {
@@ -454,7 +480,7 @@ public class Crate : MonoBehaviour
             if (alreadyHit.Contains(e) || e == thrownBy) continue;
             if (HasRoll && !breakable && thrownBy == null && e.TryDeflectBarrel(this)) return true;   // Metsuri lyö tynnyrin takaisin pelaajaa kohti
             // isku tulee lentosuunnasta: vihollinen kaatuu samaan suuntaan
-            if (e.TakeHit(throwDamage, me.x - Mathf.Sign(vel.x), true)) { any = true; alreadyHit.Add(e); }
+            if (e.TakeHit(throwDamage, me.x - Mathf.Sign(vel.x), true)) { any = true; alreadyHit.Add(e); lastHitEnemy = e; }
         }
         // Linsey ei ole vihu, mutta heitetty pöytä osuu häneenkin (hän säikähtää ja horjahtaa)
         foreach (var lin in DinerLinsey.All.ToArray())
@@ -466,11 +492,30 @@ public class Crate : MonoBehaviour
         }
         if (any)
         {
+            SpillJunk();
             PlayBarrel();
             if (firstHit) HitFx.OnHit(true);
             else HitFx.OnHitQuiet();   // joukon läpi lentäessä seuraavat osumat vain äänenä, ettei peli nykisi
         }
         return any;
+    }
+
+    /// Roskapönttö avautuu osuessaan: roskia lentää lentosuuntaan ja sivuille.
+    void SpillJunk()
+    {
+        if (opened || spillSprites == null || spillSprites.Length == 0) return;
+        opened = true;
+        if (trashBreak == null) trashBreak = Resources.Load<AudioClip>("Sfx/Roskis/hajoaa");
+        if (trashBreak != null) HitFx.PlayClip(trashBreak, 0.95f);   // pönttö avautuu: kansi irtoaa, roskat lentävät
+        if (hatSprite != null && lastHitEnemy != null && !lastHitEnemy.IsDead && Random.value < hatChance) HeadHat.Attach(lastHitEnemy, hatSprite, Random.Range(2.5f, 4f));
+        float dir = vel.x != 0f ? Mathf.Sign(vel.x) : 1f;
+        for (int i = 0; i < spillCount; i++)
+        {
+            var sp = spillSprites[Random.Range(0, spillSprites.Length)];
+            JunkPiece.Spawn(sp, transform.position, Mathf.Max(0.6f, height + 0.8f),
+                new Vector2(dir * Random.Range(1.5f, 6f) + Random.Range(-1.5f, 1.5f), Random.Range(-1.2f, 1.2f)), Random.Range(4f, 8f), SortOrder + 2);
+        }
+        if (lidSprite != null) JunkPiece.Spawn(lidSprite, transform.position, Mathf.Max(0.9f, height + 1.0f), new Vector2(-dir * Random.Range(1f, 3f), Random.Range(-0.8f, 0.8f)), Random.Range(7f, 9f), SortOrder + 3, 0.7f);
     }
 
     /// Vihollisen (pomon) heittämä: kaataa pelaajan.

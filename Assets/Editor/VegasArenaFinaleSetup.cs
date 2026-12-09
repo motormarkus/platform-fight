@@ -13,7 +13,9 @@ public static partial class BeatEmUpSetup
 {
     public static void RunArenaFinaleBatch() { batch = true; try { Step("441 areenan finaali", AddArenaFinale); } finally { batch = false; } }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/441. Las Vegas: WTF-areenan finaali (Don + Tankki-Tony, Lätkäfani + Tom kehään)", false, 441)]
+#endif
     static void AddArenaFinale()
     {
         if (PlayModeBlocked()) return;

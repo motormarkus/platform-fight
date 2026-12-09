@@ -23,7 +23,7 @@ public class WorldGlobe : MonoBehaviour
         new Place { name = "Vankila",    lat = 9.5f,  lon = -64.5f,  color = new Color(1f, 0.5f, 0.1f), scene = "Vankila", area = "Vankila", start = new Vector2(85004f, -2.2f) },   // sisäpihan portti vasemmalla (valikko 353); viidakon vieressä
         new Place { name = "Kiinan muuri", lat = 40.4f, lon = 116.0f, color = new Color(1f, 0.25f, 0.2f), scene = "Muuri", area = "Muurin kiitotie", start = new Vector2(76206f, -2.5f) },   // kiitotien vasen pää (valikko 327)
         new Place { name = "Las Vegas",  lat = 36.1f, lon = -115.2f, color = new Color(0.8f, 0.3f, 1f), scene = "Vegas", area = "Vegasin yötaivas", start = new Vector2(98006f, -2.5f) },   // kasinon katto, vasen pää kopterin vieressä (valikko 376); kadun vasen pää olisi (104004, -1.5) alueella "Vegasin katu"
-        new Place { name = "Kalapudas",  lat = 65.2f, lon = 25.4f,  color = new Color(1f, 0.55f, 0.5f), scene = "Kalapudas", area = "Kalapudas", start = new Vector2(200006f, -1.69f) },   // bonuskenttä (valikko 440), Haukiputaan kohdalla; vasen pää
+        new Place { name = "Kalapudas",  lat = 65.2f, lon = 25.4f,  color = new Color(1f, 0.55f, 0.5f), scene = "Kalapudas", area = "Kalapudas", start = new Vector2(5006f, -2.54f) },   // bonuskenttä (x 5000: pieni x, ei float-tarkkuusongelmaa) (valikko 440), Haukiputaan kohdalla; vasen pää
         new Place { name = "Uccopulco",  lat = 16.5f, lon = -100f,  color = Color.white, scene = "UccoLaiva", area = "Uccopulco", start = new Vector2(8966f, -1f) },
     };
 

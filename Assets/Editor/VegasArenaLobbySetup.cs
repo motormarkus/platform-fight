@@ -14,7 +14,9 @@ public static partial class BeatEmUpSetup
     const float VegasArenaLobbyX0 = 124000f, VegasArenaWcX0Men = 125000f, VegasArenaWcX0Women = 126000f;
     public const string ArenaSeatingClue = "Vegas: areenan katsomo";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/431. Las Vegas: WTF-areenan aula ja ravintola (ovet kadulle ja vessoihin, katsomon ovi lukossa)", false, 431)]
+#endif
     static void AddVegasArenaLobby()
     {
         if (PlayModeBlocked()) return;

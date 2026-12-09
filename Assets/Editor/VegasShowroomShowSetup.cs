@@ -9,7 +9,9 @@ using UnityEngine;
 /// Elaine/Shanice kopioidaan Aavikkobaarista, Maria ja Pablo UccoLaivasta, Violetti Muurin/Linnakkeen juhlahallista. Vaatii 376, 406 ja 409. Ajo uudelleen turvallinen.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/415. Las Vegas: showroomin esitys (pimennys, taikurin temput, taistelu, Violetti kertoo häistä) ja yleisö", false, 415)]
+#endif
     static void AddShowroomShow()
     {
         if (PlayModeBlocked()) return;

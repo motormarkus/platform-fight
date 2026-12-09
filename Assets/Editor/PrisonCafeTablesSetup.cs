@@ -8,7 +8,9 @@ using UnityEngine;
 /// Pöydät ovat koristeita (eivät mene rikki). Suojalaatikot siirretään rivien väliin, pöytäsarakkeiden rakoihin.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/364. Vankila: ruokalan puupöydät ja makkara-annokset (kaksi riviä)", false, 364)]
+#endif
     static void AddPrisonCafeTables()
     {
         if (PlayModeBlocked()) return;

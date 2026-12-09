@@ -8,7 +8,9 @@ public static partial class BeatEmUpSetup
 {
     const float PunchingBagPx = 2250f;   // x kämpän kuvassa (px), vasen kuva 0–2600
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/344. Nyrkkeilysäkki Roccon kämppään (treenaus pelin alussa)", false, 344)]
+#endif
     public static void AddPunchingBag()
     {
         if (PlayModeBlocked()) return;

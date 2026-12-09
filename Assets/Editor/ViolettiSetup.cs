@@ -8,7 +8,9 @@ using UnityEngine;
 /// Valikko 336 lisää hänet juhlahalliin: seisoo, kävelee, puhuu, tanssii ja kävelee välillä tiskille nojaamaan (kääntyy selin ja takaisin; NpcStroller). Ei taistelija eikä lyötävissä.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/336. Violetti: juhlahalliin (kävelee, puhuu, tanssii, nojaa tiskiin)", false, 336)]
+#endif
     static void AddViolettiHall()
     {
         if (PlayModeBlocked()) return;

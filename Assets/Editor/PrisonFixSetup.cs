@@ -17,7 +17,9 @@ public static partial class BeatEmUpSetup
     /// Sellien kameran lähennys: hahmot näyttävät isommilta sellissä (kuva-alan alareuna pysyy samana, yläosa rajautuu).
     const float CellZoom = 1.3f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/367. Vankila: vartijat 15 % isommiksi, poista laatikot, Rex 15 % isommaksi, sellien kamera lähemmäs, taivas ikkunoihin (nykyiseen sceneen)", false, 367)]
+#endif
     static void FixPrisonScales()
     {
         if (PlayModeBlocked()) return;
@@ -106,7 +108,9 @@ public static partial class BeatEmUpSetup
     /// Sellikäytävien (D/E) kuvat 10 % isommiksi ja lisälattiaa alas nykyiseen sceneen (ilman 355/358:n uudelleenajoa, joka rikkoisi ovien yhteydet).
     /// Vaihtaa kuvat *_iso-versioihin, skaalaa alueen mitat, ovet, vihut ja kyltit saman muunnoksen mukaan (x ja y 1,1-kertaisiksi yläreunan ja X0:n suhteen)
     /// sekä asettaa kameran pystysiirrot (alakerta alhaalla, yläkerta ylhäällä). Turvallista ajaa uudelleen (ohittaa jo korjatun).
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/369. Vankila: sellikäytävät 10 % isommiksi ja lisälattiaa alas (nykyiseen sceneen)", false, 369)]
+#endif
     static void FixHallScales()
     {
         if (PlayModeBlocked()) return;

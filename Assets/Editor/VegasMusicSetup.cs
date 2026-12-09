@@ -12,7 +12,9 @@ public static partial class BeatEmUpSetup
 {
     const string VegasMusicPath = "Assets/Audio/Musiikki/Vegas.mp3";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/400. Vegas: taustamusiikki (kappeli pitää omansa)", false, 400)]
+#endif
     static void AddVegasMusic()
     {
         if (PlayModeBlocked()) return;

@@ -10,7 +10,9 @@ public static partial class BeatEmUpSetup
 {
     const float VegasBarX0 = 105000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/379. Las Vegas: baarin sisätila (ovet, tiski, lava)", false, 379)]
+#endif
     static void AddVegasBar()
     {
         if (PlayModeBlocked()) return;

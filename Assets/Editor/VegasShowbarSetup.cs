@@ -10,7 +10,9 @@ public static partial class BeatEmUpSetup
 {
     const float VegasShowbarX0 = 120000f, VegasShowWcX0 = 121000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/406. Las Vegas: kasinon showbaari (lava, tiski, vessa peilikuvana)", false, 406)]
+#endif
     static void AddVegasShowbar()
     {
         if (PlayModeBlocked()) return;

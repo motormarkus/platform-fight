@@ -10,7 +10,9 @@ public static partial class BeatEmUpSetup
     public const string SuiteJewelId = "sviitti_chrissyn_koru", SuiteCoatId = "sviitti_rexin_takki";
     public static void RunSuiteCluesBatch() { batch = true; try { Step("442 sviitin vihjeet", AddSuiteClues); } finally { batch = false; } }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/442. Thaitown: sviitin vihjeet (Chrissyn koru, Rexin takki)", false, 442)]
+#endif
     static void AddSuiteClues()
     {
         if (PlayModeBlocked()) return;

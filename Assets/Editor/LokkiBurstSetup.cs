@@ -10,7 +10,9 @@ using UnityEngine;
 /// </summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/422. Lokki: nurkkapurkaus (kyynärpää + lennättävä tuplahyppypotku)", false, 422)]
+#endif
     static void AddLokkiBurst()
     {
         if (PlayModeBlocked()) return;

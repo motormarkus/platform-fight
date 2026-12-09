@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: 3d4ff38034111e24584a29841b9e9970
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2416787279774545514
+    second: roskis_kansi_irtoaa_0
+  - first:
+      213: 2835177894201056501
+    second: roskis_kansi_irtoaa_1
+  - first:
+      213: 984826077853843326
+    second: roskis_kansi_irtoaa_2
+  - first:
+      213: -3666378803793320056
+    second: roskis_kansi_irtoaa_3
+  - first:
+      213: -8006361313336304526
+    second: roskis_kansi_irtoaa_4
+  - first:
+      213: 2629831644951572058
+    second: roskis_kansi_irtoaa_5
+  - first:
+      213: 8212899131717937927
+    second: roskis_kansi_irtoaa_6
+  - first:
+      213: 8256318341080203822
+    second: roskis_kansi_irtoaa_7
+  - first:
+      213: 1758362990539533425
+    second: roskis_kansi_irtoaa_8
+  - first:
+      213: -3955507511861334032
+    second: roskis_kansi_irtoaa_9
+  - first:
+      213: -8240988964079707757
+    second: roskis_kansi_irtoaa_10
+  - first:
+      213: -3388546199960078645
+    second: roskis_kansi_irtoaa_11
+  - first:
+      213: 6219420282295502755
+    second: roskis_kansi_irtoaa_12
+  - first:
+      213: -8616782823726316913
+    second: roskis_kansi_irtoaa_13
+  - first:
+      213: -8972993222928729937
+    second: roskis_kansi_irtoaa_14
+  - first:
+      213: 2364620047986570012
+    second: roskis_kansi_irtoaa_15
+  - first:
+      213: -876675582502441384
+    second: roskis_kansi_irtoaa_16
+  - first:
+      213: 2742173738847432086
+    second: roskis_kansi_irtoaa_17
+  - first:
+      213: -2677039451409578373
+    second: roskis_kansi_irtoaa_18
+  - first:
+      213: -7991843191694487736
+    second: roskis_kansi_irtoaa_19
+  - first:
+      213: -3660192406500809600
+    second: roskis_kansi_irtoaa_20
+  - first:
+      213: -7063085709324285593
+    second: roskis_kansi_irtoaa_21
+  - first:
+      213: 3437651047193697136
+    second: roskis_kansi_irtoaa_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 922
+        width: 783
+        height: 332
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66f4ace9372a8120800000000000000
+      internalID: 2416787279774545514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_1
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 1136
+        width: 71
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fcd4eaf543985720800000000000000
+      internalID: 2835177894201056501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_2
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 1193
+        width: 36
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ff408991ecaad00800000000000000
+      internalID: 984826077853843326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_3
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 802
+        width: 468
+        height: 352
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 887a0eb37e76e1dc0800000000000000
+      internalID: -3666378803793320056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_4
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 1146
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27cd8271ec0b3e090800000000000000
+      internalID: -8006361313336304526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_5
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 1100
+        width: 100
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e6b6892f90f7420800000000000000
+      internalID: 2629831644951572058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_6
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 1130
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b692a1f341af170800000000000000
+      internalID: 8212899131717937927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_7
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 1076
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22c0a099c5549270800000000000000
+      internalID: 8256318341080203822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_8
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 1102
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c6d4dd2d5f66810800000000000000
+      internalID: 1758362990539533425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_9
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 1080
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ffad1900e63b19c0800000000000000
+      internalID: -3955507511861334032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_10
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 1048
+        width: 18
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3995d16233022ad80800000000000000
+      internalID: -8240988964079707757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_11
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 25
+        width: 365
+        height: 1020
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc631663f2779f0d0800000000000000
+      internalID: -3388546199960078645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_12
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 1022
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7451b7bc1df4650800000000000000
+      internalID: 6219420282295502755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 833
+        height: 947
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f820b1deca90b6880800000000000000
+      internalID: -8616782823726316913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_14
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 935
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa878576436897380800000000000000
+      internalID: -8972993222928729937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_15
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 730
+        width: 144
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13b105c761d0d020800000000000000
+      internalID: 2364620047986570012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_16
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 576
+        width: 27
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85eeea9d33c65d3f0800000000000000
+      internalID: -876675582502441384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_17
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 582
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69de760ac782e0620800000000000000
+      internalID: 2742173738847432086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_18
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 580
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7686017dce39dad0800000000000000
+      internalID: -2677039451409578373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_19
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 578
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84f0d62b5f4471190800000000000000
+      internalID: -7991843191694487736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_20
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 532
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084efe81662643dc0800000000000000
+      internalID: -3660192406500809600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_21
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 533
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 769869d18f0eafd90800000000000000
+      internalID: -7063085709324285593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roskis_kansi_irtoaa_22
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 433
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07bdab9f96df4bf20800000000000000
+      internalID: 3437651047193697136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      roskis_kansi_irtoaa_0: 2416787279774545514
+      roskis_kansi_irtoaa_1: 2835177894201056501
+      roskis_kansi_irtoaa_10: -8240988964079707757
+      roskis_kansi_irtoaa_11: -3388546199960078645
+      roskis_kansi_irtoaa_12: 6219420282295502755
+      roskis_kansi_irtoaa_13: -8616782823726316913
+      roskis_kansi_irtoaa_14: -8972993222928729937
+      roskis_kansi_irtoaa_15: 2364620047986570012
+      roskis_kansi_irtoaa_16: -876675582502441384
+      roskis_kansi_irtoaa_17: 2742173738847432086
+      roskis_kansi_irtoaa_18: -2677039451409578373
+      roskis_kansi_irtoaa_19: -7991843191694487736
+      roskis_kansi_irtoaa_2: 984826077853843326
+      roskis_kansi_irtoaa_20: -3660192406500809600
+      roskis_kansi_irtoaa_21: -7063085709324285593
+      roskis_kansi_irtoaa_22: 3437651047193697136
+      roskis_kansi_irtoaa_3: -3666378803793320056
+      roskis_kansi_irtoaa_4: -8006361313336304526
+      roskis_kansi_irtoaa_5: 2629831644951572058
+      roskis_kansi_irtoaa_6: 8212899131717937927
+      roskis_kansi_irtoaa_7: 8256318341080203822
+      roskis_kansi_irtoaa_8: 1758362990539533425
+      roskis_kansi_irtoaa_9: -3955507511861334032
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

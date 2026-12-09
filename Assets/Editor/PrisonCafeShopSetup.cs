@@ -9,7 +9,9 @@ using UnityEngine;
 /// sama taustakuva maskilla (kaistale), jolloin jalat jäävät tiskin taakse. Ajo uudelleen turvallinen.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/414. Vankila: ruokalaan Sohvi ja kauppa (tankkauspiste)", false, 414)]
+#endif
     static void AddPrisonCafeShop()
     {
         if (PlayModeBlocked()) return;

@@ -7,7 +7,9 @@ public static class PokerDealerSetup
     const string Source = "Assets/ArtSources/Poker/dealer-button.png";
     const string Target = "Assets/Resources/Poker/DealerButton.asset";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/195. Holdem: ota jakajan nappi käyttöön", false, 195)]
+#endif
     static void Install()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)

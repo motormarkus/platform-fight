@@ -7,7 +7,9 @@ using UnityEngine;
 /// Valikko tai komentorivi: -executeMethod BeatEmUpSetup.RunArenaDepthFixBatch.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/430b. Las Vegas: areenan takaraja kadun tasolle (ei seinälle)", false, 4301)]
+#endif
     static void FixArenaDepth()
     {
         if (PlayModeBlocked()) return;

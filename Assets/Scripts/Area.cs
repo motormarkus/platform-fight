@@ -125,12 +125,17 @@ public class Area : MonoBehaviour
     [Tooltip("Perspektiivi: hahmojen koko takaseinällä (maxDepthY) suhteessa eteen (minDepthY). 1 = ei perspektiiviä (esim. syvä pokerihuone 0.85).")]
     [Range(0.5f, 1f)] public float backScale = 1f;
 
+    [Tooltip("Hahmojen (hero ja vihut) koko tällä alueella kokonaisuutena, kun kuvat ovat hahmoihin nähden suuret (1 = normaali).")]
+    [Range(0.5f, 1f)] public float actorScale = 1f;
+
     /// Hahmon kuvan kerroin syvyydessä y nykyisellä alueella (takana pienempi).
     public static float DepthScale(float y)
     {
         var a = Current;
-        if (a == null || a.backScale >= 0.999f || a.maxDepthY <= a.minDepthY) return 1f;
-        return Mathf.Lerp(1f, a.backScale, Mathf.InverseLerp(a.minDepthY, a.maxDepthY, y));
+        if (a == null) return 1f;
+        float k = a.actorScale;
+        if (a.backScale >= 0.999f || a.maxDepthY <= a.minDepthY) return k;
+        return k * Mathf.Lerp(1f, a.backScale, Mathf.InverseLerp(a.minDepthY, a.maxDepthY, y));
     }
 
     /// Suurin sallittu syvyys kohdassa x (nykyisellä alueella).

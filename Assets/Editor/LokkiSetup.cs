@@ -14,7 +14,9 @@ public static partial class BeatEmUpSetup
 {
     const string LokkiAreaName = "Juna-asema";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/397. Aavikko: Lokki ensiesiintyy juna-asemalla (tulee oikealta, lyhyt puhe, voittamaton, pako)", false, 397)]
+#endif
     static void AddLokki()
     {
         if (PlayModeBlocked()) return;

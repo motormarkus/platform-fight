@@ -13,7 +13,9 @@ public static partial class BeatEmUpSetup
 {
     const string SeamMark = " ·";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/429. Taustojen saumat pois (loppuranta, rantabaari, alus)", false, 429)]
+#endif
     static void FixBackgroundSeams()
     {
         if (PlayModeBlocked()) return;

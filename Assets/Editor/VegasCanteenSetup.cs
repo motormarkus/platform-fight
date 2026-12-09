@@ -11,7 +11,9 @@ public static partial class BeatEmUpSetup
 {
     const float VegasCanteenX0 = 111000f, VegasOfficeUpX0 = 112000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/394. Las Vegas: työmaakonttorin kanttiini (ovi kadulta, Sohvi tiskillä, pöydät ja makkara-annokset)", false, 394)]
+#endif
     static void AddVegasCanteen()
     {
         if (PlayModeBlocked()) return;

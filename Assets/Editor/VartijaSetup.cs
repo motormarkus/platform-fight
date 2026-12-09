@@ -10,7 +10,9 @@ using UnityEngine;
 /// Heitettynä näytetään kaatumiskuvat.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/363. Vankila: vartijat (pamppu, kaatuessa pamppu lentää, sitten nyrkit)", false, 363)]
+#endif
     static void AddPrisonGuards()
     {
         if (PlayModeBlocked()) return;

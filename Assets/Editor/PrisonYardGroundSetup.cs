@@ -11,7 +11,9 @@ using UnityEngine;
 public static partial class BeatEmUpSetup
 {
     const float FenceStartPx = 830f, FenceEndPx = 5830f;   // aidan alku (portin aidan jälkeen) ja loppu (terminaalin seinä) pihan kuvan x:ssä, px
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/377. Vankila: pihan maa, aita, musiikki, saumat, katon lattia ja kopteri, henkilökunnan ikkunat", false, 377)]
+#endif
     static void AddPrisonYardGround()
     {
         if (PlayModeBlocked()) return;

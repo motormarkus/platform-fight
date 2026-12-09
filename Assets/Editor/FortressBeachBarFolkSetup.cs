@@ -11,7 +11,9 @@ using UnityEngine;
 /// </summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/425. Linnake: rantabaarin väki (Rex, Candi, Violetti, Tom, tanssijat ym.)", false, 425)]
+#endif
     static void AddFortressBeachBarFolk()
     {
         if (PlayModeBlocked()) return;

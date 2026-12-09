@@ -14,7 +14,9 @@ public static partial class BeatEmUpSetup
 {
     const float FortShipX0 = 79600f, FortShipImgPx = 5000f, FortShipImgPy = 2400f, FortShipFloorFar = 1520f, FortShipFloorNear = 1960f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/418. Linnake: aluksen sisätilat (cargo, hytti, ohjaamo)", false, 418)]
+#endif
     static void AddFortressShip()
     {
         if (PlayModeBlocked()) return;

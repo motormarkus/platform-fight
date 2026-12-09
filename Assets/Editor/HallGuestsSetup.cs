@@ -16,7 +16,9 @@ public static partial class BeatEmUpSetup
         "Kovis", "Mongolisoturi", "Punkkari", "Samoalainen", "Pensalenkkari", "Kuurobotti", "Prätkäjätkä", "Mainari", "Puliukko", "Betty", "Rekkamies",
     };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/337. Juhlahalli: vieraat (Tom, Betty, Rekkamies, Kovikset, punkkarit, ...) ja Sohvi tiskille", false, 337)]
+#endif
     static void AddHallGuests()
     {
         if (PlayModeBlocked()) return;
@@ -144,7 +146,9 @@ public static partial class BeatEmUpSetup
         finally { foreach (var sc in opened) if (sc.IsValid()) EditorSceneManager.CloseScene(sc, true); }
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/339. Linnake kerralla (vain linnake: 340 halli + 334 gestapot, 335 Nadine, 336 Violetti, 337 vieraat, 338 aloitus linnakkeen edestä)", false, 339)]
+#endif
     static void BuildWholeFortress()
     {
         if (PlayModeBlocked()) return;

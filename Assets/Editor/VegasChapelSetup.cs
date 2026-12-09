@@ -11,7 +11,9 @@ public static partial class BeatEmUpSetup
 {
     const float VegasChapelX0 = 109000f, VegasPawnX0 = 110000f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/389. Las Vegas: hääkappeli ja panttilainaamo (sisätilat ja ovet)", false, 389)]
+#endif
     static void AddVegasChapelPawn()
     {
         if (PlayModeBlocked()) return;

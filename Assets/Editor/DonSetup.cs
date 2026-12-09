@@ -13,7 +13,9 @@ public static partial class BeatEmUpSetup
 {
     const float DonScale = 1.2f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/383. Las Vegas: Don + kaksi Tankki-Tonya vartijoina", false, 383)]
+#endif
     static void AddVegasDon()
     {
         if (PlayModeBlocked()) return;

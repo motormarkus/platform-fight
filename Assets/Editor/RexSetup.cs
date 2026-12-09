@@ -10,7 +10,9 @@ using UnityEngine;
 /// Kuvat: Assets/Sprites/Viholliset/rex_*.png (Tools/RexAssets/make_rex_sheets.py ja make_rex_block.py). Hurt/kaatuminen/nousu puuttuvat vielä.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/365. Vankila: Rex (sellin E13 sisätila, Rex taistelee heron rinnalla)", false, 365)]
+#endif
     static void AddPrisonRex()
     {
         if (PlayModeBlocked()) return;

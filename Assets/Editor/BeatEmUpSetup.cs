@@ -38,7 +38,9 @@ public static partial class BeatEmUpSetup
         else EditorUtility.DisplayDialog("Beat em up", msg, "OK");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/29. Rakenna koko katu uudestaan (tausta, ovet, rekvisiitta, viholliset)", false, 29)]
+#endif
     static void RebuildStreet()
     {
         if (PlayModeBlocked()) return;
@@ -97,7 +99,9 @@ public static partial class BeatEmUpSetup
         Info("Koko katu rakennettu: talo, baari, S-Club ja kadun jatko, ovet, moottoripyörät, laatikot ja viholliset.\nYksityiskohdat Console-ikkunassa.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/1. Aseta ja leikkaa kaikki spritet", false, 1)]
+#endif
     static void FixImportSettings()
     {
         var report = new List<string>();
@@ -502,7 +506,9 @@ public static partial class BeatEmUpSetup
     // Mitattu kuvasta: jalkakäytävän pinta riveillä 592–615, kynnyksen etureuna 615–637.
     const float CurbTopRow = 615f, CurbBottomRow = 637f, WallBaseRow = 590f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/4. Aseta katutausta", false, 4)]
+#endif
     static void SetupBackground()
     {
         var ti = AssetImporter.GetAtPath(BackgroundPath) as TextureImporter;
@@ -589,7 +595,9 @@ public static partial class BeatEmUpSetup
             $"Tausta lisätty ({BackgroundRepeats} × {wU:0.0} yksikköä). Testikatu piilotettu.\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/5. Päivitä kävely ja juoksu", false, 5)]
+#endif
     static void UpdateWalk()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -613,7 +621,9 @@ public static partial class BeatEmUpSetup
         Info( $"Kävely: {walk.Length} kuvaa ({pc.walkFrameTime:0.000} s/kuva)\nJuoksu: {run.Length} kuvaa ({pc.runSpriteFrameTime:0.000} s/kuva) (Shift)\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/6. Päivitä äänet", false, 6)]
+#endif
     static void UpdateSounds()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -636,7 +646,9 @@ public static partial class BeatEmUpSetup
     // Pelin taustamusiikki (tiedostonimi ilman päätettä kansiossa Assets/Audio/Musiikki)
     const string MusicName = "Turpaan vaan";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/7. Aseta taustamusiikki", false, 7)]
+#endif
     static void SetupMusic()
     {
         var paths = AssetDatabase.FindAssets("t:AudioClip", new[] { "Assets/Audio/Musiikki" })
@@ -675,7 +687,9 @@ public static partial class BeatEmUpSetup
             $"Taustamusiikki: {Path.GetFileName(path)}\nSoitetaan silmukkana, voimakkuus 1.0 (säädä Musiikki-objektista).\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/70. Toinen pelattava hahmo (Ruby)", false, 70)]
+#endif
     static void SetupHeroine()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -733,7 +747,9 @@ public static partial class BeatEmUpSetup
              "\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/3. Päivitä lyöntikombo", false, 3)]
+#endif
     static void UpdateCombo()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -788,7 +804,9 @@ public static partial class BeatEmUpSetup
         };
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/2. Luo pelaaja ja testikatu sceneen", false, 2)]
+#endif
     static void CreateScene()
     {
         Sprite[] idle = LoadSprites(IdleName);
@@ -844,7 +862,9 @@ public static partial class BeatEmUpSetup
 
     const string EnemyFolder = "Assets/Sprites/Viholliset";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/8. Lisää vihollinen (Kovis)", false, 8)]
+#endif
     static void AddEnemy()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -945,7 +965,9 @@ public static partial class BeatEmUpSetup
         new Vector2(160f, -2.0f), new Vector2(163f, -3.3f), new Vector2(166f, -2.6f), // pelihalli: kadun loppu
     };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/9. Lisää Koviksia kadulle", false, 9)]
+#endif
     static void AddKovisGroups()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -992,7 +1014,9 @@ public static partial class BeatEmUpSetup
     // Kadun kuvasarjassa S-Clubin oven keskikohta (pikseleinä sarjan vasemmasta reunasta) ja sarjan leveys
     const float ClubDoorPx = 2992f + 777f, StreetSetPx = 4488f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/10. Luo S-Club sisätila ja ovet", false, 10)]
+#endif
     static void CreateClub()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1105,7 +1129,9 @@ public static partial class BeatEmUpSetup
     // toinen lava (lisätty taustakuvaan looshin kohdalle): bändi lavan keskellä
     const float BandStagePx = 1641f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/40. S-Clubin toinen lava: bändi", false, 40)]
+#endif
     static void AddBand()
     {
         var club = GameObject.Find("S-Club sisä");
@@ -1140,7 +1166,9 @@ public static partial class BeatEmUpSetup
     const float ClubDancerPx = 690f;
     const float ClubDancer2Px = 860f;   // toinen tanssija tangon oikealla puolella
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/11. Lisää tanssija S-Clubin lavalle", false, 11)]
+#endif
     static void AddDancers()
     {
         var club = GameObject.Find("S-Club sisä");
@@ -1220,7 +1248,9 @@ public static partial class BeatEmUpSetup
         return sp;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/12. Lisää Punkkarit (katu ja S-Club)", false, 12)]
+#endif
     static void AddPunks()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1302,7 +1332,9 @@ public static partial class BeatEmUpSetup
             "\n\n" + string.Join("\n", report) + "\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/13. Päivitä erikoisliike (pyörähdyspotku)", false, 13)]
+#endif
     static void UpdateSpecial()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1322,7 +1354,9 @@ public static partial class BeatEmUpSetup
             $"Pyörähdyspotku: {sp.Length} kuvaa ({sp.Length * 0.045f:0.00} s).\nNäppäin L, ohjaimessa LB. Osuu molempiin suuntiin ja kaataa.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/38. Erikoisliike: tuulimylly", false, 38)]
+#endif
     static void UpdateWindmill()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1349,7 +1383,9 @@ public static partial class BeatEmUpSetup
     const float BarCounterPx = 2155f + 1740f, BarCounterHalfPx = 410f;   // + kahden lisätyn lavajakson leveys taustakuvaan
     const float CounterTopRow = 402f;   // tiskin yläreuna sisäkuvassa
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/14. Luo baaritiski (kauppa) S-Clubiin", false, 14)]
+#endif
     static void CreateShop()
     {
         var club = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "S-Club");
@@ -1412,7 +1448,9 @@ public static partial class BeatEmUpSetup
             sohviInfo + "\n" + $"Baaritiski luotu S-Clubin oikealle puolelle ({soundCount}/{shop.items.Length} tuotteella ääni).\nMene tiskin eteen ja paina E: juomat ja snackit maksavat markkoja,\njoita putoaa kaatuneista vihollisista.\n\nValikoimaa ja hintoja voi muuttaa Baaritiski-objektista.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/15. Aseta rahapudotusten ja energiajuoman kuvat", false, 15)]
+#endif
     static void SetupPickups()
     {
         var report = new List<string>();
@@ -1465,7 +1503,9 @@ public static partial class BeatEmUpSetup
         (3769f - 330f, true),  (3769f + 320f, false),    // S-Clubin edessä
     };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/16. Lisää moottoripyörät jalkakäytävälle", false, 16)]
+#endif
     static void AddBikes()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1578,7 +1618,9 @@ public static partial class BeatEmUpSetup
             $"Ajettavat: ajokuvat {ride.Length}, nousukuvat {mount.Length}, käynnistysääni {(startClip != null ? "OK" : "puuttuu")}.\nPyörän vieressä E: nouse kyytiin.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/17. Päivitä sivupotku", false, 17)]
+#endif
     static void UpdateSideKick()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1632,7 +1674,9 @@ public static partial class BeatEmUpSetup
         return AssetDatabase.LoadAssetAtPath<Sprite>(path);
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/18. Päivitä heron heittokuvat", false, 18)]
+#endif
     static void UpdateHeroThrown()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1649,7 +1693,9 @@ public static partial class BeatEmUpSetup
         Info( $"Heron heittokuvat: {sp.Length} kuvaa.\nKip-up-nousu: {pc.kipUpSprites.Length} kuvaa.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/19. Päivitä pusku ja suojaus", false, 19)]
+#endif
     static void UpdatePushAndBlock()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1676,7 +1722,9 @@ public static partial class BeatEmUpSetup
             $"Suojaus: {block.Length} kuvaa (pidä I, ohjaimessa LT). Torjuu edestä tulevat lyönnit, ei heittoja.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/118. Romuttamo: alue ja portti Aavikkokadulta (avain tulee piirakkasodan voitosta)", false, 118)]
+#endif
     static void CreateJunkyard()
     {
         if (PlayModeBlocked()) return;
@@ -1770,7 +1818,9 @@ public static partial class BeatEmUpSetup
         Info("Romuttamo lisätty. Portti Aavikkokadulla (jatkokuva 3, JUNKYARD-kyltti) on lukossa, kunnes piirakkasota on voitettu: sen jälkeen Linsey antaa avaimen ja E avaa portin. Sisällä ulos pääsee vasemmasta portista.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/117. Roccon päät yhteen (O + U, vihut molemmin puolin)", false, 117)]
+#endif
     static void SetupHeadCrush()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1788,7 +1838,9 @@ public static partial class BeatEmUpSetup
         Info("Päät yhteen (Rocco): " + sp.Length + " kuvaa.\nPaina O + U yhtä aikaa (ohjaimella LT + RT). Kun vihut ovat molemmin puolin lähellä, Rocco ottaa kiinni ja kolauttaa päät yhteen. Ilman vihuja liike jää tyhjäksi.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/20. Päivitä vastaheitto", false, 20)]
+#endif
     static void UpdateCounterThrow()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1805,7 +1857,9 @@ public static partial class BeatEmUpSetup
             "ukko nappaa kädestä, vetää olan yli ja heittää selän taakse.\nOhi mennyt kurotus jättää hetkeksi alttiiksi.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/21. Päivitä vastaheitot (Kovis kuperkeikka, Punkkari niskalenkki)", false, 21)]
+#endif
     static void UpdateMonkeyFlip()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1839,7 +1893,9 @@ public static partial class BeatEmUpSetup
             "Sama nappi O: ohjelma valitsee heiton vastuksen koon mukaan.\nIson vastuksen voi merkitä myös käsin Enemy-komponentin Big Body -ruudulla.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/22. Päivitä hyppy ja heittojen lento", false, 22)]
+#endif
     static void UpdateJumpAndFlip()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1863,7 +1919,9 @@ public static partial class BeatEmUpSetup
     const string CrateBurstPath = "Assets/Sprites/Rekvisiitta/laatikko_sirpaleet.png";
     const float CrateSpacing = 9f;   // laatikoiden väli kävelykadulla (yksikköä)
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/23. Lisää puulaatikot kävelykadulle", false, 23)]
+#endif
     static void AddCrates()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1977,7 +2035,9 @@ public static partial class BeatEmUpSetup
             "O laatikon vieressä nostaa, lyönti/potku heittää. Kolme iskua hajottaa.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/24. Päivitä potkukombo (matala, etupotku, korkea)", false, 24)]
+#endif
     static void UpdateKickCombo()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -1999,7 +2059,9 @@ public static partial class BeatEmUpSetup
             $"Korkea potku: {sp.Length} kuvaa.\nHakkaa K: matala potku → etupotku → korkea potku (kaataa).\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/25. Päivitä iskujen tuntuma", false, 25)]
+#endif
     static void UpdateHitFeel()
     {
         var fx = Object.FindFirstObjectByType<HitFx>();
@@ -2024,7 +2086,9 @@ public static partial class BeatEmUpSetup
             "Osumapysäytys: kevyt 0.08 s, raskas 0.16 s.\nTärähdys: kevyt 0.08, raskas 0.22.\nLyöntikombon liuku: 0.18 / 0.26 / 0.18 / 0.30.\nPotkujen liuku ja osumaläiskät ovat koodissa.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/26. Päivitä saksipotku (eteen-ylös + K)", false, 26)]
+#endif
     static void UpdateScissorKick()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -2046,7 +2110,9 @@ public static partial class BeatEmUpSetup
     // Kadulla (x pelaajan aloituskohdasta, syvyys y)
     static readonly Vector2[] LippisStreet = { new Vector2(26f, -2.6f), new Vector2(50f, -3.1f), new Vector2(80f, -2.2f), new Vector2(105f, -3.0f), new Vector2(125f, -2.0f), new Vector2(155f, -2.8f) };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/27. Lisää Lippikset (uusi vihollinen)", false, 27)]
+#endif
     static void AddLippis()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -2132,7 +2198,9 @@ public static partial class BeatEmUpSetup
         e.collarThrow = true;              // rinnuksista, ei nostoa pään yli: viskaa olan yli taakse
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/74. Portsarin heitto kaikille portsareille", false, 74)]
+#endif
     static void BouncerThrowAll()
     {
         var report = new List<string>();
@@ -2149,7 +2217,9 @@ public static partial class BeatEmUpSetup
     }
     const int BouncerCount = 6;   // tulevat molemmista suunnista (ovelta ja oikeasta reunasta), kun klubissa alkaa ensimmäinen tappelu
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/43. Portsarit S-Clubiin", false, 43)]
+#endif
     static void AddBouncers()
     {
         var club = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "S-Club");
@@ -2260,7 +2330,9 @@ public static partial class BeatEmUpSetup
     const float TableScale = 1.3f;   // suorakaidepöytä 30 % isompi, pullot 5 % (Bottle.scale)
     const float TvTableScale = 1.3f; // pyöreä telkkaripöytä 30 % isompi, telkkari myös (TvSet.scale)
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/41. S-Clubin baaripöydät, pullot ja snookerpöydät", false, 41)]
+#endif
     static void AddBarProps()
     {
         var club = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "S-Club");
@@ -2435,7 +2507,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Kadun telkkarit ----------------
     static readonly float[] StreetTvX = { 0.14f, 0.37f, 0.61f, 0.86f };   // osuus kadun pituudesta
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/42. Telkkareita kadulle (ruutu pimeänä)", false, 42)]
+#endif
     static void AddStreetTvs()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -2598,7 +2672,9 @@ public static partial class BeatEmUpSetup
     // Liikkuu rullalaudalla: potkii vauhtia ja liukuu, lyö laudalta ja syöksyy kauempaa lyönti edellä.
     static readonly Vector2[] SkaterStreet = { new Vector2(38f, -2.9f), new Vector2(68f, -2.1f), new Vector2(98f, -3.3f), new Vector2(140f, -2.5f) };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/39. Lisää Skettarit (uusi vihollinen)", false, 39)]
+#endif
     static void AddSkaters()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -2630,7 +2706,9 @@ public static partial class BeatEmUpSetup
     // Sama korkeus (1024 px) ja mittakaava kuin katu_sarja.png: seinän juuri rivillä 590, reunakivi 615–637.
     const string StreetExtPath = "Assets/Sprites/Taustat/katu_jatko.png";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/28. Lisää kadun jatko (liikerakennus ja pelihalli)", false, 28)]
+#endif
     static void AddStreetExtension()
     {
         var street = GameObject.Find("Tausta");
@@ -2696,7 +2774,9 @@ public static partial class BeatEmUpSetup
     };
     const float RoofBossX = 31f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/30. Palotikkaat ja katto (viholliset ja pomo)", false, 30)]
+#endif
     static void CreateRoof()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -2946,7 +3026,9 @@ public static partial class BeatEmUpSetup
         EditorUtility.SetDirty(roof);
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/30c. Katon seinärajat (ei seinän sisään; ei muuta kattoa)", false, 30)]
+#endif
     static void RoofWallLimitsOnly()
     {
         var roof = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Katto");
@@ -2957,7 +3039,9 @@ public static partial class BeatEmUpSetup
         Info("Katon seinärajat asetettu (" + roof.depthLimits.Length + " pistettä): takaraja laskee vinoseinien kohdalla. Hero, vihut ja pudotetut esineet pysyvät lattialla.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/30b. Kadun katon viholliset ja Metsuri uudelleen (ei muuta kattoa)", false, 30)]
+#endif
     static void RebuildRoofEnemiesOnly()
     {
         if (PlayModeBlocked()) return;
@@ -2972,7 +3056,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Vihujen taktiikka ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/31. Vihujen taktiikka (juoksu, kiertäminen, torjunta)", false, 31)]
+#endif
     static void SetEnemyTactics()
     {
         var report = new List<string>();
@@ -3035,7 +3121,9 @@ public static partial class BeatEmUpSetup
     // katolla: (x katon vasemmasta reunasta, syvyys 0 = takareuna … 1 = etureuna)
     static readonly Vector2[] RoofBarrels = { new Vector2(8f, 0.15f), new Vector2(15f, 0.6f), new Vector2(24f, 0.2f), new Vector2(27.5f, 0.75f), new Vector2(33f, 0.3f) };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/32. Tynnyrit (katto ja katu)", false, 32)]
+#endif
     static void AddBarrels()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -3126,7 +3214,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- S-Clubin NPC ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/33. NPC baaritiskille (S-Club)", false, 33)]
+#endif
     static void AddClubNpc()
     {
         var club = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "S-Club");
@@ -3211,7 +3301,9 @@ public static partial class BeatEmUpSetup
     const float AlleyX0 = 3000f;
     const float AlleyLadderPx = 285f, AlleyBikePx = 1446f;   // palotikkaiden juuri ja prätkän parkkiruutu kuvassa
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/34. Takakuja ja prätkä (katolta alas)", false, 34)]
+#endif
     static void CreateBackAlley()
     {
         var street = GameObject.Find("Tausta");
@@ -3350,7 +3442,9 @@ public static partial class BeatEmUpSetup
         return AssetDatabase.LoadAssetAtPath<Sprite>(path);
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/35. Valtatie (kujan lopusta prätkällä)", false, 35)]
+#endif
     static void CreateHighway()
     {
         var cam = Camera.main;
@@ -3458,7 +3552,9 @@ public static partial class BeatEmUpSetup
              $"Maisema liikkuu {px.factor * 100:0} % tien vauhdista.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/71. Valtatie: skeittari roikkuu vihuprätkän perässä", false, 71)]
+#endif
     static void AddSkaterHitchMenu()
     {
         var spn = Object.FindFirstObjectByType<EnemyBikeSpawner>(FindObjectsInactive.Include);
@@ -3526,7 +3622,9 @@ public static partial class BeatEmUpSetup
     // kuvan rivit: jalkakäytävän pinta seinän vieressä, reunakiven alareuna (ajotien taso), ajotien alareuna
     const float UccoWallPx = 506f, UccoCurbPx = 552f, UccoBottomPx = 860f, UccoKerbPx = 30f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/44. Uccopulco (valtatien jälkeen)", false, 44)]
+#endif
     static void CreateUccopulco()
     {
         var street = GameObject.Find("Tausta");
@@ -3679,7 +3777,9 @@ public static partial class BeatEmUpSetup
         new Vector2(700f, 0.55f), new Vector2(920f, 0.5f), new Vector2(1280f, 0.85f), new Vector2(1640f, 0.6f),
         new Vector2(2700f, 0.85f), new Vector2(3260f, 0.5f), new Vector2(3400f, 0.85f) };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/57. Laivan kannelle pöydät, kala-annokset, pullot ja tuolit", false, 57)]
+#endif
     static void AddShipProps()
     {
         var deck = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Laivan kansi");
@@ -3748,7 +3848,9 @@ public static partial class BeatEmUpSetup
     // sali (laiva_sali.png 2584 × 941): baaritiski 0–690 (etureuna rivillä 472), seinän juuri 420, oikea seinä viistoon
     const float SalonBarEndPx = 690f, SalonBarFrontPx = 474f, SalonWallPx = 420f, SalonCornerPx = 1890f, SalonRightBottomPx = 812f, SalonHorizonPx = 190f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/60. Laivan sisätilat: käytävä, hytti ja sali", false, 60)]
+#endif
     static void CreateShipInterior()
     {
         var deck = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Laivan kansi");
@@ -3912,7 +4014,9 @@ public static partial class BeatEmUpSetup
     const float SalonStairsJoinPx = 767f, SalonStairsDoorPx = 520f, SalonStairsFrontPx = 495f;
     const string BridgeAreaName = "Komentosilta";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/83. Laivan saliin portaat komentosillalle (vasen jatke)", false, 83)]
+#endif
     static void AddSalonStairs()
     {
         const string path = "Assets/Sprites/Taustat/laiva_sali_portaat.png";
@@ -4004,7 +4108,9 @@ public static partial class BeatEmUpSetup
         new Vector2(1320f, 505f), new Vector2(1345f, 555f), new Vector2(1840f, 555f), new Vector2(1880f, 515f), new Vector2(1950f, 505f),
         new Vector2(2240f, 690f) };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/84. Laivan komentosilta (salin portaista ylös)", false, 84)]
+#endif
     static void CreateShipBridge()
     {
         const string path = "Assets/Sprites/Taustat/laiva_komentosilta.png";
@@ -4077,7 +4183,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Merirosvokapteeni (komentosillan pomo) ----------------
     // kapteeni_iskut.png (768 × 512, 34 kuvaa videosta): 0–3 jab, 4–8 suora, 9–13 sivupotku,
     // 14–33 kombon lopetus (pyörähdys, hyppy ja korkea potku alas; isku kuvassa 26 = sarjan 12.)
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/85. Merirosvokapteeni ja rosvot komentosillalle", false, 85)]
+#endif
     static void CreateShipCaptain()
     {
         var bridge = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == BridgeAreaName);
@@ -4171,7 +4279,9 @@ public static partial class BeatEmUpSetup
              string.Join("\n", report) + "\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/85b. Kapteenin juoksu ja hyökkäykset nopeammiksi", false, 85)]
+#endif
     static void TuneShipCaptain()
     {
         if (PlayModeBlocked()) return;
@@ -4187,7 +4297,9 @@ public static partial class BeatEmUpSetup
         Info("Kapteenin juoksu 50 % nopeammaksi ja hyökkäykset useammiksi.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/91. Böönin juontikuvat molemmille hahmoille", false, 91)]
+#endif
     static void SetupBooniArt()
     {
         if (PlayModeBlocked()) return;
@@ -4252,7 +4364,9 @@ public static partial class BeatEmUpSetup
         return AssetDatabase.LoadAssetAtPath<Sprite>(path);
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/87. Laivan katto: chinook, kuunvalotaivas ja tikkaat komentosillalta (kapteenin jälkeen)", false, 87)]
+#endif
     static void CreateShipRoof()
     {
         if (PlayModeBlocked()) return;
@@ -4443,7 +4557,9 @@ public static partial class BeatEmUpSetup
     const float HeliInteriorX0 = 76000f;
     static Vector2 HeliSpawnPoint() => new Vector2(HeliInteriorX0 + 3f, CamY - 2f);
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/89. Kopterin sisätila, ohjaamo ja kaksi aaltoa", false, 89)]
+#endif
     static void CreateHeliInterior()
     {
         if (PlayModeBlocked()) return;
@@ -4612,7 +4728,9 @@ public static partial class BeatEmUpSetup
         Info("Kopterin sisätila ja ohjaamo luotu: 6 puulaatikkoa, ensin 3 rosvoa + 2 kovista, ohjaamossa 2 rosvoa + 1 kovis.\nOhjaamon toisesta ovesta E vie Aavikkoon, kun molemmat aallot on voitettu.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/90. Aavikko: Chinookin ulkopuoli ja parallaxit", false, 90)]
+#endif
     static void CreateDesert()
     {
         if (PlayModeBlocked()) return;
@@ -4699,7 +4817,9 @@ public static partial class BeatEmUpSetup
         Info("Aavikko korjattu: yhtenäinen panoraama ja kaksi parallax-kerrosta. Chinookin ovi vie lastausrampin eteen. Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/91. Peltihalli: ikkunaparallax, tappelijat ja baaripoydat", false, 91)]
+#endif
     static void CreateMetalHall()
     {
         if (PlayModeBlocked()) return;
@@ -4836,7 +4956,9 @@ public static partial class BeatEmUpSetup
         Info("Peltihalli lisätty: E-sisäänkäynti Aavikon vasemmalla, ikkunaparallax, 3 motorista, 3 rokkimimmiä, 2 baaripöytää pulloineen ja snookerpöytä. Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/93. Aavikkotie ja ajosiirtyma Aavikon oikealta reunalta", false, 93)]
+#endif
     static void CreateDesertRoad()
     {
         if (PlayModeBlocked()) return;
@@ -4896,7 +5018,9 @@ public static partial class BeatEmUpSetup
         Info("Aavikkotie lisätty: Aavikon oikealta reunalta musta häivytys vain prätkällä, sama musiikki ja tuuli, nopeasti vierivät parallaxit. Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/94. Aavikkotie: motoristi ja rokkimimmi heron pyoralla", false, 94)]
+#endif
     static void AddDesertPairs()
     {
         if (PlayModeBlocked()) return;
@@ -4958,7 +5082,9 @@ public static partial class BeatEmUpSetup
         return list.ToArray();
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/102. Risupallojen hajoaminen kolmannessa osumassa (kaikille sceneen)", false, 102)]
+#endif
     static void UpdateTumbleweedBreak()
     {
         var sprites = LoadTumbleweedBreakSprites();
@@ -5029,7 +5155,9 @@ public static partial class BeatEmUpSetup
         ("rekkamies_", "rekkamies_heitto", new[] { Vector3.zero, new Vector3(0.62f, 1.78f, 0f), new Vector3(-1.22f, 2.85f, 0f), new Vector3(1.42f, 2.75f, 0f), Vector3.zero }),
     };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/106. Linsey dineriin (kävelee ja pysähtyy tiskille)", false, 106)]
+#endif
     static void AddLinsey()
     {
         var diner = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Diner");
@@ -5075,7 +5203,9 @@ public static partial class BeatEmUpSetup
              + l.pieHit.Length + " piirakkakuvaa, heittokuvat " + l.pieThrow.Length + ", äänet " + (l.hitSounds.Length + l.speakSounds.Length + (l.throwSound != null ? 1 : 0)) + " kpl. Heittää piirakoita vihuihin ja osuu piirakasta. Hän ei ole taistelija eikä lyötävissä: kävelee lattialla ja pysähtyy välillä tiskille nojaamaan.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/105. Piirakka naamaan: Rusty ja rokkimimmi (kaikille sceneen)", false, 105)]
+#endif
     static void AssignPieHits()
     {
         var report = new List<string>();
@@ -5138,7 +5268,9 @@ public static partial class BeatEmUpSetup
         Info("Piirakka naamaan: Rocco " + (hero != null && rocco.Length >= 3 ? "kyllä" : "ei") + ", Ruby " + (hero != null && rubyPie.Length >= 3 ? "kyllä" : "ei") + ", " + nr + " Rustya, " + nk + " rokkimimmiä, " + nb + " motoristia ja " + nd + " puliukkoa, piirakan heitto " + nt + " vihulle, osumaääni " + ns + " piirakalle (muut ja Ruby läsäyttävät piirakan omilla kuvillaan). Heitetty piirakka katoaa osumahetkellä ja vihun oma sarja soi.\n" + rep + "\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/104. Diner: pöydät, tuolit, olutpullot ja snookerpöytä oikeaan päätyyn", false, 104)]
+#endif
     static void AddDinerFurniture()
     {
         var diner = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Diner");
@@ -5270,7 +5402,9 @@ public static partial class BeatEmUpSetup
                           new Vector2(450f, -5.5f), new Vector2(1250f, -6.0f), new Vector2(2050f, -5.4f), new Vector2(2850f, -6.0f), new Vector2(3450f, -5.5f) };
         return raw.Select(v => DinerClamp(d, new Vector3(left + v.x / ppu, v.y, 0f), 1.6f)).ToArray();
     }
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/103. Diner: sisätila (3 kuvaa) ja E-ovi Aavikkokadulta", false, 103)]
+#endif
     static void CreateDiner()
     {
         if (PlayModeBlocked()) return;
@@ -5362,7 +5496,9 @@ public static partial class BeatEmUpSetup
     }
     static float BarWx(float oldPx) => BarPx(oldPx) / BarPpu;   // x-etäisyys panoraaman vasemmasta reunasta (yksikköä)
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/110. Aavikkobaari: sisätila (3 kuvaa), ovi kadulta ja portaat yläkertaan", false, 110)]
+#endif
     static void CreateDesertBar()
     {
         if (PlayModeBlocked()) return;
@@ -5433,7 +5569,9 @@ public static partial class BeatEmUpSetup
         Info("Aavikkobaari lisätty: E-ovi Aavikkokadun viimeisen kuvan pariovesta sisään, ulos sisäoven kohdalta. Tiski ja portaat estävät kävelyn takaa.\n" + stairInfo + "\nAja ensin 95 (katu pitenee), sitten tämä. Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/111. Aavikkobaari: pöydät, tuolit, pullot ja kaksi snookerpöytää (tanssitila lavan edessä)", false, 111)]
+#endif
     static void AddDesertBarFurniture()
     {
         var bar = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Aavikkobaari");
@@ -5514,7 +5652,9 @@ public static partial class BeatEmUpSetup
         Info($"Baariin {tables.Length} pöytää ({info.bottles} pulloa, {info.glasses} lasia, {plates} pekoniannosta), {info.chairs + extraChairs} tuolia ja {snooker} snookerpöytää (pari pöytää myös lavan edessä). Lavan edessä on tyhjää tanssitilaa.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/112. Elaine baariin (seisoskelee, kävelee, nojaa tiskiin ja tanssii lavan edessä)", false, 112)]
+#endif
     static void AddElaine()
     {
         var bar = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Aavikkobaari");
@@ -5551,7 +5691,9 @@ public static partial class BeatEmUpSetup
         Info("Elaine baariin: " + e.idle.Length + " idle-, " + e.walk.Length + " kävely-, " + e.toCounter.Length + " tiskille-, " + e.atCounter.Length + " tiskillä- ja " + e.dance.Length + " tanssikuvaa. Hän seisoskelee, kävelee, nojaa välillä tiskiin ja tanssii lavan edessä. Ei taistelija eikä lyötävissä.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/113. Aavikkobaari: bändi soittaa lavalla (silmukka)", false, 113)]
+#endif
     static void AddDesertBarBand()
     {
         var bar = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Aavikkobaari");
@@ -5578,7 +5720,9 @@ public static partial class BeatEmUpSetup
         Info($"Bändi soittaa lavalla: {sprites.Length} kuvaa silmukkana.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/114. Shanice baariin (kävelee, juttelee Elainen kanssa, kuuntelee ja tanssii lavan edessä)", false, 114)]
+#endif
     static void AddShanice()
     {
         var bar = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Aavikkobaari");
@@ -5622,7 +5766,9 @@ public static partial class BeatEmUpSetup
     // rekkamies_calm (12 kuvaa, rauhallinen idle), rekkamies_taistelu (6, kamppailuidle), rekkamies_juoksu (15, silmukka), rekkamies_kavely (21, silmukka),
     // rekkamies_taklaus (6: 0 juoksuasento, 1-5 olkataklaus), rekkamies_kaatuminen (6: 0 osuma, 1-4 ilmassa, 5 makaa),
     // rekkamies_ylosnousu (6), rekkamies_alakoukku (6), rekkamies_heitetty (8: 0-1 ote, 2 nosto, 3-4 lento, 5 alastulo, 6-7 makaa) ja rekkamies_iskut (36): 0-6 jab, 7-13 suora, 14-20 potku, 21-35 korkea potku.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/115. Rekkamies: kombo, juoksu ja torjumaton taklaus (kaikkia vastaan)", false, 115)]
+#endif
     static void CreateTrucker()
     {
         AssetDatabase.Refresh();   // kuvat siirrettiin Viholliset-kansioon: päivitä tietokanta, ettei vanha polku jää voimaan
@@ -5716,7 +5862,9 @@ public static partial class BeatEmUpSetup
         Info("Rekkamies luotu " + (bar != null ? "Aavikkobaariin" : "origoon (Aavikkobaaria ei löytynyt: siirrä hänet käsin)") + ". Rauhallinen idle, kamppailuasento, kombot (jab, suora, etupotku, korkea potku, alakoukku), osuma, kaatuminen ja ylösnousu sekä juoksu ja torjumaton olkataklaus (hyppy väistää). Tappelee kaikkien kanssa, 520 elämää.\nPuuttuu vielä: torjunta. Alakoukku lennättää heron kattoon ja muut vihut ruudun yläreunaan (kevyet yli ruudun).\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/116. Aavikkobaari: väki (3 motoristia, 3 rokkimimmiä, 2 Rustya, puliukko, rekkamies), Sohvi ja tiski, tappelu 2 min jälkeen", false, 116)]
+#endif
     static void AddDesertBarCrowd()
     {
         var bar = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Aavikkobaari");
@@ -5870,7 +6018,9 @@ public static partial class BeatEmUpSetup
              + "Elaine tanssii tanssilattialla Rekkamiehen kanssa, kunnes tappelu alkaa. Shanice (114) kävelee ja juttelee ei-taistelijana.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/95. Aavikkokatu: kuusi kuvaa ja aavikon parallaxit", false, 95)]
+#endif
     public static void CreateDesertStreet()
     {
         if (PlayModeBlocked()) return;
@@ -6073,7 +6223,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Puliukko (laivan käytävä) ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/61. Puliukko laivan käytävään (tulee hyttiovesta)", false, 61)]
+#endif
     static void AddDrunk()
     {
         var cor = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Laivan käytävä");
@@ -6194,7 +6346,9 @@ public static partial class BeatEmUpSetup
                                                      new Vector2(1050f, 0.95f), new Vector2(1750f, 0.85f), new Vector2(2400f, 0.9f),
                                                      new Vector2(480f, 0.62f), new Vector2(1400f, 0.99f) };   // kaksi viimeistä: kala-annos ja olutta   // lavan eteen ei pöytää
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/62. Laivan salin pöydät (hummeri ja shamppanja)", false, 62)]
+#endif
     static void AddSalonTables()
     {
         var sal = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Laivan sali");
@@ -6361,7 +6515,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Salin naiset ja Sohvi ----------------
     const float SalonCounterTopPx = 345f, SalonSohviPx = 330f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/63. Salin naiset (kolme, keskustelevat ja käyvät Sohvin luona)", false, 63)]
+#endif
     static void AddSalonLadies()
     {
         var sal = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Laivan sali");
@@ -6472,7 +6628,9 @@ public static partial class BeatEmUpSetup
     static readonly Vector2[] StreetBarDepthPx = { new Vector2(0f, 612f), new Vector2(515f, 612f), new Vector2(530f, 640f), new Vector2(1712f, 640f),
                                                    new Vector2(1730f, 500f), new Vector2(2990f, 490f), new Vector2(3594f, 690f) };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/65. Kadun baari (BAR-ovesta sisään)", false, 65)]
+#endif
     static void CreateStreetBar()
     {
         var street = GameObject.Find("Tausta");
@@ -6609,7 +6767,9 @@ public static partial class BeatEmUpSetup
         e.punch3Reach = 2.6f;            // syöksyy eteen
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/75. Kolmas puliukko (apuri) kannen rosvojen viimeiseen aaltoon", false, 75)]
+#endif
     static void AddLastWaveDrunk()
     {
         var all = Object.FindObjectsByType<Enemy>(FindObjectsInactive.Include, FindObjectsSortMode.None);
@@ -6639,7 +6799,9 @@ public static partial class BeatEmUpSetup
     // salin pöytä ylösalaisin: kansi (kuvan alareuna käännettynä) käsien korkeudelle pään yläpuolelle (ennen 1,95: kansi rinnan kohdalla)
     const float SalonTableCarryLower = 0.4f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/76. Laivan salin pöydät: kanto pään yläpuolella", false, 76)]
+#endif
     static void SalonTablesCarryHigher()
     {
         int n = 0;
@@ -6655,7 +6817,9 @@ public static partial class BeatEmUpSetup
         Info(n > 0 ? $"{n} salin pöytää: kannetaan nyt pään yläpuolella.\n\nTallenna scene (Ctrl+S)." : "Salin pöytiä ei löytynyt (tee ensin kohta 62).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/72. Koviksen uusi kävely ja haymaker kaikille Koviksille", false, 72)]
+#endif
     static void KovisNewWalk()
     {
         string path = FindTexture("vihu_kavely");
@@ -6682,7 +6846,9 @@ public static partial class BeatEmUpSetup
         Info($"Koviksen kävely ja haymaker päivitetty {n} Kovikselle.\n\n" + string.Join("\n", report) + "\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/69. S-Clubiin prätkäjätkät, rokkimimmit ja puliukko (skeittarit pois sisältä)", false, 69)]
+#endif
     static void AddClubBikers()
     {
         var club = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "S-Club");
@@ -6883,7 +7049,9 @@ public static partial class BeatEmUpSetup
         return (bottles, glassN, chairs);
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/68. Kadun baari: pöydät, snookerpöydät, kyltit ja tappelijat", false, 68)]
+#endif
     static void AddStreetBarFurniture()
     {
         var area = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Kadun baari");
@@ -7059,7 +7227,9 @@ public static partial class BeatEmUpSetup
     static readonly int[] SalonPirateWaves = { 5, 5 }, SalonSailorWaves = { 3, 3 };   // rosvoaalloissa 4 rosvoa + Kovis
     const float SalonFightTriggerPx = 900f;   // salin kuvan x: tästä eteenpäin tappelu alkaa
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/64. Salin tappelu: 8 rosvoa ja 2 Kovista (5 + 5), 6 seiloria (3 + 3)", false, 64)]
+#endif
     static void AddSalonFight()
     {
         var sal = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Laivan sali");
@@ -7137,7 +7307,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Heron iso koukku ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/59. Heron iso koukku (alas, eteen + lyönti)", false, 59)]
+#endif
     static void SetupBigHook()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -7157,7 +7329,9 @@ public static partial class BeatEmUpSetup
     // Uccopulcon satamakuvan x (px), kaiteen vieressä (ei laivan aukon kohdalla)
     static readonly float[] UccoRingStandPx = { 900f, 2250f };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/58. Pelastusrenkaat: telineet laivalle ja satamaan, lyönti, heitto, skeittari renkaassa", false, 58)]
+#endif
     static void AddRingStands()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -7263,7 +7437,9 @@ public static partial class BeatEmUpSetup
     const float BarDoorCenterPx = 2260f, BarDoorBottomPx = 900f, BarDoorFps = 15f;
     const string BarDoorSoundPath = "Assets/Audio/sfx/baarin_ovi.wav";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/66. Baarin avautuva ovi (kadulla)", false, 66)]
+#endif
     static void AddBarDoor()
     {
         var street = GameObject.Find("Tausta");
@@ -7340,7 +7516,9 @@ public static partial class BeatEmUpSetup
         e.altExtraWindup = 0.12f; e.altTimeScale = 0.85f; e.altKnockSpeed = 9f; e.altKnockUp = 6f;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/78. Prätkäjätkän uusi rynnäkkölyönti kaikille prätkäjätkille", false, 78)]
+#endif
     static void UpdateBikerCharge()
     {
         var report = new List<string>();
@@ -7566,7 +7744,9 @@ public static partial class BeatEmUpSetup
         return e;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/119. Romuttamon pomo Romuukko (kopin eteen)", false, 119)]
+#endif
     static void CreateJunkBoss()
     {
         if (PlayModeBlocked()) return;
@@ -7590,7 +7770,9 @@ public static partial class BeatEmUpSetup
     const bool JunkyardTruckerGuard = false;   // väliaikaisesti pois: pihan vartijana vain Rusty (testataan Romuukon taistelua)
     static string JunkyardGuardNames => JunkyardTruckerGuard ? "Rusty ja rekkamies" : "Rusty";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/121. Romuttamon piha: renkaat, risupallot, vartijoiksi Rusty ja rekkamies (konttorin ovi lukossa kunnes voitettu)", false, 121)]
+#endif
     static void AddJunkyardGuards()
     {
         if (PlayModeBlocked()) return;
@@ -7668,7 +7850,9 @@ public static partial class BeatEmUpSetup
              (door != null ? "\nKonttorin ovi on lukossa, kunnes molemmat vartijat on voitettu." : "\nKonttorin ovea ei vielä ole: aja 120 (se liittää vartijat oveen).") + "\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/120. Romuukon konttori: pomotaistelu, ovi romuttamon kopista, renkaat päädyissä", false, 120)]
+#endif
     static void CreateJunkOffice()
     {
         if (PlayModeBlocked()) return;
@@ -7774,7 +7958,9 @@ public static partial class BeatEmUpSetup
              "Pomo Romuukko odottaa konttorin vasemmassa laidassa (herää 13 yksikön päästä); päädyissä on 2 + 2 poimittavaa rengasta ja keskellä 3 pöytää (hän heittää niitä välillä, samoin heron ja kevyitä vihuja).\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/123. Juna-asema: sisätila ja ovi Aavikkokadun aseman pääovesta (vasemmalta sisään)", false, 123)]
+#endif
     static void CreateTrainStation()
     {
         if (PlayModeBlocked()) return;
@@ -7859,7 +8045,9 @@ public static partial class BeatEmUpSetup
              "Oikean pään ovi (pihalle ja junaan) puuttuu vielä: sen paikka on x ≈ " + PX(wU * ppu - 115f).ToString("0") + ".\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/124. Junapiha: laituri ja juna (ikkunoista näkyy aavikon taivas ja hiekka parallaxina), ovi aseman oikeasta päästä", false, 124)]
+#endif
     static void CreateTrainYard()
     {
         if (PlayModeBlocked()) return;
@@ -8015,7 +8203,9 @@ public static partial class BeatEmUpSetup
 
     const int TrainCarCount = 4;   // vaunujen määrä: vaunu 1 on takaparvekkeen puolella, vaunu 4 veturin vieressä
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/130. Junan vaunut (4): käytävä kahdesti peräkkäin ja päädyt, ovet vaunusta toiseen (siirtymä), ikkunoista aavikko", false, 130)]
+#endif
     static void CreateTrainCar()
     {
         if (PlayModeBlocked()) return;
@@ -8126,7 +8316,9 @@ public static partial class BeatEmUpSetup
         Info($"Junan vaunut luotu ({TrainCarCount} kpl, kukin {wU:0} yksikköä leveä, alueet \"Junan vaunu 1\" … \"Junan vaunu {TrainCarCount}\"). Vaunujen väliset ovet (E) siirtävät seuraavaan tai edelliseen vaunuun. Vaunu 1:n vasen ovi (takaparveke, 132) ja vaunu {TrainCarCount}:n oikea ovi (veturi, 131) tehdään niissä valikoissa.\nIkkunoista näkyy aavikko, ja 134 tekee matkan taustavaiheet.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/131. Veturin ohjaamo: sisätila ja ovi junan vaunun oikeasta päädystä (ikkunoista aavikko)", false, 131)]
+#endif
     static void CreateTrainCab()
     {
         if (PlayModeBlocked()) return;
@@ -8232,7 +8424,9 @@ public static partial class BeatEmUpSetup
         Info($"Veturin ohjaamo luotu (x = {X0:0}, leveys {wU:0} yksikköä). {doorInfo}\nTakaisin pihalle ei pääse junan lähdettyä. Ikkunoista näkyy aavikko.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/132. Junan takaparveke: vaunun takaovi ja tikkaat katolle (taivas ja maasto vierivät taustalla)", false, 132)]
+#endif
     static void CreateTrainRearPlatform()
     {
         if (PlayModeBlocked()) return;
@@ -8330,7 +8524,9 @@ public static partial class BeatEmUpSetup
         Info($"Junan takaparveke luotu (x = {X0:0}, leveys {wU:0} yksikköä). Vaunun vasemmasta päädystä (E) pääsee parvekkeelle ja parvekkeen ovesta takaisin vaunuun. {roofInfo}\nTaivas ja maasto vierivät, kun juna on liikkeessä.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/133. Junan katto: vasen pääty, vaunut, väli, veturiliitos ja veturin katto (tikkaat takaparvekkeelta, taivas ja maasto vierivät)", false, 133)]
+#endif
     static void CreateTrainRoof()
     {
         if (PlayModeBlocked()) return;
@@ -8438,7 +8634,9 @@ public static partial class BeatEmUpSetup
         Info($"Junan katto luotu (x = {X0:0}, leveys {wU:0} yksikköä, {files.Length} kuvaa). {ladderInfo}\nKatolla kävellään kapealla kaistalla; taivas ja maasto vierivät, kun juna on liikkeessä.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/134. Junamatkan taustavaiheet: aavikosta yölliseen kaupunkiin (korvaa junan alueiden taivas ja maasto, aja 130–133 jälkeen)", false, 134)]
+#endif
     static void CreateJourneyBackdrop()
     {
         if (PlayModeBlocked()) return;
@@ -8558,7 +8756,9 @@ public static partial class BeatEmUpSetup
              "\nMatka etenee junan liikkeessä (oletus 240 s): aavikko häipyy vaihe vaiheelta kohti kaupunkia. Lisää vaiheita nimillä junamatka_vaihe6.png, ... ja aja tämä uudelleen.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/135. Ravintolavaunu (vaunu 3): tiski, Sohvi tiskin takana, pullot hyllyyn, pöydät ja pullot", false, 135)]
+#endif
     static void CreateDiningCar()
     {
         if (PlayModeBlocked()) return;
@@ -8683,7 +8883,9 @@ public static partial class BeatEmUpSetup
         Info($"Ravintolavaunu (vaunu 3) valmis: tiski vaunun keskellä, {bottleCount} pulloa hyllyillä, {shopInfo}.\n{tables.Length} pöytää ({info.bottles} pulloa, {info.glasses} lasia) ja {info.chairs} tuolia lattialla.\nTiskin eteen E avaa kaupan. Tiski estää kävelyn sen taakse.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/136. Junaketju kerralla: asema, piha, vaunut, veturi, takaparveke, katto, taustat, ravintolavaunu ja viholliset (123–145)", false, 136)]
+#endif
     static void RebuildTrainChain()
     {
         if (PlayModeBlocked()) return;
@@ -8745,22 +8947,30 @@ public static partial class BeatEmUpSetup
         Info("Peli alkaa nyt: " + label + ". Takaisin kadun alkuun: valikko 37. Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/137. Aloita peli junasta: vaunu 4 (veturin puolelta)", false, 137)]
+#endif
     static void StartInTrainCar4() { WithLevelScenes(StartInTrainCar4Impl); }
 
     static void StartInTrainCar4Impl() { StartInTrainArea("Junan vaunu 4", 0.92f, 0.5f, "junan vaunu 4 (oikea pääty, veturin ovi vieressä)"); }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/138. Aloita peli junasta: ravintolavaunu (vaunu 3, tiskin vasemmalta puolelta)", false, 138)]
+#endif
     static void StartInTrainCar3() { WithLevelScenes(StartInTrainCar3Impl); }
 
     static void StartInTrainCar3Impl() { StartInTrainArea("Junan vaunu 3", 0.3f, 0.45f, "ravintolavaunu (vaunu 3)"); }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/139. Aloita peli junan katolta (vasen pääty, tikkaiden luota)", false, 139)]
+#endif
     static void StartOnTrainRoof() { WithLevelScenes(StartOnTrainRoofImpl); }
 
     static void StartOnTrainRoofImpl() { StartInTrainArea("Junan katto", 0.02f, 0.4f, "junan katto"); }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/140. Viholliset junan vaunuihin (ravintolavaunussa kaikki: puliukot, motoristit, rekkamies, rokkimimmi, Rusty)", false, 140)]
+#endif
     static void AddTrainEnemies()
     {
         if (PlayModeBlocked()) return;
@@ -8851,7 +9061,9 @@ public static partial class BeatEmUpSetup
         return LoadSprites(name).OrderBy(sp => int.TryParse(sp.name.Substring(sp.name.LastIndexOf('_') + 1), out int k) ? k : 0).ToArray();
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/141. John junalaiturille ja vaunuihin (seisoo, kävelee, pysähtyy ja jatkaa; ei taistele)", false, 141)]
+#endif
     static void AddJohn()
     {
         if (PlayModeBlocked()) return;
@@ -8880,7 +9092,9 @@ public static partial class BeatEmUpSetup
         Info("John lisätty: " + string.Join(", ", names) + ". Hän seisoo (kello), lähtee kävelemään, pysähtyy ja toistaa. Ei taistelija eikä lyötävissä.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/142. Jade juna-asemalle ja vaunuihin (ei pihalle; seisoo, kävelee, pysähtyy ja jatkaa; ei taistele)", false, 142)]
+#endif
     static void AddJade()
     {
         if (PlayModeBlocked()) return;
@@ -8907,7 +9121,9 @@ public static partial class BeatEmUpSetup
         Info("Jade lisätty: " + string.Join(", ", names) + ". Pihalla häntä ei ole. Ei taistelija eikä lyötävissä.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/143. Meredith ratapihalle ja vaunuihin (seisoo, kävelee, pysähtyy ja jatkaa; ei taistele)", false, 143)]
+#endif
     static void AddMeredith()
     {
         if (PlayModeBlocked()) return;
@@ -8934,7 +9150,9 @@ public static partial class BeatEmUpSetup
         Info("Meredith lisätty: " + string.Join(", ", names) + ". Ei taistelija eikä lyötävissä.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/144. Violet juna-asemalle ja ratapihalle (ei junaan; seisoo, kävelee, pysähtyy ja jatkaa; ei taistele)", false, 144)]
+#endif
     static void AddViolet()
     {
         if (PlayModeBlocked()) return;
@@ -8954,7 +9172,9 @@ public static partial class BeatEmUpSetup
         Info("Violet lisätty juna-asemalle ja ratapihalle (ei junaan). Ei taistelija eikä lyötävissä.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/145. Devo juna-asemalle ja ratapihalle (ei junaan; seisoo, kävelee, pysähtyy ja jatkaa; ei taistele)", false, 145)]
+#endif
     static void AddDevo()
     {
         if (PlayModeBlocked()) return;
@@ -9036,7 +9256,9 @@ public static partial class BeatEmUpSetup
         return (go, e, b);
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/146. Deacon, entinen nyrkkeilijä: pomo Aavikkobaarin yläkertaan (pöydän viereen)", false, 146)]
+#endif
     static void CreateDeacon()
     {
         if (PlayModeBlocked()) return;
@@ -9065,7 +9287,9 @@ public static partial class BeatEmUpSetup
              "Tallenna scene (Ctrl+S). Tarkista Console.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/147. Aavikkobaarin edustan kyltit: Deacon's Den oven yläpuolelle, bändin juliste ja neonkyltti ikkunoihin", false, 147)]
+#endif
     static void AddDesertBarSigns()
     {
         if (PlayModeBlocked()) return;
@@ -9121,7 +9345,9 @@ public static partial class BeatEmUpSetup
         ("Junan veturi", new[] { 0.5f }, new float[0]),
     };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/148. Poista irtonaiset ruoat ja voimakuvakkeet pelialueilta (ruokaa saa vain Sohvin kaupasta)", false, 148)]
+#endif
     static void AddEnergyPickups()
     {
         if (PlayModeBlocked()) return;
@@ -9139,7 +9365,9 @@ public static partial class BeatEmUpSetup
         Info("Poistettu " + removed + " irtonaista ruokaa tai voimakuvaketta. Pelissä ruoka ei enää putoa vihuilta eikä laatikoista: hodarit, lihikset ja pizzat saa vain Sohvin kaupasta taskuun.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/152. Aavikkokatu: laatikoita jalkakäytävälle (muutama pino päällekkäin); poistaa puhelinkopit", false, 152)]
+#endif
     static void AddDesertStreetCrates()
     {
         if (PlayModeBlocked()) return;
@@ -9193,7 +9421,9 @@ public static partial class BeatEmUpSetup
         Info("Aavikkokadulle lisätty " + count + " laatikkoa (" + stacks + " pinoa, kaksi päällekkäin) jalkakäytävälle 13–19 yksikön välein. Puhelinkopit on poistettu.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/153. Viemäri: kannet Aavikkokadulle (romuttamon ja tallin edessä), viemäriosuus ja vesiparallax", false, 153)]
+#endif
     static void CreateSewer()
     {
         if (PlayModeBlocked()) return;
@@ -9362,7 +9592,9 @@ public static partial class BeatEmUpSetup
         atArcade = right + 4150f / BackgroundPPU;                                  // katu_jatko: pelihallin neon-sisäänkäynti (kuvan x ≈ 4150), palotikkaat vasta x 5362
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/156. Viemäri ensimmäiselle kadulle (Katu): kansi S-Clubin jälkeen, ulostulo pelihallin kohdalla; väki ja tavarat mukana", false, 156)]
+#endif
     static void CreateStreetSewer()
     {
         if (PlayModeBlocked()) return;
@@ -9379,7 +9611,9 @@ public static partial class BeatEmUpSetup
         Info("Katujen viemäri valmis: kansi S-Clubin jälkeen ja ulostulo pelihallin kohdalla (ennen palotikkaita ja Metsuria). Mukana 8 punkkaria, 4 skeittaria, laatikoita ja tynnyreitä; ritilöiden ja uran takana virtaa vesi. Yksityiskohdat Console-ikkunassa.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/154. Viemäri: 8 punkkaria ja 4 skeittaria (rullalaudoilla) pitkin viemäriä", false, 154)]
+#endif
     static void AddSewerPunks()
     {
         if (PlayModeBlocked()) return;
@@ -9438,7 +9672,9 @@ public static partial class BeatEmUpSetup
              (skater == null ? "\nSkeittareita ei löytynyt scenestä: aja vihujen kohta 39 (Lisää Skettarit)." : "") + "\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/155. Viemäri: laatikoita (muutama pino) ja tynnyreitä", false, 155)]
+#endif
     static void AddSewerProps()
     {
         if (PlayModeBlocked()) return;
@@ -9514,7 +9750,9 @@ public static partial class BeatEmUpSetup
         Info("Viemäriin lisätty " + crates + " laatikkoa (" + stacks + " pinoa) ja " + barrels + " tynnyriä pitkin matkaa. Laatikot hajoavat, tynnyrit heitetään ja vieritetään.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/157. Rottakeisari: viemärin minibossi (idle, taisteluasento, 3 lyöntiä, potku, kaatuminen, ylösnousu)", false, 157)]
+#endif
     static void CreateRatEmperor()
     {
         if (PlayModeBlocked()) return;
@@ -9636,7 +9874,9 @@ public static partial class BeatEmUpSetup
     const float SewerMusicGain = 1.57f;   // +3,9 dB: Viemari.mp3 on mitattu -19,7 dBFS (RMS), muu musiikki n. -16 dBFS; sama arvo Area.SewerDefaultGain
     static AudioClip SewerMusic() => AssetDatabase.LoadAssetAtPath<AudioClip>(SewerMusicPath);
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/158. Viemärin musiikki (Viemari.mp3) viemäreille", false, 158)]
+#endif
     static void ApplySewerMusic()
     {
         if (PlayModeBlocked()) return;
@@ -9655,7 +9895,9 @@ public static partial class BeatEmUpSetup
         Info("Viemärin musiikki asetettu " + n + " alueelle. Se soi koko viemärissä ja siis myös Rottakeisarin taistelussa.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/160. Toiset prätkät kaksinpeliä varten (jokaiselle ajettavalle pyörälle pari viereen)", false, 160)]
+#endif
     static void AddSecondBikes()
     {
         if (PlayModeBlocked()) return;
@@ -9680,7 +9922,9 @@ public static partial class BeatEmUpSetup
         Info("Kaksinpeli: " + added + " uutta prätkää (jokaisen ajettavan viereen vasemmalle)."+"\n"+string.Join("\n", report) + "\n\nTallenna scene (Ctrl+S). Ajon aikana kumpikin pelaaja nousee omalle pyörälleen E:llä.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/161. Thaitown 1: juna-aseman laituri (junasta tultaessa; keskikuva + vasen ja oikea jatko)", false, 161)]
+#endif
     static void CreateThaitownPlatform()
     {
         if (PlayModeBlocked()) return;
@@ -9815,7 +10059,9 @@ public static partial class BeatEmUpSetup
         Info($"Thaitownin laituri luotu (x = {X0:0}, leveys {wU:0} yksikköä, 3 kuvaa). Ovia ei vielä. Ovien kohdat: aseman vasen ovi x ≈ {PX(140f):0.0}, junan vaunun ovi x ≈ {PX(1100f):0.0}, aseman oikea ovi x ≈ {PX(3344f + 1525f):0.0}. Aloita peli täältä: valikko 162.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/163. Thaitown 2: juna-aseman sisätila (ikkunoista kaupunki) ja ovet laiturilta molemmista päistä", false, 163)]
+#endif
     static void CreateThaitownStation()
     {
         if (PlayModeBlocked()) return;
@@ -9926,7 +10172,9 @@ public static partial class BeatEmUpSetup
         Info($"Thaitownin asema luotu (x = {X0:0}, leveys {wU:0} yksikköä). Laiturin oikea ovi vie aseman vasempaan päätyyn (laiturin vasen ovi ei vie mihinkään). {streetInfo}\n{shopInfo}.\nIkkunoista näkyy kaupunki.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/164. Thaitown 3: katu (7 kuvaa oikealle: asema, kerrostalot, hotelli, parkkihalli; vasemmalle ei pääse)", false, 164)]
+#endif
     static void CreateThaitownStreet()
     {
         if (PlayModeBlocked()) return;
@@ -10008,7 +10256,9 @@ public static partial class BeatEmUpSetup
         Info($"Thaitownin katu luotu (x = {X0:0}, leveys {wU:0} yksikköä, 7 kuvaa). {doorInfo}\nMuiden ovien kohdat: kerrostalon ovi x ≈ {PX(1672f + 1195f):0.0}, hotellin ovi x ≈ {PX(4f * 1672f + 1170f):0.0}, parkkihalli x ≈ {PX(5f * 1672f + 960f):0.0}, parkkihallin metalliovi x ≈ {PX(5f * 1672f + 1505f):0.0}. Aloita peli täältä: valikko 165.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/165. Aloita peli Thaitownin kadulta (aseman edestä)", false, 165)]
+#endif
     static void StartInThaitownStreet() { WithLevelScenes(StartInThaitownStreetImpl); }
 
     static void StartInThaitownStreetImpl() { StartInTrainArea("Thaitown katu", 0.04f, 0.5f, "Thaitownin katu"); }
@@ -10080,7 +10330,9 @@ public static partial class BeatEmUpSetup
         return e;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/166. Thaitown: jakuzat kadulle (kovia mutta ei pomoja, nopeita lyömään ja potkimaan)", false, 166)]
+#endif
     static void AddThaitownYakuzas()
     {
         if (PlayModeBlocked()) return;
@@ -10110,7 +10362,9 @@ public static partial class BeatEmUpSetup
         Info($"Thaitownin kadulle {n} jakuzaa. " + string.Join(", ", report.Distinct()) + "\n\nTallenna scene (Ctrl+S). Tarkista Console.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/167. Thaitownin laiturille 2 jakuzaa ja 1 Betty (heti junasta tullessa)", false, 167)]
+#endif
     static void AddYardYakuzas()
     {
         if (PlayModeBlocked()) return;
@@ -10188,7 +10442,9 @@ public static partial class BeatEmUpSetup
         return clip;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/168. Thaitown: laatikoita laiturille (muutama pino päällekkäin)", false, 168)]
+#endif
     static void AddPlatformCrates()
     {
         if (PlayModeBlocked()) return;
@@ -10298,7 +10554,9 @@ public static partial class BeatEmUpSetup
         return e;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/169. Thaitown: Betty kadulle (erittäin vahva; taklaus lennättää kauas)", false, 169)]
+#endif
     static void AddThaitownBetty()
     {
         if (PlayModeBlocked()) return;
@@ -10318,12 +10576,16 @@ public static partial class BeatEmUpSetup
         Info("Betty lisätty Thaitownin kadulle (x ≈ 8000 px). " + string.Join(", ", report) + "\n\nTallenna scene (Ctrl+S). Tarkista Console.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/162. Aloita peli Thaitownin laiturilta", false, 162)]
+#endif
     static void StartInThaitownPlatform() { WithLevelScenes(StartInThaitownPlatformImpl); }
 
     static void StartInThaitownPlatformImpl() { StartInTrainArea("Thaitown laituri", 0.3f, 0.5f, "Thaitownin laituri"); }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/159. Pierre: viemärin toinen minibossi (ensimmäisen kadun viemäri)", false, 159)]
+#endif
     static void CreatePierre()
     {
         if (PlayModeBlocked()) return;
@@ -10427,7 +10689,9 @@ public static partial class BeatEmUpSetup
              "\n" + string.Join("\n", report) + "\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/129. Aavikkobaarin yläkerta: toimisto, portaat baarista (ikkunasta näkyy aavikon taivas parallaxina)", false, 129)]
+#endif
     static void CreateBarUpstairs()
     {
         if (PlayModeBlocked()) return;
@@ -10532,7 +10796,9 @@ public static partial class BeatEmUpSetup
         return v.speak != null && v.speak.Length > 0;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/126. Baarin rekkamies rauhalliseksi (tanssii, herää vasta tappelun alkaessa) ja mukaan baaritappeluun", false, 126)]
+#endif
     static void CalmBarTrucker()
     {
         if (PlayModeBlocked()) return;
@@ -10562,7 +10828,9 @@ public static partial class BeatEmUpSetup
         Info("Baarin rekkamies on rauhallinen (ei herää hero lähellä), " + brawlInfo + ". Tappelu alkaa vasta, kun joku saa osuman tai 2 minuuttia on kulunut.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/127. Aavikkobaari: lisää väkeä alalattialle (3 motoristia, 2 punkkaria) tappeluun mukaan", false, 127)]
+#endif
     static void AddBarLowerCrowd()
     {
         if (PlayModeBlocked()) return;
@@ -10614,7 +10882,9 @@ public static partial class BeatEmUpSetup
         return "Baarin alalattialle lisätty " + n + " hahmoa (3 motoristia ja punkkareita)" + punkInfo + ". He ovat rauhallisia ja heräävät tappelun mukana. Motoristit saavat piirakkakuvat, heiton ja juoksun automaattisesti.\n\nTallenna scene (Ctrl+S).";
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/125. Rekkamiehen puhe kaikille rekkamiehille (baari, diner, romuttamo)", false, 125)]
+#endif
     static void ApplyTruckerVoices()
     {
         if (PlayModeBlocked()) return;
@@ -10628,7 +10898,9 @@ public static partial class BeatEmUpSetup
         Info(n + " rekkamiehelle lisätty puhe" + (clips ? "" : " (puheääniä ei löytynyt: Assets/Audio/rekkamies/puhe*.mp3)") + ". He puhuvat 10–20 sekunnin välein, kun hero on samalla alueella.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/98. Roccon ja Rubyn ruoskasta kiinniotto (kuvat pelaajalle)", false, 98)]
+#endif
     static void AssignWhipCatch()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -10691,14 +10963,18 @@ public static partial class BeatEmUpSetup
         return $"{bikers} motoristia ja {rockers} rokkimimmiä tappelevat keskenään; {drunkInfo}.";
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/101. Peltihalli: tappelu (motoristit, rokkimimmit ja tiskin puliukko)", false, 101)]
+#endif
     static void AddHallBrawl()
     {
         if (PlayModeBlocked()) return;
         Info(SetupHallBrawl() + "\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/99. Aavikkokatu: Rustyt (6 kpl)", false, 99)]
+#endif
     static void AddDesertStreetRustys()
     {
         if (PlayModeBlocked()) return;
@@ -10730,7 +11006,9 @@ public static partial class BeatEmUpSetup
         Info($"Aavikkokadulle lisätty {made} Rustya, jotka heräävät kun hero lähestyy. Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/97. Lisää Rusty pelaajan viereen", false, 97)]
+#endif
     static void AddRusty()
     {
         if (PlayModeBlocked()) return;
@@ -10779,7 +11057,9 @@ public static partial class BeatEmUpSetup
         return true;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/122. Prätkäjätkät heittävät pöytiä ja heroa (kaikille sceneen)", false, 122)]
+#endif
     static void UpdateBikerThrow()
     {
         if (PlayModeBlocked()) return;
@@ -10796,7 +11076,9 @@ public static partial class BeatEmUpSetup
         Info($"{n} prätkäjätkää heittää nyt pöytiä (hakee lähimmän ehjän pöydän, kantaa sen pään yllä ja heittää) ja napaten heron (25 % todennäköisyys, heitto eteen). Tappelussa muita vastaan (esim. aavikkobaari) he heittävät myös kevyitä vihuja.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/100. Prätkäjätkien äänet ja nopeampi juoksu (kaikille sceneen)", false, 100)]
+#endif
     static void UpdateBikerAudio()
     {
         int n = 0;
@@ -10947,7 +11229,9 @@ public static partial class BeatEmUpSetup
         return true;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/73. Uusi rokkimimmi kaikille rokkimimmeille", false, 73)]
+#endif
     static void Rocker2All()
     {
         var report = new List<string>();
@@ -11120,7 +11404,9 @@ public static partial class BeatEmUpSetup
         return pgo;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/67. Pokerihuone (baarin takahuone)", false, 67)]
+#endif
     static void CreateBarRoom()
     {
         var bar = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Kadun baari");
@@ -11430,7 +11716,9 @@ public static partial class BeatEmUpSetup
         return d;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/56. Laivan tappelu: seilorit (liittolaiset) ja rosvot", false, 56)]
+#endif
     static void AddShipFight()
     {
         var deck = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Laivan kansi");
@@ -11638,7 +11926,9 @@ public static partial class BeatEmUpSetup
     const int DanceMirrorFrom = 48;          // tanssivideon kuva 180° kohdalla: sen peilikuva = alkuasento
     static readonly Vector3[] ShipBikini2Spots = { new Vector3(1830f, 487f, 0f), new Vector3(3473f, 482f, 0f) };   // kansituoli + neljäs aurinkotuoli
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/55. Risteilyaluksen kansi (varaston ovesta), rullaava meri", false, 55)]
+#endif
     static void CreateShipDeck()
     {
         var ucco = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Uccopulco");
@@ -11872,7 +12162,9 @@ public static partial class BeatEmUpSetup
     const float LoipStreetDoorPx = 4551f;    // El Loipparin ovet Uccopulcon katukuvassa
     const float LoipExitPx = 130f;           // sisätilan vasemman reunan heiluriovet (ulos kadulle)
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/45. El Loippari (Uccopulcon baari)", false, 45)]
+#endif
     static void CreateLoippari()
     {
         var street = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Uccopulco");
@@ -11962,7 +12254,9 @@ public static partial class BeatEmUpSetup
     const float LoipUpStairPx = 150f;        // portaiden yläpää (kaide vasemmassa reunassa)
     const float LoipStairPx = 1740f;         // portaiden alapää El Loipparin kuvassa (lavan vasemmalla puolella)
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/77. El Loipparin yläkerta ja välipomo Horhe", false, 77)]
+#endif
     static void CreateLoipparUpstairs()
     {
         var loip = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "El Loippari");
@@ -12121,7 +12415,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Aloituskohta ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/36. Aloita peli takakujan parkkipaikalta", false, 36)]
+#endif
     static void StartAtAlley() { WithLevelScenes(StartAtAlleyImpl); }
 
     static void StartAtAlleyImpl()
@@ -12143,7 +12439,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Samoalainen (Uccopulco) ----------------
     static readonly Vector2[] SamoaUcco = { new Vector2(30f, 0.4f), new Vector2(62f, 0.15f), new Vector2(95f, 0.6f), new Vector2(158f, 0.5f), new Vector2(194f, 0.35f) };   // x kadun alusta (yli 121: satama), syvyys 0 = seinä … 1 = edessä, syvyys 0 = seinä … 1 = edessä
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/47. Samoalaiset Uccopulcoon", false, 47)]
+#endif
     static void AddSamoans()
     {
         var ucco = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Uccopulco");
@@ -12228,7 +12526,9 @@ public static partial class BeatEmUpSetup
              "\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/80. El Loipparin alkuun snookerpöytä", false, 80)]
+#endif
     static void AddLoipparSnooker()
     {
         var area = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "El Loippari");
@@ -12282,7 +12582,9 @@ public static partial class BeatEmUpSetup
     // pyöreät telkkaripöydät seinän vieressä takarivin pöytien välissä (ei tiskin eteen eikä lavan eteen)
     static readonly float[] LoipTvX = { 25f, 32f, 64.5f, 71.5f, 78.5f, 92f };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/48. El Loipparin pöydät (kala-annokset, pullot, lasit)", false, 48)]
+#endif
     static void AddLoipparTables()
     {
         var area = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "El Loippari");
@@ -12435,7 +12737,9 @@ public static partial class BeatEmUpSetup
     static readonly float[] LoipCrateX = { 7f, 46f, 79f, 96f }, LoipBarrelX = { 9.5f, 49f, 82f };
     const float LoipCounterPx = 865f, LoipCounterHalfPx = 225f, LoipCounterTopRow = 370f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/50. Uccopulco: laatikot, tynnyrit ja Sohvi El Loipparin tiskille", false, 50)]
+#endif
     static void AddUccoProps()
     {
         var ucco = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Uccopulco");
@@ -12525,7 +12829,9 @@ public static partial class BeatEmUpSetup
     static readonly Vector2[] UccoSkettari = { new Vector2(23f, 0.7f), new Vector2(54f, 0.55f), new Vector2(86f, 0.3f), new Vector2(116f, 0.6f), new Vector2(146f, 0.45f), new Vector2(184f, 0.65f) };
     static readonly Vector2[] LoipSamoa = { new Vector2(27f, 0.45f), new Vector2(50f, 0.6f), new Vector2(77f, 0.5f) };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/51. El Loippariin Lippikset, samoalaiset ja portsarit", false, 51)]
+#endif
     static void AddLoipparFighters()
     {
         var loip = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "El Loippari");
@@ -12619,7 +12925,9 @@ public static partial class BeatEmUpSetup
     // ---------------- El Loipparin lava ----------------
     const float LoipStagePx = 2334f, LoipStageHalfPx = 505f, LoipStageFeetRow = 445f;   // lava yhdistetyssä sisäkuvassa (keskikohta, puolileveys, jalkojen rivi)
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/52. El Loipparin lava: mariachi-bändi ja tanssijat", false, 52)]
+#endif
     static void AddLoipparStage()
     {
         var loipBg = GameObject.Find("El Loippari");
@@ -12661,7 +12969,9 @@ public static partial class BeatEmUpSetup
         Info("El Loipparin lavalla mariachi-bändi ja tanssijat molemmin puolin.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/54. Heron pudotuspotku (juoksusta lyönti + hyppy)", false, 54)]
+#endif
     static void SetupDropKick()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -12680,7 +12990,9 @@ public static partial class BeatEmUpSetup
     static readonly Vector2[] LoipChairs = { new Vector2(15f, 0.62f), new Vector2(29.5f, 0.35f), new Vector2(36f, 0.7f), new Vector2(57f, 0.68f),
                                              new Vector2(67f, 0.4f), new Vector2(75f, 0.65f), new Vector2(86f, 0.45f), new Vector2(97f, 0.7f) };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/53. Tuolit El Loippariin (heron tuolikuvat)", false, 53)]
+#endif
     static void AddChairs()
     {
         var pc = Object.FindFirstObjectByType<PlayerController>();
@@ -12736,7 +13048,9 @@ public static partial class BeatEmUpSetup
              "Kiinniotto: tuoli käteen. Lyönti: lyö (osuessa tuoli hajoaa). Potku: heitto.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/81. Horhen konttoriin snookerpöydät, pöydät, tuolit ja pullot", false, 81)]
+#endif
     static void AddLoipparUpstairsProps()
     {
         var area = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Loipparin yläkerta");
@@ -12803,7 +13117,9 @@ public static partial class BeatEmUpSetup
         return true;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/86. Horhen ja kapteenin heitettynä olemisen kuvat", false, 86)]
+#endif
     static void ApplyBossThrown()
     {
         foreach (var n in new[] { "horhe_heitetty", "kapteeni_heitetty" })
@@ -12841,7 +13157,9 @@ public static partial class BeatEmUpSetup
     /// Ei toistoja: Enemy.Awake järjestää kuvat numeron mukaan.
     static Sprite[] UppercutFrames(Sprite[] h) => h.Take(5).ToArray();
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/82. Horhen juoksu, potkukombo ja alakoukut", false, 82)]
+#endif
     static void AddHorheRun()
     {
         string path = FindTexture("horhe_juoksu"), kp = FindTexture("horhe_potkut"), hp = FindTexture("horhe_koukku"), rp = FindTexture("horhe_takakoukku");
@@ -12869,7 +13187,9 @@ public static partial class BeatEmUpSetup
         Info($"Horhen juoksu ({run.Length} kuvaa) potkukombo ({kicks.Length} kuvaa) alakoukku ({hook.Length} kuvaa) ja takakäden alakoukku ({rear.Length} kuvaa) {n} Horhelle.\n" + string.Join("\n", report) + "\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/79. Tuolit S-Clubiin (potkittavat ja lyötävät)", false, 79)]
+#endif
     static void AddClubChairs()
     {
         var club = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "S-Club");
@@ -12898,7 +13218,9 @@ public static partial class BeatEmUpSetup
     }
 
     /// Hajoaville puuesineille (pöydät, laatikot) hajoamisäänet Audio/sfx/puu*.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/49. Puun hajoamisäänet pöydille ja laatikoille", false, 49)]
+#endif
     static void ApplyWoodBreakSounds()
     {
         var clips = AssetDatabase.FindAssets("t:AudioClip puu", new[] { "Assets/Audio" })
@@ -12918,7 +13240,9 @@ public static partial class BeatEmUpSetup
         Info($"Hajoamisäänet ({clips.Length} kpl: puu*) {n} pöydälle ja laatikolle." + (clips.Length == 0 ? "\nLaita äänet kansioon Assets/Audio/sfx nimillä puu1, puu2." : "") + "\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/46. Aloita peli Uccopulcosta", false, 46)]
+#endif
     static void StartAtUccopulco() { WithLevelScenes(StartAtUccopulcoImpl); }
 
     static void StartAtUccopulcoImpl()
@@ -12936,7 +13260,9 @@ public static partial class BeatEmUpSetup
         Info("Peli alkaa nyt Uccopulcon kadun alusta.\nTakaisin kadun alkuun: valikko 37.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/37. Aloita peli taas kadun alusta", false, 37)]
+#endif
     static void StartAtStreet()
     {
         var old = GameObject.Find("Aloituskohta");
@@ -12944,7 +13270,9 @@ public static partial class BeatEmUpSetup
         Info("Peli alkaa taas kadun alusta.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/88. Aloita peli laivan salista (tanssisalista)", false, 88)]
+#endif
     static void StartAtShipSalon() { WithLevelScenes(StartAtShipSalonImpl); }
 
     static void StartAtShipSalonImpl()
@@ -12966,7 +13294,9 @@ public static partial class BeatEmUpSetup
         Info("Peli alkaa nyt laivan salista (käytävän oven kohdalta).\nTakaisin kadun alkuun: valikko 37.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/90. Aloita peli laivan katolta", false, 90)]
+#endif
     static void StartAtShipRoof() { WithLevelScenes(StartAtShipRoofImpl); }
 
     static void StartAtShipRoofImpl()
@@ -12988,7 +13318,9 @@ public static partial class BeatEmUpSetup
         Info("Peli alkaa nyt laivan katolta.\nTakaisin kadun alkuun: valikko 37.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/92. Aloita peli Aavikolta", false, 92)]
+#endif
     static void StartAtDesert() { WithLevelScenes(StartAtDesertImpl); }
 
     static void StartAtDesertImpl()
@@ -13067,7 +13399,9 @@ public static partial class BeatEmUpSetup
         return table;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/109. Diner: pöydät uusiutuvat (annoksineen ja piirakkoineen)", false, 109)]
+#endif
     static void AddDinerTableRespawn()
     {
         var diner = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Diner");
@@ -13111,7 +13445,9 @@ public static partial class BeatEmUpSetup
         Info("Dinerin pöydät uusiutuvat: kun pöytä on rikki tai heitetty kauas, samaan paikkaan tulee 6 sekunnin päästä uusi pöytä annoksineen, piirakkoineen, oluineen ja tuoleineen (enintään 10 pöytää kerrallaan).\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/108. Diner: vihut (Rusty, rokkimimmi, motoristi, puliukko) ja piirakkasota", false, 108)]
+#endif
     static void AddDinerFoes()
     {
         var diner = Object.FindObjectsByType<Area>(FindObjectsSortMode.None).FirstOrDefault(a => a.areaName == "Diner");
@@ -13180,7 +13516,9 @@ public static partial class BeatEmUpSetup
              + "\nPiirakkasota: mene Linseyn luo ja paina E. Aja sen jälkeen 105, niin vihut saavat piirakkakuvat.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/107. Aloita peli Aavikkokadulta dinerin läheltä", false, 107)]
+#endif
     static void StartAtDiner() { WithLevelScenes(StartAtDinerImpl); }
 
     static void StartAtDinerImpl()
@@ -13202,7 +13540,9 @@ public static partial class BeatEmUpSetup
         Info("Peli alkaa nyt Aavikkokadulta dinerin oven vierestä (5 yksikköä vasemmalla). Takaisin kadun alkuun: valikko 37. Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/128. Aloita peli Aavikkokadulta juna-aseman pääoven edestä", false, 128)]
+#endif
     static void StartAtStation() { WithLevelScenes(StartAtStationImpl); }
 
     static void StartAtStationImpl()
@@ -13282,7 +13622,9 @@ public static partial class BeatEmUpSetup
         }
         return AssetDatabase.LoadAssetAtPath<Sprite>(path);
     }
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/170. Rullalauta (Rocco ja Ruby: liuku, hyppy, jarrutus; lauta maassa, nousu poimintanapilla)", false, 170)]
+#endif
     static void SetupRoccoSkateboard()
     {
         if (PlayModeBlocked()) return;
@@ -13336,7 +13678,9 @@ public static partial class BeatEmUpSetup
         foreach (var bs in Object.FindObjectsByType<BoardSpot>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Undo.DestroyObjectImmediate(bs.gameObject);   // laudat tulevat vain skettareilta
         Info(string.Join("\n", report) + $"\nPelaajia päivitetty: {players.Length}.\n\nLaudan saa skettarilta: kaada skettari, ja hänen lautansa jää maahan. Mene laudan viereen ja paina poimintanappia (E): kuvat vaihtuvat. Juoksunappi = vauhdinpotkut, ilman sitä hiljainen liuku. Hyppy = kickflip, E (poiminta) = hyppää pois. Skettareiden pudottamille laudoille voi astua samoin. Vain Rocco (Ruby saa omat kuvat myöhemmin).\n\nTallenna scene (Ctrl+S).");
     }
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/171. Thaitownin laiturille skettari (pudottaa laudan, jolla voi ajaa)", false, 171)]
+#endif
     static void AddYardSkater()
     {
         if (PlayModeBlocked()) return;
@@ -13362,7 +13706,9 @@ public static partial class BeatEmUpSetup
     }
     const string TestOffMark = " [pois]";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/172. Testitila: vihollisten ja spawnerien piilotus (aja uudelleen = takaisin)", false, 172)]
+#endif
     static void ToggleEnemiesOff()
     {
         if (PlayModeBlocked()) return;
@@ -13400,7 +13746,9 @@ public static partial class BeatEmUpSetup
         Info($"Testitila: {n} vihollista ja {ns} spawneria pois päältä (nimessä \"{TestOffMark.Trim()}\").\nAja valikko 172 uudelleen, niin ne palaavat.\n\nÄlä unohda palauttaa ennen kuin tallennat oikeaa peliä.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/173. Rubyn spagaattipotku (L2 + R2 tai O + U: potkaisee molemmin puolin, vihut lentävät)", false, 173)]
+#endif
     static void SetupRubySplitKick()
     {
         if (PlayModeBlocked()) return;
@@ -13419,7 +13767,9 @@ public static partial class BeatEmUpSetup
         }
         Info($"Rubyn spagaattipotku: {c} kuvaa, pelaajia päivitetty: {players.Length}.\n\nRuby: vastaheitto-nappi + pusku yhtä aikaa (näppäimistö O + U, ohjain L2 + R2). Potkaisee molemmille puolille, vihut lentävät (kevyet kauemmas), kuluttaa staminaa 22 ja on loikan ajan lyömätön.\n\nTallenna scene (Ctrl+S).");
     }
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/174. Palauta viholliset (172:n piilotus pois) ja poista testilaudat (laudat vain skettareilta)", false, 174)]
+#endif
     static void RestoreEnemiesAndRemoveTestBoards()
     {
         if (PlayModeBlocked()) return;
@@ -13441,7 +13791,9 @@ public static partial class BeatEmUpSetup
         if (any != null) EditorSceneManager.MarkSceneDirty(any.gameObject.scene);
         Info($"Takaisin: {marked.Count} vihollista/spawneria. Testilautoja poistettu: {boards}.\n\nLaudat tulevat nyt vain skettareilta (kaadettu skettari pudottaa laudan, jolle nousee poimintanapilla).\n\nTallenna scene (Ctrl+S).");
     }
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/175. Bettyjen koko samaksi kaikkialla (kadulla ja laiturilla)", false, 175)]
+#endif
     static void SyncBettyScale()
     {
         if (PlayModeBlocked()) return;
@@ -13455,7 +13807,9 @@ public static partial class BeatEmUpSetup
         }
         Info($"Bettyjä päivitetty: {n}. Koko Roccon pituiseksi kaikilla tiloilla (katu ja laituri).\n\nTallenna scene (Ctrl+S).");
     }
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/176. Korjaa aavikon juna-aseman ovet (Thaitown poisti ne samannimisinä): asema <-> katu ja asema <-> junapiha", false, 176)]
+#endif
     static void RepairDesertStationDoors()
     {
         if (PlayModeBlocked()) return;
@@ -13530,7 +13884,9 @@ public static partial class BeatEmUpSetup
         Info($"Thaitownin ovia nimetty uudelleen: {renamed}, kohde liitetty uudelleen: {relinked}. Aavikon aseman ovia luotu: {made}. Kohteettomia ovia poistettu: {dead} (junan katolle pääsy).{camInfo}\n\nAseman oikea ovi vie junapihalle, junapihan vasen ovi takaisin ja aseman vasen ovi kadulle.\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/177. Thaitown: hotellin aula (5 kuvaa) ja ovet kadulta takaisin", false, 177)]
+#endif
     static void CreateThaitownHotelLobby()
     {
         if (PlayModeBlocked()) return;
@@ -13685,7 +14041,9 @@ public static partial class BeatEmUpSetup
         Info("Hotellin aula luotu viidesta kuvasta: vastaanotto, WC-ovet, ravintola, baari ja salin paaty. Ikkunoiden takana kaupungin ja puiston parallaxit. Paallekkaiset hissi- ja seinaosuudet rajattu. Kadun hotellin ovi vie aulaan, ja aulan alareunan keskikohta takaisin kadulle. Hissi ja WC-ovet odottavat seuraavia tiloja. Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/178. Hotellin ravintolaan hummeri-shamppanjapoydat ja Sohvi", false, 178)]
+#endif
     static void FurnishThaitownHotel()
     {
         if (PlayModeBlocked()) return;
@@ -13764,7 +14122,9 @@ public static partial class BeatEmUpSetup
         Info($"Hotellin ravintolaan {count} laivan hummeri-shamppanjapoytaa laseineen ja Sohvi tiskille. Tallenna scene (Ctrl+S). Jos ajat 177 uudelleen, aja myos 178 uudelleen.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/179. Mary ja tanko hotellin tanssilavalle (5 tanssia)", false, 179)]
+#endif
     static void AddHotelMary()
     {
         if (PlayModeBlocked()) return;
@@ -13803,7 +14163,9 @@ public static partial class BeatEmUpSetup
         Info("Mary tankoineen lisatty hotellin tanssilavalle. Viisi tanssia, kukin palaa takaperin alkuun. Tallenna scene (Ctrl+S). Jos ajat 177 uudelleen, aja myos 179 uudelleen.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/180. Aloita peli hotellista (hissin edesta)", false, 180)]
+#endif
     static void StartInHotelAtElevator() { WithLevelScenes(StartInHotelAtElevatorImpl); }
 
     static void StartInHotelAtElevatorImpl()
@@ -13826,7 +14188,9 @@ public static partial class BeatEmUpSetup
         Info("Peli alkaa nyt hotellin hissin edesta. Tallenna scene (Ctrl+S). Takaisin kadun alkuun: valikko 37.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/181. Tanyan spritet (kaikki liikkeet)", false, 181)]
+#endif
     static void ImportTanyaSprites()
     {
         if (PlayModeBlocked()) return;
@@ -13844,7 +14208,9 @@ public static partial class BeatEmUpSetup
         Info($"Tanyan {count} spritea tuotu: kavely, potku, paikallaanolo, kombo, tuplapotku, ylosnousu, osumareaktio, nopea ylosnousu, iso osuma/kaatuminen, tappioasento, juoksu ja kasillaseisontapotku, suojaus, heitettyna oleminen ja oma kuperkeikkaheitto. Ruutuaika 0,1 s. Hahmoa ei viela sijoitettu kenttaan.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/182. Tanya: luo vihuprefab (2 lyontia, potku, 2 lyontia, kierrepotku)", false, 182)]
+#endif
     static void CreateTanyaPrefab()
     {
         if (PlayModeBlocked()) return;
@@ -13958,7 +14324,9 @@ public static partial class BeatEmUpSetup
         finally { Object.DestroyImmediate(enemy.gameObject); }
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/183. Tanya Thaitownin kadulle ja Jakuza-Tanya energia 180", false, 183)]
+#endif
     static void PlaceThaitownTanya()
     {
         if (PlayModeBlocked()) return;
@@ -13993,7 +14361,9 @@ public static partial class BeatEmUpSetup
         Info($"Tanya sijoitettu Thaitownin kadulle ennen hotellia. Jakuza: 240 -> 180 (-25 %), Tanya: 180. Paivitetty {yakuzas} jakuzaa. Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/184. Korjaa motoristien juoksusilmukka", false, 184)]
+#endif
     static void RepairBikerRun()
     {
         if (PlayModeBlocked()) return;
@@ -14015,7 +14385,9 @@ public static partial class BeatEmUpSetup
         Info($"{count} motoristin juoksusilmukka korjattu: uusi 27 ruudun askelkierto, 30 kuvaa sekunnissa. Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/185. Hotellin ravintolaan 2 Tanyaa, 2 jakuzaa ja 2 puliukkoa", false, 185)]
+#endif
     static void AddHotelRestaurantEnemies()
     {
         if (PlayModeBlocked()) return;
@@ -14066,7 +14438,9 @@ public static partial class BeatEmUpSetup
         Info("Hotellin ravintolaan lisatty 2 Tanyaa, 2 jakuzaa ja 2 puliukkoa poytien valiseen kaytavaan. Tallenna scene (Ctrl+S). Jos ajat 177 uudelleen, aja myos 185.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/186. Hotellin baariin 2 motoristia (Tanya ja jakuza samalla puolella)", false, 186)]
+#endif
     static void AddHotelBikers()
     {
         if (PlayModeBlocked()) return;
@@ -14115,7 +14489,9 @@ public static partial class BeatEmUpSetup
         Info("Hotellin baariin 2 motoristia. Motoristit taistelevat heroa ja muita ryhmia vastaan. Tanya ja jakuza ovat samalla puolella eivatka lyo toisiaan. Tallenna scene (Ctrl+S). Jos ajat 185 uudelleen, aja sen jalkeen myos 186.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/187. Hotellin portsarit (10 s tappelusta, 2 kummaltakin ruudun reunalta)", false, 187)]
+#endif
     static void AddHotelBouncerRaid()
     {
         if (PlayModeBlocked()) return;
@@ -14147,7 +14523,9 @@ public static partial class BeatEmUpSetup
         Info("Hotellin tappelu kutsuu 10 sekunnin kuluttua 4 portsaria: kaksi nykyisen ruudun vasemmalta ja kaksi oikealta. Portsarit taistelevat muita ryhmia vastaan. Tallenna scene (Ctrl+S). Jos ajat 177 uudelleen, aja myos 187.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/188. Roccon ja Rubyn pannu (10 osumaa tai 3 heittoa)", false, 188)]
+#endif
     static void SetupRoccoPan()
     {
         if (PlayModeBlocked()) return;
@@ -14208,7 +14586,9 @@ public static partial class BeatEmUpSetup
         Info("Pannu lisatty hotellin hissin viereen (1,5 yksikkoa aloituskohdasta oikealle). Rocco ja Ruby: poimintanappi nostaa, lyonti heilauttaa, potku tai poiminta/kiinniotto heittaa. Kestaa 10 osunutta lyontia tai 3 heittoa. Voi poimia uudelleen; kuluminen sailyy. Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/189. Thaikioskit kadulle ja hotellin ravintolaan", false, 189)]
+#endif
     static void SetupThaiKiosks()
     {
         if (PlayModeBlocked()) return;
@@ -14293,7 +14673,9 @@ public static partial class BeatEmUpSetup
         Info("Lisatty 4 thaikioskia Thaitownin kadulle ja 4 hotellin ravintolaan (Sohvista lavan oikealle puolelle). Jokaisessa pannu, hummeri, 2 pulloa ja 2 nuudeliannosta. Viisi osumaa rikkoo kojun; siihen lentava vihu romahduttaa heti. Tallenna Ctrl+S.");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/190. Ravintolan alku vapaaksi (poydat ja vihut Sohvista oikealle)", false, 190)]
+#endif
     static void ClearHotelRestaurantEntrance()
     {
         if (PlayModeBlocked()) return;
@@ -14355,7 +14737,9 @@ public static partial class BeatEmUpSetup
     const float GymImageStridePx = 1536f - GymOverlapPx;
     const float GymExitDoorPx = 542f;   // sisäkuvan 2 kaksoisoven keskikohta (px)
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/196. Kadun alku vasemmalle: Boxing & Gym -sali (ikkunaparallax)", false, 196)]
+#endif
     static void AddGymStreetAndInterior()
     {
         if (PlayModeBlocked()) return;
@@ -14474,7 +14858,9 @@ public static partial class BeatEmUpSetup
     const float RingWalkLeftPx = 140f, RingWalkRightPx = 1530f;
     const float RingWindowBottomRow = 360f;                               // ikkunoiden alareuna kehäkuvassa
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/197. Nyrkkeilykehä: portaat salista (kehän sisäkuva)", false, 197)]
+#endif
     static void AddBoxingRing()
     {
         if (PlayModeBlocked()) return;
@@ -14603,7 +14989,9 @@ public static partial class BeatEmUpSetup
             .OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/198. Jumppatyttö saliin vasemmalle (7 harjoitusliikettä)", false, 198)]
+#endif
     static void AddAerobicsGirl()
     {
         if (PlayModeBlocked()) return;
@@ -14646,7 +15034,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Muistin säästö ----------------
     // Scenen sprite-tekstuurit olivat pakkaamattomia (4 tavua/pikseli): arvio n. 4,7 Gt muistia heti käynnistyksessä (Tools/MemoryReport.py).
     // BC7-pakkaus (CompressedHQ) pienentää sen n. neljäsosaan; kuva näyttää piirrostyylille käytännössä samalta.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/199. Muistin säästö: pakkaa pakkaamattomat sprite-tekstuurit (BC7)", false, 199)]
+#endif
     static void CompressSpriteTextures()
     {
         if (PlayModeBlocked()) return;
@@ -14683,7 +15073,9 @@ public static partial class BeatEmUpSetup
     const string GymScenePath = "Assets/Scenes/Areas/Nyrkkeilysali.unity";
     const string GymSceneName = "Nyrkkeilysali";
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/200. Scenen jako: siirrä sali ja kehä omaan sceneen (ladataan sisään mentäessä)", false, 200)]
+#endif
     static void MoveGymToOwnScene()
     {
         if (PlayModeBlocked()) return;
@@ -14905,13 +15297,19 @@ public static partial class BeatEmUpSetup
              "\nKentän muokkaus: avaa " + level + ".unity pääscenen rinnalle (hiiren oikea > Open Scene Additive).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/201. Kenttien jako: Thaitown omaan sceneen", false, 201)]
+#endif
     static void MoveLevelThaitown() { MoveLevelToScene("Thaitown"); }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/202. Kenttien jako: Uccopulco + laiva omaan sceneen", false, 202)]
+#endif
     static void MoveLevelUccoLaiva() { MoveLevelToScene("UccoLaiva"); }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/203. Kenttien jako: Aavikko + junat omaan sceneen", false, 203)]
+#endif
     static void MoveLevelAavikko() { MoveLevelToScene("Aavikko"); }
 
     // Aloitus-valikot etsivät alueen Find-haulla: kenttäscenet avataan hetkeksi pääscenen rinnalle, ja jos aloituskohta osuu kenttäsceneen,
@@ -14945,7 +15343,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Junan katto -> Thaitownin laituri ----------------
     // Kun pelaaja kävelee junan katon aivan oikeaan reunaan, juna saapuu Thaitownin laiturille: Thaitown ladataan, Aavikko puretaan.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/204. Junan katon oikea reuna vie Thaitownin laiturille", false, 204)]
+#endif
     static void AddRoofToThaitown()
     {
         if (PlayModeBlocked()) return;
@@ -15013,7 +15413,9 @@ public static partial class BeatEmUpSetup
         return true;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/206. Nyrkkeilykehän etuköydet hahmojen eteen", false, 206)]
+#endif
     static void AddRingFrontRopes()
     {
         if (PlayModeBlocked()) return;
@@ -15075,7 +15477,9 @@ public static partial class BeatEmUpSetup
     }
 
     // Aivo: MarcusBoxer (Deaconin tapaan Enemyn päällä), sparraus: kevyet iskut, kumpikaan ei kuole.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/205. Marcus: sparrauskumppani nyrkkeilykehään (jabit, suorat, koukku, väistö, kaksi kaatumista)", false, 205)]
+#endif
     static void AddMarcus()
     {
         if (PlayModeBlocked()) return;
@@ -15169,7 +15573,9 @@ public static partial class BeatEmUpSetup
         return true;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/207. Marcus varjonyrkkeilee salin kehässä (näkyy salista ennen kehään menoa)", false, 207)]
+#endif
     static void AddGymShadowBoxer()
     {
         if (PlayModeBlocked()) return;
@@ -15194,7 +15600,9 @@ public static partial class BeatEmUpSetup
     const string ThaitownScenePath = "Assets/Scenes/Areas/Thaitown.unity";
     const float LiftInteriorX0 = 125000f, PenthouseX0 = 126000f, PenthouseOverlapPx = 48f, LobbyLiftPx = 1561f, PenthouseFloorRow = 645f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/208. Thaitown: hotellin hissi (E vie ylös) ja kattohuoneistokäytävä (peilikuvana molempiin suuntiin)", false, 208)]
+#endif
     static void AddHotelElevatorAndPenthouse()
     {
         if (PlayModeBlocked()) return;
@@ -15323,7 +15731,9 @@ public static partial class BeatEmUpSetup
     // Kattohuoneistokäytävän (valikko 208) hissistä oikealle toinen eli keskimmäinen ovi (1202) vie tänne; sviitin sisäänkäyntiovi vie takaisin.
     const float SuiteX0 = 128000f, SuiteFloorRow = 612f, SuiteDoorPx = 200f, CorridorMiddleDoorPx = 942f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/209. Thaitown: hotellin sviitti (kattohuoneistokäytävän keskimmäinen ovi 1202 vie sinne)", false, 209)]
+#endif
     static void AddHotelSuite()
     {
         if (PlayModeBlocked()) return;
@@ -15432,7 +15842,9 @@ public static partial class BeatEmUpSetup
     // Kattohuoneistokäytävän kummankin pään leveä ovi (valikko 208) vie katolle oven eteen; katon ovi vie takaisin siihen päähän, josta tultiin.
     const float HotelRoofX0 = 130000f, HotelRoofFloorRow = 612f, HotelRoofDoorPx = 824f, CorridorEndDoorPx = 650f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/210. Thaitown: hotellin katto ja helikopterikenttä (käytävän päätyovet vievät katolle)", false, 210)]
+#endif
     static void AddHotelRoof()
     {
         if (PlayModeBlocked()) return;
@@ -15549,7 +15961,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Roccon uudet iskut: etukoukku, takakäden sivukoukku ja alasväistö ----------------
     // Kuvat: Tools/RoccoAssets/make_rocco_sheets.py (rocco_etukoukku, rocco_takasivukoukku, rocco_etusivukoukku, rocco_alasvaisto, ruutu 512 x 384).
     // Kombo: jab -> takasuora -> etukoukku -> takakäden sivukoukku -> etukäden sivukoukku (kaataa). Alas + suojaus: alasväistö (iskut menevät yli). rocco_etukoukku ja rocco_takasivukoukku on leikattu valmiiksi (ei käytössä).
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/211. Rocco: kombo jab, takasuora, etukoukku, takasivukoukku, etusivukoukku ja alasväistö (alas + suojaus)", false, 211)]
+#endif
     static void AddRoccoHooksAndDuck()
     {
         if (PlayModeBlocked()) return;
@@ -15590,7 +16004,9 @@ public static partial class BeatEmUpSetup
     // Kuvat: Assets/Sprites/Viholliset/gustav_*.png (Tools/GustavAssets: key_gustav.py, split_sheets.py, make_gustav_sheets.py; ruutu 768 x 448).
     // Aivo: GustavBrain (Marcuksen ja Deaconin tapaan Enemyn päällä). Energia lopussa hän ei kuole vaan kaatuu, nousee ja juoksee pois (Enemy.undying).
     const int GustavSuiteHealth = 560;   // sviitin (lopullinen) energia; aiemmat kohtaamiset voivat olla pienempiä (GustavBrain.Appear)
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/212. Gustav: uusiutuva pomo sviittiin (kombot, hiekka, heitto, pako)", false, 212)]
+#endif
     static void AddGustav()
     {
         if (PlayModeBlocked()) return;
@@ -15672,7 +16088,9 @@ public static partial class BeatEmUpSetup
     // Violet = salin jumppatyttö (valikko 198); Candi jumppaa hänen vieressään omalla sarjallaan.
     const float CandiOffsetX = 2.3f;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/213. Candi: Violetin jumppakaveri saliin (askelhölkkä, kyykky, käsienheilutus ja hypyt)", false, 213)]
+#endif
     static void AddCandi()
     {
         if (PlayModeBlocked()) return;
@@ -15727,7 +16145,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Roccon ja Rubyn huumausreaktio (Gustavin hiekka) ----------------
     // rocco_huumaus.png ja ruby_huumaus.png (Tools/GustavAssets/make_hero_daze.py): 3 kuvaa, 512 x 384. PlayerController.Daze näyttää ne hiekan osuessa.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/214. Rocco ja Ruby: huumausreaktio hiekasta (vavahdus ja silmien hieronta)", false, 214)]
+#endif
     static void AddHeroDaze()
     {
         if (PlayModeBlocked()) return;
@@ -15812,7 +16232,9 @@ public static partial class BeatEmUpSetup
         return go;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/215. Tom: salin puntti (poseeraa, lyö ja heittää; väsyy nopeasti)", false, 215)]
+#endif
     static void AddTom()
     {
         if (PlayModeBlocked()) return;
@@ -15852,7 +16274,9 @@ public static partial class BeatEmUpSetup
     // Kiinteät välineet ovat taustakoristeita (piirtojärjestys y:n mukaan, hahmo kulkee niiden edessä ja takana); käsipainot ja levyt ovat Bottle-olioita
     // (ball-tila: poimittavia, heitettäviä, eivät hajoa; lentävät ja osuvat kovaa, kuten snookerpallot).
     const float GymPropScale = 1.2f;   // 1 = oikea koko (hahmo 3 yksikköä = 180 cm); hahmot ovat n. 1,2 × isompia
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/216. Sali: painoteline, penkit, kyykkyräkki ja levytanko + heitettävät käsipainot ja painolevyt", false, 216)]
+#endif
     static void AddGymProps()
     {
         if (PlayModeBlocked()) return;
@@ -15943,7 +16367,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Tom Thaitownin hotellin ravintolaan: käy kaikkien kimppuun ----------------
     // Sama Tom kuin salissa (valikko 215), mutta TomBrain.attacksEveryone: huomaa kenet tahansa (hero ja kaikki viholliset) ja hakkaa lähintä; ei odota osumaa.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/217. Tom: Thaitownin hotellin ravintolaan (käy kaikkien kimppuun)", false, 217)]
+#endif
     static void AddTomToHotelRestaurant()
     {
         if (PlayModeBlocked()) return;
@@ -15987,7 +16413,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Hotellin hissin ovet: tiukka etäisyys ja korjaus ----------------
     // Aulan ja käytävän hissin ovi (E) toimii vasta, kun hahmo on kiinni ovessa takaseinällä (0,9 yksikköä; aiemmin 2,4 = liian helposti).
     // Tarkistaa samalla ovien viitteet (here/target) ja ElevatorRiden alueet: puuttuva viite on syy siihen, ettei käytävän hissillä pääse takaisin aulaan.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/218. Hotellin hissi: ovi toimii vasta kun hahmo on kiinni ovessa + ovien ja alueiden tarkistus ja korjaus", false, 218)]
+#endif
     static void FixHotelElevatorDoors()
     {
         if (PlayModeBlocked()) return;
@@ -16062,7 +16490,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Counter-isku (suojaus + lyönti kesken vihun hyökkäystä) ----------------
     // rocco_counter.png ja ruby_counter.png (Tools/HeroCounter/make_counter.py): 5 kuvaa, 512 x 384; PlayerController.counterSprites*.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/219. Counter-isku: suojaus + lyönti kesken vihun hyökkäystä katkaisee sarjan (Rocco ja Ruby)", false, 219)]
+#endif
     static void AddHeroCounter()
     {
         if (PlayModeBlocked()) return;
@@ -16101,7 +16531,9 @@ public static partial class BeatEmUpSetup
         px.startCamX = HighwayX0 + halfW;
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/220. Valtatie: kamera kauemmas (tie ja prätkä pienemmiksi, näkee pidemmälle; maisema ennallaan)", false, 220)]
+#endif
     static void HighwayCameraFarther()
     {
         if (PlayModeBlocked()) return;
@@ -16119,7 +16551,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Rubyn alasväistö (kyykky): sama logiikka kuin Roccolla ----------------
     // ruby_alasvaisto.png (Tools/RubyDuck/make_ruby_duck.py): 5 kuvaa, 512 x 384. Alas + suojaus -> kyykky (iskut menevät yli); kyykystä: lyönti = alakoukku, pusku = kärrynpyörä, potku = korkea potku.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/221. Ruby: alasväistö (kyykky) + alakoukku, kärrynpyörä tai potku kyykystä", false, 221)]
+#endif
     static void AddRubyDuck()
     {
         if (PlayModeBlocked()) return;
@@ -16138,7 +16572,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Deacon's Denin pokeripöytä oven viereen vasemmalle takaseinän lähelle; pöydät ja tuolit raivataan pois ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/222. Pokeripöytä (Deacon's Den) oven viereen vasemmalle, pöydät ja tuolit pois tieltä", false, 222)]
+#endif
     static void MovePokerTableNextToDoor()
     {
         if (PlayModeBlocked()) return;
@@ -16197,7 +16633,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Tom Deacon's Deniin (Aavikkobaari): käy kaikkien kimppuun kuten hotellissa ----------------
     const string DesertScenePath = "Assets/Scenes/Areas/Aavikko.unity";
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/223. Tom: Deacon's Deniin (Aavikkobaari, käy kaikkien kimppuun)", false, 223)]
+#endif
     static void AddTomToDeaconsDen()
     {
         if (PlayModeBlocked()) return;
@@ -16238,7 +16676,9 @@ public static partial class BeatEmUpSetup
     const string PawnPath = "Assets/Sprites/Taustat/pantti_sisa.png";
     const float PawnX0 = 19000f, PawnFloorPx = 800f, PawnDoorPx = 1779f;   // sisäoven (oikea kuva) keskikohta kuvassa
     const float PawnStreetDoorPx = 2134f;                                    // myymälän oven keskikohta Uccopulcon yhdistetyssä katukuvassa (8453 px)
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/225. Panttilainaamo: sisätila ja ovet Uccopulcon kadulta", false, 225)]
+#endif
     static void CreatePawnShop()
     {
         if (PlayModeBlocked()) return;
@@ -16316,7 +16756,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Uccopulcon ulkokahvilan terassi: pöydät ja tuolit ----------------
     // Terassi on kadun uuden vasemman osan toisessa kuvassa (kuvan x 620-1520, jalat rivillä ~512). Pöydät ja tuolit kopioidaan El Loipparin pöydistä ja tuoleista (hero voi nostaa ja heittää).
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/226. Uccopulcon ulkokahvila: pöydät ja tuolit terassille", false, 226)]
+#endif
     static void AddCafeTerrace()
     {
         if (PlayModeBlocked()) return;
@@ -16363,7 +16805,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Sohvi Uccopulcon ulkokahvilaan: myyjä terassilla kahvilan ikkunan edessä ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/227. Uccopulcon ulkokahvila: Sohvi myyjänä (kahvi, voileipä, limsa)", false, 227)]
+#endif
     static void AddCafeSohvi()
     {
         if (PlayModeBlocked()) return;
@@ -16427,7 +16871,9 @@ public static partial class BeatEmUpSetup
     const string HelviDir = "Assets/Sprites/Helvi/";
     const string PawnCounterPath = "Assets/Sprites/Taustat/pantti_tiski.png";
     const float HelviScale = 1.25f, PawnCounterX0 = 540f, PawnCounterY0 = 556f, PawnCounterFrontPx = 812f, PawnHeroLimitPx = 835f, PawnHelviXPx = 1100f, PawnHelviFeetPx = 745f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/228. Helvi: panttilainaamon myyjä tiskin takana (tiski-sprite) ja tiski", false, 228)]
+#endif
     static void AddHelvi()
     {
         if (PlayModeBlocked()) return;
@@ -16516,7 +16962,9 @@ public static partial class BeatEmUpSetup
         finally { if (openedHere) EditorSceneManager.CloseScene(scene, true); }
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/229. Tarinalukot päälle/pois (pyörän avain, laivalippu)", false, 229)]
+#endif
     static void ToggleStoryGates()
     {
         bool on = !EditorPrefs.GetBool("TotalFist.StoryGates", true);
@@ -16527,7 +16975,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Candin rytmitreeni: Candi omalle treenipaikalleen, jossa on tilaa (salin x 110033-110040, telineen ja kehän portaiden välissä) ----------------
     // Kuvat: Assets/Sprites/Jumppa/candi_lyonti_1.png ja _2.png (Tools/GymAssets/make_candi_lyonti.py), 100 kuvaa kumpikin.
     const float CandiTrainX = 110034.2f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/230. Candin rytmitreeni (Candi treenipaikalle, E aloittaa)", false, 230)]
+#endif
     static void AddCandiTraining()
     {
         if (PlayModeBlocked()) return;
@@ -16556,7 +17006,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Helvin tanssi El Loipparissa (paritanssi kaulakorun jälkeen) ----------------
     // Kuvat Assets/Sprites/Helvi/: helvi_tanssi_1..5 (yksin, 320 x 400) ja tanssi_pari_1..4 (Rocco + Helvi, 640 x 400): Tools/HelviAssets.
     // Helvi tanssii Salsafestin lavan edessä hiekalla (aja valikot 232 ja 233 ensin; 231 asettaa paikan: lavan x, keskisyvyys).
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/231. Helvi tanssii Salsafestin lavan edessä (kaulakoru -> paritanssi)", false, 231)]
+#endif
     static void AddHelviDance()
     {
         if (PlayModeBlocked()) return;
@@ -16604,7 +17056,9 @@ public static partial class BeatEmUpSetup
     // Sisäänkäynti: Uccopulcon kadun kolmannen ruudun aukko (kuvan x 3023 + 870 = 3893 px).
     const string SalsaPath = "Assets/Sprites/Taustat/salsafest.png";
     const float SalsaX0 = 24000f, SalsaFloorPx = 585f, SalsaEntryPx = 330f, SalsaStreetDoorPx = 3893f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/232. Salsafest: ranta-alue ja kulku Uccopulcon kujalta", false, 232)]
+#endif
     static void CreateSalsafest()
     {
         if (PlayModeBlocked()) return;
@@ -16682,7 +17136,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Salsafestin lava: S-Clubin bändi ja S-Clubin musiikki ----------------
     // Lavan keskikohta: pylväiden (kuvassa 2 x 600 ja 1400) väli = yhdistetyn kuvan x 2472; lavan pinta rivillä ~440.
     const float SalsaStagePx = 2472f, SalsaStageFeetRow = 440f, SalsaGirlScale = 1.12f;   // tytöt hieman isompia (hero on leveä)
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/233. Salsafest: S-Clubin bändi lavalle ja S-Clubin musiikki alueelle", false, 233)]
+#endif
     static void AddSalsaBand()
     {
         if (PlayModeBlocked()) return;
@@ -16726,7 +17182,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Salsafestin tanssijat: Maria ja Sohvi ----------------
     // Assets/Sprites/Maria/maria_tanssi_1..3.png (80 kuvaa, alkavat ja päättyvät samaan asentoon) ja Assets/Sprites/Sohvi/sohvi_tanssi_1..2.png (100 kuvaa, päättyvät selin: soitetaan eteen ja takaisin).
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/234. Salsafest: Maria ja Sohvi tanssivat hiekalla", false, 234)]
+#endif
     static void AddSalsaDancers()
     {
         if (PlayModeBlocked()) return;
@@ -16778,7 +17236,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Salsafestin rauhalliset kaverit: Tom ja Puliukko (eivät hyökkää, ellei tappelua aloiteta) ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/235. Salsafest: Tom ja Puliukko rannalle (rauhassa, kunnes tappelu alkaa)", false, 235)]
+#endif
     static void AddSalsaFoes()
     {
         if (PlayModeBlocked()) return;
@@ -16857,7 +17317,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Salsafestin meri ja taivas parallaksina (sama kuva kuin Uccopulcon meri) ----------------
     // salsafest.png on nyt läpinäkyvä taivaan kohdalta: taustaksi tulee Uccopulcon merikerros (AnchoredParallax 0,15), joka liikkuu ruudulla hitaasti.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/236. Salsafest: meri ja taivas parallaksina (Uccopulcon merikuva)", false, 236)]
+#endif
     static void AddSalsaSea()
     {
         if (PlayModeBlocked()) return;
@@ -16893,7 +17355,9 @@ public static partial class BeatEmUpSetup
         finally { if (openedHere) EditorSceneManager.CloseScene(scene, true); }
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/244. Uccopulco: poista testipyörä kadun vanhalta paikalta (parkkipyörä jää)", false, 244)]
+#endif
     static void RemoveUccoTestBike()
     {
         if (PlayModeBlocked()) return;
@@ -16911,7 +17375,9 @@ public static partial class BeatEmUpSetup
         finally { if (openedHere) EditorSceneManager.CloseScene(scene, true); }
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/245. Valtatie: tapahtumia (rahalinja, saarto, hiekkamyrsky)", false, 245)]
+#endif
     static void AddHighwayEvents()
     {
         if (PlayModeBlocked()) return;
@@ -16957,7 +17423,9 @@ public static partial class BeatEmUpSetup
         return left;
     }
     const float ThaiLeftStreetX0 = 108000f, ThaiPawnX0 = 118000f, ThaiPawnStreetDoorPx = 565f, ThaiPawnInnerDoorPx = 1207f, ThaiPawnFloorPx = 650f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/246. Thaitown: katu jatkuu asemalta vasemmalle (klubi, panttikonttori + sisätila, ulkokahvila)", false, 246)]
+#endif
     static void ExtendThaitownStreetLeft()
     {
         if (PlayModeBlocked()) return;
@@ -17128,7 +17596,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Thaitown: Helvi panttikonttorin myyjänä, ulkokahvilan pöydät ja Sohvi myyjänä ----------------
     // Panttikonttorin tiski on kaksi leikettä (thaitown_pantti_tiski_1 = kuvan 1 x 360-1672, _2 = kuvan 2 x 0-1040; rivit 424-648), jotka piirretään Helvin eteen.
     const float ThaiPawnCounterTopPx = 424f, ThaiPawnCounterFrontPx = 646f, ThaiPawnHelviXPx = 1100f, ThaiPawnHelviFeetPx = 600f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/247. Thaitown: Helvi panttikonttorin myyjäksi, ulkokahvilan pöydät ja Sohvi myyjäksi", false, 247)]
+#endif
     static void AddThaitownShops()
     {
         if (PlayModeBlocked()) return;
@@ -17300,7 +17770,9 @@ public static partial class BeatEmUpSetup
     const float ThaiClubX0 = 112000f, ThaiClubFloorPx = 560f, ThaiClubStreetDoorPx = 375f, ThaiClubEnterPx = 1330f, ThaiClubExitDoorPx = 1500f;
     // pöytäpaikat yhdistetyssä kuvassa (x px 0 = klubi_3:n vasen reuna, korkeus 0 = takaseinä ... 1 = edessä); viimeisen (vasemman) lavan edusta x 150-1100 jää tyhjäksi
     static readonly Vector2[] ClubTableSpots = { new Vector2(420f, 0.88f), new Vector2(860f, 0.95f), new Vector2(1060f, 0.72f), new Vector2(1700f, 0.62f), new Vector2(2300f, 0.95f), new Vector2(3250f, 0.62f), new Vector2(4600f, 0.9f), new Vector2(1350f, 0.8f), new Vector2(2000f, 0.9f), new Vector2(2550f, 0.75f), new Vector2(3000f, 0.95f), new Vector2(3450f, 0.8f), new Vector2(3850f, 0.9f), new Vector2(4250f, 0.75f) };
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/248. Thaitown: klubin sisätila, pöydät ja Sohvi baaritiskille (sisään oikealta, kulku vasemmalle)", false, 248)]
+#endif
     static void AddThaitownClub()
     {
         if (PlayModeBlocked()) return;
@@ -17468,7 +17940,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Thaitown: bändi klubin vasemman päädyn lavalle (klubi_3: lava x 285-990 px, lattia rivillä ~465) ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/249. Thaitown: bändi klubin lavalle ja S-Clubin musiikki klubille", false, 249)]
+#endif
     static void AddThaitownClubBand()
     {
         if (PlayModeBlocked()) return;
@@ -17520,7 +17994,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Thaitown: klubin väki rauhassa, 2 min kuluttua rähinä ----------------
     // Paikat yhdistetyssä kuvassa (x px 0 = vasen reuna; vasemman lavan edusta 150-1100 jää tyhjäksi), syvyys 0 = takaseinä ... 1 = edessä.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/250. Thaitown: klubin väki (Tanya, Jakuza, Punkkari, Pensalenkkari, Rekkamies, Tom, Rokkimimmi, Prätkäjätkä, Betty) ja rähinä 2 min kuluttua", false, 250)]
+#endif
     static void AddThaitownClubCrowd()
     {
         if (PlayModeBlocked()) return;
@@ -17674,7 +18150,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Thaitown: tankotanssijat Liz ja Candi klubin keskilavalle (klubi_2: tangot x 245 ja 495 px, lavan lattia rivillä 468) ----------------
     // Videoiden oma tanko osuu lavan tangon päälle (tanko on kuvan keskellä, tukipiste tangon tyvessä).
     const float ThaiClubPole1Px = 245f, ThaiClubPole2Px = 495f, ThaiClubPoleBasePx = 468f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/251. Thaitown: Liz ja Candi tanssivat klubin keskilavan tangoissa", false, 251)]
+#endif
     static void AddThaitownPoleDancers()
     {
         if (PlayModeBlocked()) return;
@@ -17724,7 +18202,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Thaitown: wok-koju (thaikioski) klubin vasempaan nurkkaan bändin viereen ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/252. Thaitown: wok-koju klubin nurkkaan (bändin viereen, ei lavan eteen)", false, 252)]
+#endif
     static void AddThaitownClubWok()
     {
         if (PlayModeBlocked()) return;
@@ -17762,7 +18242,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Salsafestin yömeri: laivan yötaivas ja meri (kuutamo) parallaksina, taustakuva sinertää ----------------
     const string SalsaNightSeaPath = "Assets/Sprites/Taustat/salsafest_yomeri.png";   // laiva_meri_kauko_yo laajennettuna peilaamalla (3320 x 707), Tools: ks. NEXT-SESSION-BRIEF
     static readonly Color SalsaNightTint = new Color(0.72f, 0.80f, 1f, 1f);
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/243. Salsafest: yömeri ja kuutamo (laivan yötaivas parallaksina, kuva sinertää)", false, 243)]
+#endif
     static void AddSalsaNightSea()
     {
         if (PlayModeBlocked()) return;
@@ -17803,7 +18285,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Salsafestin rokkimimmit: kevyt tanssi-idle, rauhassa kunnes tappelu alkaa ----------------
     // Assets/Sprites/Rokkimimmi/rokkimimmi_tanssi_1.png (100 kuvaa, 10 kuvaa/s) ja _2.png (80 kuvaa, 8 kuvaa/s): ruutu 320 x 400, Tools/RokkiAssets.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/237. Salsafest: kaksi rokkimimmiä rannalle (tanssivat rauhassa, mukaan tappeluun)", false, 237)]
+#endif
     static void AddSalsaRockers()
     {
         if (PlayModeBlocked()) return;
@@ -17857,7 +18341,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Salsafestin kojut: kolme tiskiä (ruoka ja juoma vain kaupasta) ----------------
     // Tiski-pisteet yhdistetyn kuvan x (px): tiki-baari 690, raitakatoksen hedelmäkoju 1240, oikea cocktail-koju 4540.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/238. Salsafest: kolme kojua (tiki-baari, hedelmäkoju, cocktail-koju) myyvät ruokaa ja juomaa", false, 238)]
+#endif
     static void AddSalsaShops()
     {
         if (PlayModeBlocked()) return;
@@ -17918,7 +18404,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Salsafestin pöydät, kala-annokset ja pullot sekä neljä rosvoa vasemmalta ----------------
     // Pöydät kopioidaan El Loipparin pöydistä (pulloineen, laseineen ja kala-annoksineen): hero voi lyödä, heittää ja kantaa niitä.
     static readonly Vector2[] SalsaTableSpots = { new Vector2(1050f, 0.82f), new Vector2(1620f, 0.7f), new Vector2(2120f, 0.88f), new Vector2(2900f, 0.88f), new Vector2(3750f, 0.86f), new Vector2(4350f, 0.7f) };
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/239. Salsafest: pöytiä, kala-annoksia ja pulloja sekä 4 rosvoa vasemmalta tappelun alkaessa", false, 239)]
+#endif
     static void AddSalsaTablesAndRogues()
     {
         if (PlayModeBlocked()) return;
@@ -18060,7 +18548,9 @@ public static partial class BeatEmUpSetup
         return frames.ToArray();
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/242. Salsafest: Mama (ruokakoju) ja Pablo (cocktail-koju) myyjiksi", false, 242)]
+#endif
     static void AddSalsaSellers()
     {
         if (PlayModeBlocked()) return;
@@ -18107,7 +18597,9 @@ public static partial class BeatEmUpSetup
         finally { if (openedHere) EditorSceneManager.CloseScene(scene, true); }
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/240. Pensalenkkari: uusi vihu Uccopulcon kadulle (jab, suora, potku, pyörähdyspotku)", false, 240)]
+#endif
     static void AddPensaLenkkari()
     {
         if (PlayModeBlocked()) return;
@@ -18186,7 +18678,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Salsafest: kaksi pensalenkkaria (rauhassa, kunnes tappelu alkaa) ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/241. Salsafest: kaksi pensalenkkaria rannalle (rauhassa, mukaan tappeluun)", false, 241)]
+#endif
     static void AddSalsaLenkkarit()
     {
         if (PlayModeBlocked()) return;
@@ -18244,7 +18738,9 @@ public static partial class BeatEmUpSetup
     const float ArcadeCounterPx = 2530f, ArcadeCounterHalfPx = 620f, ArcadeCounterTopPx = 490f;   // kanttiinin tiski (keskikohta, puolileveys, yläreuna)
     const float ArcadeDoorStreetPx = 4150f;                            // katu_jatko: pelihallin neon-sisäänkäynti
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/253. Pelihalli: sisätila (neon-ovesta sisään, kanttiini ja Sohvi tiskille)", false, 253)]
+#endif
     static void CreateArcadeInterior()
     {
         if (PlayModeBlocked()) return;
@@ -18339,7 +18835,9 @@ public static partial class BeatEmUpSetup
         ("Chasedr1ft", "chasedrift", 1250f, 0f), ("Daccle", "daccle", 1540f, 0f),   // ppu 0 = korkeus lasketaan kuvasta (sama korkeus kuin Turpaan Vaanilla); Tähtipyssy on 1830
     };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/254. Pelihalli: pelikoneet (Turpaan Vaan, Turboralli, Flipper Flapper rikkoutuvat ja ovat heitettäviä tappelussa; Tähtipyssy-kone)", false, 254)]
+#endif
     static void CreateArcadeMachines()
     {
         if (PlayModeBlocked()) return;
@@ -18415,7 +18913,9 @@ public static partial class BeatEmUpSetup
         EditorUtility.SetDirty(am);
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/260. Pelihalli: Flipper Flapper -kone käynnistää flipperin", false, 260)]
+#endif
     static void AddPinballToMachine()
     {
         if (PlayModeBlocked()) return;
@@ -18427,7 +18927,9 @@ public static partial class BeatEmUpSetup
         Info("Flipper Flapper -kone käynnistää nyt flipperin (E koneen edessä). Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/259. Pelihalli: Turpaan Vaan -kone käynnistää karatepelin (ei vaadi 254:n uudelleenajoa)", false, 259)]
+#endif
     static void AddKarateToMachine()
     {
         if (PlayModeBlocked()) return;
@@ -18439,7 +18941,9 @@ public static partial class BeatEmUpSetup
         Info("Turpaan Vaan -kone käynnistää nyt karatepelin (E koneen edessä). Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/255. Pelihalli: väki (Kovis, Rekkamies, Tom ym.) ja tappelu: koneet vapautuvat rikottaviksi", false, 255)]
+#endif
     static void AddArcadeCrowd()
     {
         if (PlayModeBlocked()) return;
@@ -18585,7 +19089,9 @@ public static partial class BeatEmUpSetup
         }
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/256. Pelihalli: Sini (kävelee, käy tiskillä, tanssii, juttelee; E: piristä häntä)", false, 256)]
+#endif
     static void AddArcadeSini()
     {
         if (PlayModeBlocked()) return;
@@ -18613,7 +19119,9 @@ public static partial class BeatEmUpSetup
         Info("Sini lisätty halliin: hän seisoskelee, kävelee, käy kanttiinin tiskillä, tanssii ja pysähtyy juttelemaan hallin muiden kanssa. E lähellä aloittaa jutun: kolme vastausta, joilla hänen mielialaansa nostetaan; jos onnistuu, hän antaa lentosuukon ja tanssahtaa. Tappelun alkaessa hän väistää vasemmalle." + (s.brawl == null ? "\n\nHuom: hallin tappelua (255) ei löytynyt, joten hän ei vielä väistä tappelua." : "") + "\n\nKokoa ja paikkaa voi säätää (Height, Lane, Counter Xs). Tallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/257. Pelihalli: Dina (kävelee, tiskillä, tanssii, juttelee Sinin kanssa; kertoo Tähtipyssy-ennätyksestään)", false, 257)]
+#endif
     static void AddArcadeDina()
     {
         if (PlayModeBlocked()) return;
@@ -18650,7 +19158,9 @@ public static partial class BeatEmUpSetup
     const string FlatPath = "Assets/Sprites/Taustat/kampa.png";
     static readonly Vector2 FlatWindowPx = new Vector2(3060f, 250f);   // olohuoneen ikkunoiden keskikohta kampa.png:ssä (x, rivi)
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/261. Pelihalli: Sinin ja Dinan kämppä yläkerrassa (ovi hallin oikeassa reunassa, lukossa kunnes Sini kutsuu; Sini ja Dina kotona)", false, 261)]
+#endif
     public static void CreateFlat()
     {
         if (PlayModeBlocked()) return;
@@ -18852,7 +19362,9 @@ public static partial class BeatEmUpSetup
         Info("Kämppä luotu hallin yläkertaan (olohuone ja keittiö, x " + FlatX0 + "…). Ovi hallin oikeassa reunassa on lukossa, kunnes Sini on kutsunut sinut kahville (onnistunut piristys hallissa). Sisällä Sini keittää kahvit (E: täysi lepo ensimmäisellä kerralla) (Dina ei ole kotona).\n\nTallenna scene (Ctrl+S).");
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/258. Pelihalli: rajaa päädyt (ei kävelyä seinien yli; väki ja Sini/Dina sisään)", false, 258)]
+#endif
     static void ClampArcadeEnds()
     {
         if (PlayModeBlocked()) return;
@@ -18888,7 +19400,9 @@ public static partial class BeatEmUpSetup
     // Sama chinook-kopteri kuin laivan katolla (Assets/Sprites/Rekvisiitta/Kopteri), maassa ja roottorit pyörivät. Gustav juoksee siihen katolla, ja kopteri nousee ilmaan.
     // Paikka on arvaus (katon oikea puoli): vedä "Thaitown katon kopteri" -olio helikopterikentän kohdalle ja skaalaa Transformista; Runko-lapsi tarvitaan (Gustav juoksee rungon etuosaan).
     const float RoofHeliWidth = 10.8f;   // kopterin leveys maailmayksiköinä (roottorista pyrstöön)
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/262. Thaitown: kopteri hotellin katolle (Gustav pakenee sillä)", false, 262)]
+#endif
     static void AddRoofHelicopter()
     {
         if (PlayModeBlocked()) return;
@@ -18936,7 +19450,9 @@ public static partial class BeatEmUpSetup
     // Kuvat: python Tools/AirportAssets/make_airport_images.py (katu 1-3 katkaistuna + ikkunamaskit + leveä sisätilakuva). Katu jatkuu Thaitownin kadun oikeasta päästä
     // (sama mittakaava ja katkaisu kuin valikossa 246). Terminaalin ikkunoiden (ja oven lasin) takana näkyy lentokentän sisätila parallaksina (SpriteMask + ParallaxLayer).
     const string AirportRootName = "Thaitownin lentokenttä";
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/263. Thaitown: katu jatkuu oikealle lentokentälle (terminaalin ikkunoiden takana sisätila parallaksina)", false, 263)]
+#endif
     static void ExtendThaitownStreetAirport()
     {
         if (PlayModeBlocked()) return;
@@ -19043,7 +19559,9 @@ public static partial class BeatEmUpSetup
     const float AirportInnerX0 = 121000f, AirportInnerFloorPx = 604f, AirportDoorPx = 1125f, TerminalScale = 1.2f;
     const float AirportBarX0Px = 665f, AirportBarTopPx = 485f, AirportBarFrontPx = 598f, AirportBarCenterPx = 1040f;   // tiskin etuosa kuvassa 2
     static readonly Vector2[] AirportTableSpots = { new Vector2(330f, 0.8f), new Vector2(700f, 0.93f), new Vector2(1040f, 0.97f), new Vector2(1380f, 0.93f), new Vector2(1600f, 0.78f), new Vector2(520f, 0.6f), new Vector2(880f, 0.56f), new Vector2(1240f, 0.6f), new Vector2(1500f, 0.54f) };   // kuva 2: x px, syvyys (0 takana, 1 edessä)
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/264. Thaitown: lentokentän terminaali sisältä (ovi kadun viimeisen lentokenttäkuvan ovista; ravintolassa pöydät ja Sohvi)", false, 264)]
+#endif
     static void AddAirportTerminal()
     {
         if (PlayModeBlocked()) return;
@@ -19218,7 +19736,9 @@ public static partial class BeatEmUpSetup
     // osuma 8, kaatuminen 12 (5 ilmassa + varakuva, 6 maassa), ylösnousu 13 (viimeinen = idle oikealle), heitetty 15 (3 ote, 6 lento, 6 maa), suoja 4.
     // Terminaalissa kolme perämiestä (valikko 264 ensin): check-in-sali, ravintolan vasen laita ja portin A1 edusta.
     static readonly Vector2[] PilotSpots = { new Vector2(1000f, 0.6f), new Vector2(1672f + 260f, 0.45f), new Vector2(2 * 1672f + 420f, 0.6f) };   // x px yhdistetyssä terminaalissa, syvyys
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/265. Thaitown: lentoperämiehet terminaaliin (jab, suora, potku, syöksylyönti; torjuu)", false, 265)]
+#endif
     static void AddPilots()
     {
         if (PlayModeBlocked()) return;
@@ -19297,7 +19817,9 @@ public static partial class BeatEmUpSetup
     // osuma 8, kaatuminen 14 (5 ilmassa, 9 maassa), ylösnousu 13 (viimeinen = idle oikealle), heitetty 9 (6 ilmassa, 3 maassa), suoja 4.
     // Terminaalissa yksi kapteeni portin A2 salissa (valikko 264 ensin); vahvempi kuin perämiehet.
     static readonly Vector2[] CaptainSpots = { new Vector2(3 * 1672f + 650f, 0.5f) };   // x px yhdistetyssä terminaalissa, syvyys
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/266. Thaitown: lentokapteeni terminaalin portille (jab, suora, potku, pitkä syöksylyönti; torjuu)", false, 266)]
+#endif
     static void AddCaptain()
     {
         if (PlayModeBlocked()) return;
@@ -19390,7 +19912,9 @@ public static partial class BeatEmUpSetup
         ("Rekkamies", 5400f, 0.65f), ("Tom", 3500f, 0.75f), ("Pensalenkkari", 1200f, 0.8f), ("Pensalenkkari", 4700f, 0.85f),
     };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/267. Thaitown: terminaalin väki (kapteenit, perämiehet, puliukot, lippikset, jakuzat, tanyat, Betty), rosvot ja portsarit rähinässä", false, 267)]
+#endif
     static void AddTerminalCrowd()
     {
         if (PlayModeBlocked()) return;
@@ -19531,7 +20055,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Thaitown: kapteenit ja perämiehet hotellin ravintolaan ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/268. Thaitown: 2 lentokapteenia ja 4 lentoperämiestä hotellin ravintolaan (aja 267 ensin)", false, 268)]
+#endif
     static void AddHotelRestaurantAircrew()
     {
         if (PlayModeBlocked()) return;
@@ -19580,7 +20106,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Thaitown: kolme skeittaria kadulle (hotelli, asema, terminaali) ----------------
     // Voitettu skeittari pudottaa rullalautansa (LooseBoard), jolle hero astuu poimintanapilla ja pääsee liikkumaan nopeammin. Mallina Skettari muista sceneistä.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/269. Thaitown: skeittari hotellin, aseman ja terminaalin eteen kadulle (voitetun lauta kulkuneuvoksi)", false, 269)]
+#endif
     static void AddThaitownSkaters()
     {
         if (PlayModeBlocked()) return;
@@ -19638,7 +20166,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Thaitown: pelikoneet terminaaliin (samat kuin pelihallissa) ----------------
     // Turpaan Vaan, Flipper Flapper ja Tähtipyssy (pelattavia) sekä Turboralli, Chasedr1ft ja Daccle (pelaamattomia) portin A1 sivulle seinän viereen. Koneilla voi pelata (E), mutta ne eivät ole ankkuroituja: tappelussa ne rikkoutuvat ja ovat heitettäviä.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/270. Thaitown: pelikoneet terminaaliin (Turpaan Vaan, Flipper Flapper, Tähtipyssy; rikkoutuvat ja heitettäviä tappelussa)", false, 270)]
+#endif
     static void AddTerminalArcadeMachines()
     {
         if (PlayModeBlocked()) return;
@@ -19696,7 +20226,9 @@ public static partial class BeatEmUpSetup
     // Kolme kuvaa (python Tools/AirportAssets/make_runway_images.py): A2-ovirakennus + hangaarit, hangaarit, tyhjä kiitotie. A2-ovesta terminaalin neljännessä sisäkuvassa tullaan kiitotielle;
     // takaisin pääsee kiitotien A2-ovesta. Taustalla lentävät koneet: kuvat Assets/Sprites/Taustat/kiitotie_kone_1.png, _2.png ... (valinnaisia, läpinäkyvä tausta, kone katsoo oikealle); jokainen liikkuu omaa tahtiaan.
     const float RunwayX0 = 140000f, RunwayFloorPx = 650f, RunwayDoorPx = 270f, TerminalA2DoorPx = 450f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/271. Thaitown: kiitotie (ovi terminaalin A2-portista; taustalla lentokoneita)", false, 271)]
+#endif
     static void AddRunway()
     {
         if (PlayModeBlocked()) return;
@@ -19849,7 +20381,9 @@ public static partial class BeatEmUpSetup
     // Neljä kuvaa vasemmalta oikealle (python Tools/AirportAssets/make_plane_interior.py): takakeittiö ja ovi, käytävä ilman ovea, käytävä ja ovi, ohjaamo. Ikkunoista näkyy yötaivas.
     // Koneen ovi kiitotiellä (valikko 271) vie tänne; sisällä ovi (kuva 3) vie takaisin kiitotielle.
     const float PlaneInnerX0 = 170000f, PlaneFloorPx = 700f, PlaneExitDoorPx = 1060f, PlaneZoom = 1f;   // PlaneZoom: koneen sisätila näytetään pienempänä ja kamera lähempää, jolloin hahmot näyttävät isommilta
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/272. Thaitown: lentokoneen sisätila (nousu kiitotien koneeseen)", false, 272)]
+#endif
     static void AddPlaneInterior()
     {
         if (PlayModeBlocked()) return;
@@ -19971,7 +20505,9 @@ public static partial class BeatEmUpSetup
     // Terminaalissa neljä (valikko 264 ensin) ja koneessa kolme (valikko 272 ensin). Sijoitus: x = px yhdistetyssä sisäkuvassa, y = syvyys 0 takana … 1 edessä, z = kaistan puolileveys px.
     static readonly Vector3[] AttendantTerminalSpots = { new Vector3(900f, 0.85f, 350f), new Vector3(2300f, 0.9f, 350f), new Vector3(3300f, 0.85f, 300f), new Vector3(5000f, 0.9f, 300f) };
     static readonly Vector3[] AttendantPlaneSpots = { new Vector3(900f, 0.2f, 500f), new Vector3(3300f, 0.2f, 600f), new Vector3(5600f, 0.2f, 450f) };   // y 0.3: käytävän takaosassa, hero kävelee edessä
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/273. Thaitown: lentoemännät terminaaliin ja koneeseen (NPC, käyskentelevät)", false, 273)]
+#endif
     static void AddAttendants()
     {
         if (PlayModeBlocked()) return;
@@ -20022,7 +20558,9 @@ public static partial class BeatEmUpSetup
     // Hahmo pysyy paikallaan vinossa rinnekuvassa (kuva ei vaihdu); liike syntyy kerroksista: taivas ja metsä liukuvat vaakasuoraan, lumipinta, lumipöly, puut ja etuparallaksi vinosti rinteen suuntaan
     // (ylös ja vasemmalle, rinne laskee oikealle alas). Kuvat: python Tools/SnowAssets/make_snow_assets.py (lumi_*.png kansiossa Assets/Sprites/Taustat). Nopeudet ja koot ovat tämän valikon alussa.
     const float SnowX0 = 20000f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/274. Lumirinne: vino laskumaisema (parallaksit liukuvat rinteen suuntaan)", false, 274)]
+#endif
     static void AddSnowSlope()
     {
         if (PlayModeBlocked()) return;
@@ -20188,7 +20726,9 @@ public static partial class BeatEmUpSetup
     // Kolme ruudun levyistä kuvaa (python Tools/SnowAssets/make_alpine_assets.py): hangaarit (vasen reuna = seinä) + kaksi kiitotiekuvaa (toinen peilattu, sauma täsmää).
     // Taustalla parallaksina vuoristo (hitain) ja kukkulan alppikylä (hieman nopeampi). Oikeasta päästä pääsee lumirinteelle (valikko 274), jos se on tehty.
     const float AlpineX0 = 30000f, AlpineWallPx = 575f, AlpineSideDoorPx = 4801f;   // peilattu: hangaarit oikeassa päässä (kuva 3), sivuovi x = 2 ruutua + (1672 - 215) px
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/275. Alppikylä: kiitotie ja hangaarit (taustalla vuoret ja kylä)", false, 275)]
+#endif
     static void AddAlpineAirfield()
     {
         if (PlayModeBlocked()) return;
@@ -20289,7 +20829,9 @@ public static partial class BeatEmUpSetup
     // Neljä kuvaa limitetty yhdeksi nauhaksi (python Tools/SnowAssets/make_alpine_terminal.py, SIFT-kohdistus: sama taulu/jakkara ei toistu), vasemmalta oikealle 4, 3, 2, 1: 4 uloskäynti (puuovet kylän kadulle), 3 baaritiski, 2 kahvila, 1 saapuminen (teräsovi hangaariin, matkatavarahihna).
     // Ikkunat ja ovilasit ovat läpinäkyviä: niistä näkyy vuoristo parallaksina.
     const float AlpineTermX0 = 41000f, AlpineTermWallPx = 550f, TermStripPx = 5977f, TermHangarDoorPx = 1320f, TermExitDoorPx = 5802f, TermMountainRaisePx = 220f;   // kuvanauhan leveys ja ovien paikat px:nä (python tulostaa)
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/276. Alppikylä: terminaali (hangaarista terminaaliin ja kylän kadulle)", false, 276)]
+#endif
     static void AddAlpineTerminal()
     {
         if (PlayModeBlocked()) return;
@@ -20386,7 +20928,9 @@ public static partial class BeatEmUpSetup
     const float AlpineStreetX0 = 51000f, AlpineStreetWallPx = 690f, StreetTerminalDoorPx = 235f, StreetMountainRaisePx = 60f, StreetHillRaisePx = 100f;
     // ovien keskikohdat (px) kunkin kuvan sisällä: panttilainaamo (kuva 3), afterski-baari (kuva 4), gondoliasema (kuva 5)
     const float SnowStPawnDoorPx = 1100f, SnowStBarDoorPx = 906f, SnowStGondolaPx = 870f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/277. Alppikylä: katu (terminaalin uloskäynti, taustalla vuoret)", false, 277)]
+#endif
     static void AddAlpineStreet()
     {
         if (PlayModeBlocked()) return;
@@ -20521,7 +21065,9 @@ public static partial class BeatEmUpSetup
     // Tiski on oma kuvansa Helvin edessä (kuten Uccopulcon panttilainaamossa, valikko 228); Helvi seisoo tiskin takana. Gondolin ovi (valikko 277) vaatii täältä ostetun lumilaudan.
     const float AlpinePawnX0 = 60000f, AlpPawnStripPx = 3164f, AlpPawnDoorStripPx = 2476f, AlpPawnCounterXPx = 1480f, AlpPawnCounterYPx = 456f, AlpPawnCounterFrontPx = 668f,
                 AlpPawnHeroLimitPx = 695f, AlpPawnHelviXPx = 1905f, AlpPawnHelviFeetPx = 640f, AlpPawnHelviScale = 1.25f, AlpPawnLumilautaPrice = 100f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/278. Alppikylä: panttilainaamo (Helvi myy lumilaudan)", false, 278)]
+#endif
     static void AddAlpinePawn()
     {
         if (PlayModeBlocked()) return;
@@ -20650,7 +21196,9 @@ public static partial class BeatEmUpSetup
     static readonly Vector2[] AlpBarTableSpots = {
         new Vector2(760f, 0.80f), new Vector2(1150f, 0.35f), new Vector2(1600f, 0.78f), new Vector2(2000f, 0.35f), new Vector2(2300f, 0.82f),
         new Vector2(3050f, 0.40f), new Vector2(3450f, 0.80f), new Vector2(3880f, 0.38f), new Vector2(4300f, 0.78f) };
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/279. Alppikylä: afterski-baarin alakerta (pöydät, tuolit, portaat yläkertaan)", false, 279)]
+#endif
     static void AddAlpineBar()
     {
         if (PlayModeBlocked()) return;
@@ -20829,7 +21377,9 @@ public static partial class BeatEmUpSetup
     const float AlpMuoriPx = 3000f, AlpMuoriStagePx = 4100f;   // joulumuorin paikka baarin kuvassa (px vasemmasta reunasta); lavan edusta 4100
     static readonly bool AlpBarShowAttendants = false;   // lentoemännät pois baarista, kunnes niiden kuvat on hiottu
     static readonly Vector3[] AlpBarAttendantSpots = { new Vector3(2300f, 0.88f, 260f), new Vector3(3500f, 0.9f, 260f) };
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/280. Alppikylä: afterski-baarin väki (puliukot, prätkäjätkät, Tom, kovikset, punkkarit, rokkimimmit, lenkkarit, kapteenit, lentoemännät) ja rähinä", false, 280)]
+#endif
     static void AddAlpineBarCrowd()
     {
         if (PlayModeBlocked()) return;
@@ -21010,7 +21560,9 @@ public static partial class BeatEmUpSetup
     {
         ("Lätkäfani", 0.30f, 0.55f), ("Prätkäjätkä", 0.48f, 0.75f), ("Rusty", 0.66f, 0.6f), ("Puliukko", 0.84f, 0.8f),
     };
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/300. Alppikylä: kadun väki (Pera, prätkäjätkä, Rusty, puliukko)", false, 300)]
+#endif
     static void AddAlpineStreetCrowd()
     {
         if (PlayModeBlocked()) return;
@@ -21084,7 +21636,9 @@ public static partial class BeatEmUpSetup
         ("Kovis", 3000f, 0.6f), ("Rekkamies", 3600f, 0.85f), ("Lätkäfani", 2750f, 0.4f), ("Tanya", 2000f, 0.55f),
         ("Lentokapteeni", 4800f, 0.9f), ("Lentoperämies", 2900f, 0.75f),
     };
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/295. Alppikylä: terminaalin väki (Rustyt, prätkäjätkät, puliukot, rokkimimmit, Betty, samoalainen, lenkkarit, kovis, rekkamies, Lätkäfani, Tanya, kapteeni, perämies) ja rähinä", false, 295)]
+#endif
     static void AddAlpineTerminalCrowd()
     {
         if (PlayModeBlocked()) return;
@@ -21190,7 +21744,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Alppikylä: telkkaripöydät terminaaliin ----------------
     // Samat pyöreät telkkaripöydät kuin S-Clubissa (jääkiekko ruudulla; hero voi nostaa ja heittää, pöytä hajoaa). Lätkäfani (295) hääräilee kahden ensimmäisen luona.
     static readonly float[] AlpTermTvPx = { 2250f, 3250f, 4950f };
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/297. Alppikylä: telkkaripöydät terminaaliin (Lätkäfani hääräilee niiden luona)", false, 297)]
+#endif
     static void AddAlpineTerminalTvs()
     {
         if (PlayModeBlocked()) return;
@@ -21251,7 +21807,9 @@ public static partial class BeatEmUpSetup
     // alppi_kaukalo_koko.png (4936 px): päätymaali vasemmalla (peilattu), keskipiste, päätymaali oikealla; kuvat limitetty 40 px (python-yhdistelmä käyttäjän kahdesta kuvasta).
     // Alue on liukas (Area.slippery): hero ja vihut liukuvat. Lasiovet aulasta (valikko 293) avautuvat tänne; pomo ja passilukitus tulevat myöhemmin.
     const float RinkBoardPx = 640f, RinkGoalPx = 260f, RinkBackDoorPx = 900f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/298. Alppikylä: jäähalli (kaukalo, liukas jää; ovi aulasta)", false, 298)]
+#endif
     static void AddAlpineRink()
     {
         if (PlayModeBlocked()) return;
@@ -21316,7 +21874,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Alppikylä: terminaalin kameran korjaus (ei taivasta katon yläpuolelle) ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/299. Alppikylä: terminaalin kamera lähemmäs (ei taivasta katon yläpuolelle; ei tarvitse ajaa 276 uudelleen)", false, 299)]
+#endif
     static void FixAlpineTerminalCamera()
     {
         if (PlayModeBlocked()) return;
@@ -21342,7 +21902,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Alppikylä: Sohvi terminaalin baaritiskille ----------------
     // Tiskin etuosa on leikattu terminaalinauhasta (alppi_terminaali_tiski.png, x 2870-4710, rivit 353-545) ja piirtyy Sohvin eteen; Sohvi seisoo tiskin takana.
     const float AlpTermCounterXPx = 2870f, AlpTermCounterYPx = 353f, AlpTermCounterFrontPx = 545f, AlpTermSohviXPx = 3780f, AlpTermSohviFeetPx = 520f, AlpTermSohviScale = 1.25f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/296. Alppikylä: Sohvi terminaalin baaritiskille (kahvi, voileipä, limsa; aja 279 ensin)", false, 296)]
+#endif
     static void AddAlpineTerminalSohvi()
     {
         if (PlayModeBlocked()) return;
@@ -21401,7 +21963,9 @@ public static partial class BeatEmUpSetup
     // Kaksi kuvaa liitetty yhdeksi nauhaksi (python Tools/SnowAssets/make_alpine_upstairs.py): vasemmalla lava, oikeassa päässä portaikko alas baariin.
     // Pokeripöytä keskellä lattiaa. Joulupukki-pomo lisätään myöhemmin (sheetit: Assets/Sprites/Joulupukki).
     const float AlpineUpX0 = 80000f, AlpUpStairsPx = 3072f, AlpUpHeroLimitPx = 600f, AlpUpTablePx = 1850f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/281. Alppikylä: afterski-baarin yläkerta (pokeripöytä, portaat alas)", false, 281)]
+#endif
     static void AddAlpineUpstairs()
     {
         if (PlayModeBlocked()) return;
@@ -21546,7 +22110,9 @@ public static partial class BeatEmUpSetup
         return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(sp => int.Parse(sp.name.Substring(sp.name.LastIndexOf('_') + 1))).ToArray();
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/282. Alppikylä: yläkerran Joulupukki-pomo, Mary ja Liz tangoissa, pöydät ja snookerpöydät", false, 282)]
+#endif
     static void AddAlpineUpstairsContent()
     {
         if (PlayModeBlocked()) return;
@@ -21715,7 +22281,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Aloita peli Alppikylän afterski-baarin edestä (testaus) ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/283. Aloita peli Alppikylän afterski-baarin edestä (testaus: pukki, tappelu)", false, 283)]
+#endif
     static void StartInAlpineBar() { WithLevelScenes(StartInAlpineBarImpl); }
 
     static void StartInAlpineBarImpl()
@@ -21761,7 +22329,9 @@ public static partial class BeatEmUpSetup
         return n.Contains("Alppikyl") || n.Contains("AlppiYlakerta") || n == "Joulupukki" || n == "Joulumuori";
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/284. Kenttien jako: Alppikylä omaan sceneensä (pois Thaitownin scenestä)", false, 284)]
+#endif
     static void MoveAlpineToOwnScene()
     {
         if (PlayModeBlocked()) return;
@@ -21879,7 +22449,9 @@ public static partial class BeatEmUpSetup
     // Aivo: YakuzaBrain. Pomo pudottaa Lentolipun (Clues.PlaneTicket), joka avaa koneen oven kiitotiellä.
     const int YakuzaBossHealth = 700;
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/285. Thaitown: yakuza-pomo pomon huoneeseen (kolme lyöntiä + kaikki potkut + kierrepotku; pudottaa lentolipun)", false, 285)]
+#endif
     static void AddYakuzaBoss()
     {
         if (PlayModeBlocked()) return;
@@ -21993,7 +22565,9 @@ public static partial class BeatEmUpSetup
     const float PomoRoomX0 = 116000f, PomoOverlapPx = 130f, PomoFloorPx = 525f, PomoDoorPx = 170f, ClubBossDoorPx = 1280f;
     static float PomoX(int img, float px) { float ppu = ClubPpu; return PomoRoomX0 + img * (1672f - PomoOverlapPx) / ppu + px / ppu; }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/286. Thaitown: yakuza-pomon huone (ovi klubin lavan oikealla puolella)", false, 286)]
+#endif
     static void AddYakuzaBossRoom()
     {
         if (PlayModeBlocked()) return;
@@ -22071,7 +22645,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Thaitown: klubin saumakorjaus (pilarit kohdalleen) olemassa olevaan kenttään ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/287. Thaitown: klubin pilarisauma kohdalleen (siirtää klubin vasenta päätyä 70 px, aja kerran)", false, 287)]
+#endif
     static void FixClubSeam()
     {
         if (PlayModeBlocked()) return;
@@ -22104,7 +22680,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Alppikylä: terminaali ja katu pois vanhan baarin (x 50000) ja kadun baarin (x 40000) päältä ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/288. Alppikylä: terminaali ja katu siirretään 1000 yksikköä (eivät ole enää vanhan baarin päällä; aja kerran)", false, 288)]
+#endif
     static void MoveAlpineTerminalAndStreet()
     {
         if (PlayModeBlocked()) return;
@@ -22163,7 +22741,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Alppikylä: yläkerran Mary ja Liz tankoihin (mallit Thaitownin scenessä) ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/289. Alppikylä: yläkerran Mary ja Liz tankoihin (kopiot Thaitownin tanssijoista)", false, 289)]
+#endif
     static void AddAlpineUpstairsDancers()
     {
         if (PlayModeBlocked()) return;
@@ -22216,7 +22796,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Lumirinne: lumilautailu (SnowRide) ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/290. Lumirinne: lumilautailu (esteet, hyppy, voltti; gondolilta rinteelle)", false, 290)]
+#endif
     static void AddSnowRide()
     {
         if (PlayModeBlocked()) return;
@@ -22257,7 +22839,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Alppikylä: gondolin ovet (katu <-> lumirinne), koska valikko 277 ei tehnyt niitä ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/291. Alppikylä: gondoliasemalta lumirinteelle (ovet molempiin suuntiin)", false, 291)]
+#endif
     static void AddGondolaDoors()
     {
         if (PlayModeBlocked()) return;
@@ -22307,7 +22891,9 @@ public static partial class BeatEmUpSetup
     // Ulkokuva alppi_katu_6.png jatkaa katua oikealle (gondoliaseman jälkeen); sisällä kolme kuvaa vasemmalta oikealle alppi_stadion_1..3.png (aula, kahvila ja pokaalit, luistimet ja lasiovet jäähallille).
     // Kuvat limittyvät noin 80 px (mitattu kuvista); säätö StadiumOverlapPx. Lasiovet jäähallille ovat toistaiseksi lukossa.
     const float AlpineStadiumX0 = 90000f, AlpineStadiumWallPx = 560f, StadiumOverlapPx = 80f, StadiumStreetDoorPx = 1115f, StadiumInDoorPx = 390f, StadiumRinkDoorPx = 1370f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/293. Alppikylä: alppistadion (kadun päädyssä; aula ja jäähallin ovet sisällä)", false, 293)]
+#endif
     static void AddAlpineStadium()
     {
         if (PlayModeBlocked()) return;
@@ -22427,7 +23013,9 @@ public static partial class BeatEmUpSetup
         return list.ToArray();
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/294. Alppikylä: Lätkäfani (kovempi perusvihu stadionin aulaan; iskut, potku, juoksu, huohotus, suoja)", false, 294)]
+#endif
     static void AddLatkaFani()
     {
         if (PlayModeBlocked()) return;
@@ -22526,7 +23114,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Alppikylä: kaukalon apuri (jääkiekkoilija, kaksi vaihetta) ----------------
     // Kuvat Assets/Sprites/Viholliset/apuri_*.png (Tools/LatkaAssets/make_apuri_*.py + pack_latka_atlas.py, tiukat atlakset, ppu 200). Vaihe 1: luistelu + taklaus mailalla; alle 50 % energiaa: mailan pudotus ja nyrkit (suora1, suora2).
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/301. Alppikylä: kaukalon apuri (luistelee ja taklaa; alle 50 % pudottaa mailan ja lyö nyrkein)", false, 301)]
+#endif
     static void AddRinkHelper()
     {
         if (PlayModeBlocked()) return;
@@ -22599,7 +23189,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Alppikylä: kaukalon pomo, kapteeni (nyrkkeilijä; perusliikkeet) ----------------
     // Kuvat Assets/Sprites/Viholliset/kapteeni_*.png (Tools/LatkaAssets/make_kapteeni_sheets.py + pack_latka_atlas.py). Ei omaa aivoa: tavallinen Enemy (kävely, juoksu, kolme suoraa, kaatuminen ja nousu).
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/302. Alppikylä: kaukalon pomo Kapteeni (juoksee, lyö suoria, taklaa, alakoukku, suojaa)", false, 302)]
+#endif
     static void AddRinkCaptain()
     {
         if (PlayModeBlocked()) return;
@@ -22673,7 +23265,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Temppelin kuningas (pomo, Viidakon temppeli): idle, kävely, juoksu, jabi, takasuora ja erikoisliike tulipallo ----------------
     // Kuvat Assets/Sprites/Viholliset/kuningas_*.png + Resources/Kuningas/tulipallo.png (Tools/KingAssets/make_king_sheets.py). KingBrain hoitaa tulipallon, muu on tavallista Enemyä.
     // Osuma-, kaatumis- ja ylösnousukuvia ei ole vielä: Enemy näyttää niiden tilalla idlen. Aja ensin 305 (temppelialue), sitten tämä (tai 311).
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/316. Viidakko: Temppelin kuningas (pomo; jabi, takasuora, tulipallo)", false, 316)]
+#endif
     static void AddTempleKing()
     {
         if (PlayModeBlocked()) return;
@@ -22738,7 +23332,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Viidakon luola: luurankosoturit ----------------
     // Kuvat Assets/Sprites/Viholliset/luuranko_*.png + Resources/Luuranko/luu.png (Tools/SkeletonAssets/make_skeleton_sheets.py). SkeletonBrain hoitaa luunheiton, muu on tavallista Enemyä (jabi, takasuora, potku).
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/319. Viidakon luola: luurankosoturit (jabi, takasuora, potku, luunheitto)", false, 319)]
+#endif
     static void AddCaveSkeletons()
     {
         if (PlayModeBlocked()) return;
@@ -22827,7 +23423,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Viidakon temppeli: 6 rosvoa, 4 samoalaista, 4 koviskia, 4 lippistä, laatikoita ja jerrygallonoita ----------------
     // Mallit kopioidaan UccoLaivan scenestä (kuten kadun väki, valikko 309). Paikat panoraamapikseleinä (kuva 1 + limitetty 2/3 + 4/5: 0...7173) ja syvyys 0 (takana) ... 1 (edessä);
     // sillalla ja reunakorokkeella (pano x > 1750) kuljetaan vain kannen takaosassa, joten siellä syvyys pidetään pienenä. Kammion pomo (Eldo) tulee valikosta 316.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/317. Viidakon temppeli: 6 rosvoa, 4 samoalaista, 4 koviskia, 4 lippistä, laatikoita ja jerrygallonoita", false, 317)]
+#endif
     static void AddTempleFoes()
     {
         if (PlayModeBlocked()) return;
@@ -22911,7 +23509,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Viidakon luola: laatikot (tankkauspisteet) ----------------
     // Laatikoista tulee energiajuomia (staminaa + vähän terveyttä) ja rahaa; ruokaa ei pudoteta (ruoka vain kaupasta). Mallina UccoLaivan laatikko (kuten valikko 317).
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/320. Viidakon luola: laatikot tankkauspisteiksi (energiajuomia)", false, 320)]
+#endif
     static void AddCaveCrates()
     {
         if (PlayModeBlocked()) return;
@@ -22966,7 +23566,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Aloita peli laguunin rannalta (testaus) ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/326. Aloita peli laguunin rannalta (amatsoni apuna)", false, 326)]
+#endif
     static void StartAtLagoonShore() { WithLevelScenes(StartAtLagoonShoreImpl); }
 
     static void StartAtLagoonShoreImpl()
@@ -23001,7 +23603,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Mainarit (kaivoksen tappelu ja työmaa) ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/323. Mainarit: kaivokseen ja työmaalle (kuperkeikka, torjunta)", false, 323)]
+#endif
     static void AddMiners()
     {
         if (PlayModeBlocked()) return;
@@ -23069,7 +23673,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Timppa (mainareiden pomo, työmaan konttori) ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/325. Timppa: pomo työmaan konttoriin", false, 325)]
+#endif
     static void AddTimppa()
     {
         if (PlayModeBlocked()) return;
@@ -23132,7 +23738,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Työmaa: laatikot, jerrygallonat ja tynnyrit ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/322. Työmaa: laatikot, jerrygallonat ja tynnyrit", false, 322)]
+#endif
     static void AddWorksiteProps()
     {
         if (PlayModeBlocked()) return;
@@ -23220,7 +23828,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Kaivos: laatikot, jerrygallonat ja tynnyrit ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/345. Kaivos: laatikot, jerrygallonat ja tynnyrit (energiajuomia laatikoissa)", false, 345)]
+#endif
     static void AddMineProps()
     {
         if (PlayModeBlocked()) return;
@@ -23308,7 +23918,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Aloita peli Viidakkokadulta ravintolan edestä, amatsoni mukana (testaus) ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/318. Aloita peli Viidakkokadulta ravintolan edestä (amatsoni apuna)", false, 318)]
+#endif
     static void StartInJungleRestaurant() { WithLevelScenes(StartInJungleRestaurantImpl); }
 
     static void StartInJungleRestaurantImpl()
@@ -23361,7 +23973,9 @@ public static partial class BeatEmUpSetup
         ("Prätkäjätkä", 1200f, 0.9f), ("Prätkäjätkä", 3250f, 0.7f),
     };
     static readonly (float px, float depth, bool fish)[] StadiumTables = { (2650f, 0.30f, false), (3200f, 0.55f, true), (3750f, 0.30f, false), (4300f, 0.55f, true), (4650f, 0.25f, false) };
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/303. Alppikylä: stadionin ravintola (Sohvi tiskille, hummeri- ja kalapöydät, wok-koju, väki, 12 portsaria)", false, 303)]
+#endif
     static void AddStadiumRestaurant()
     {
         if (PlayModeBlocked()) return;
@@ -23569,7 +24183,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Alppikylä: taustamusiikki kaikille alueille ----------------
     // Assets/Audio/Musiikki/Alppikyla.mp3 (RMS -17,9 dBFS, samaa tasoa kuin muut kappaleet). Pukin laulu (MusicPlayer.OverridePlaying) peittää sen.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/304. Alppikylä: taustamusiikki kaikille alueille (Alppikyla.mp3)", false, 304)]
+#endif
     static void SetAlpineMusic()
     {
         if (PlayModeBlocked()) return;
@@ -23592,7 +24208,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Alppikylä: kone kiitotielle (E: Viidakko / Thaitown / Pysy Alppikylässä) ----------------
     // Sama iso matkustajakone kuin Thaitownin kiitotiellä (kiitotie_kone_iso.png). Matka tehdään piilotetuilla Door-reiteillä (PlaneDestination). Viidakko vaatii viidakkolipun (Joulupukki).
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/292. Alppikylä: kone kiitotielle (valinta: Viidakko, Thaitown tai pysy)", false, 292)]
+#endif
     static void AddAlpinePlane()
     {
         if (PlayModeBlocked()) return;
@@ -23663,7 +24281,9 @@ public static partial class BeatEmUpSetup
     const float JungleStreetX0 = 55000f, JungleStreetWallPx = 640f;   // viidakkokatu: oma alue (hallin seinä katkaisee kiitotien, kadulle pääsee vain hallin kautta)
     const float JungleMusicGain = 1.2f;   // +1,6 dB: Viidakko.mp3 on mitattu -18,1 dBFS (RMS), muu musiikki n. -16,5 dBFS
     const float JungleRunX0 = 53000f, JungleHangX0 = 54000f, JungleRunWallPx = 612f, JungleHangWallPx = 628f, JungleDoorPx = 1595f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/305. Viidakko: kiitotie, hangaari ja hangaarin sisus (oma scene Viidakko)", false, 305)]
+#endif
     static void AddJungleAirfield()
     {
         if (PlayModeBlocked()) return;
@@ -24213,7 +24833,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Amatsoni (vihollinen): idle, kävely, juoksu, potku, osuma, kaatuminen, ylösnousu ----------------
     // Kuvat: Assets/Sprites/Viholliset/amatsoni_*.png (Tools/AmazonAssets/make_amazon_sheets.py, ppu 200). Perusvihollinen (Enemy ilman omaa aivoa): lähestyy, juoksee kaukaa, potkaisee.
     // Sijoitetaan Viidakon kiitotielle (valikko 305). Voimakkuutta ja kokoa säädetään tästä ja ajetaan valikko uudelleen.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/306. Amatsoni: vihollinen Viidakon kiitotielle (idle, kävely, juoksu, potku, osuma, kaatuminen, nousu)", false, 306)]
+#endif
     static void AddAmazon()
     {
         if (PlayModeBlocked()) return;
@@ -24304,7 +24926,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Viidakon halli: 6 rosvoa, rosvokapteeni ja samoalaisia (kaikki voitettava; eivät tappele keskenään) ----------------
     // Mallit kopioidaan UccoLaivan scenestä (Rosvo, Kapteeni, Samoalainen). Hallin uloskäynnit (valikko 305) ovat lukossa kunnes viholliset on voitettu.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/307. Viidakon halli: 6 rosvoa, rosvokapteeni ja samoalaisia (uloskäynnit lukossa)", false, 307)]
+#endif
     static void AddJungleHallFoes()
     {
         if (PlayModeBlocked()) return;
@@ -24377,7 +25001,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Viidakon halli: Sohvi baaritiskille (kuva sisa_1 oikea pää; tiskin etuosa leikattu omaksi kuvaksi) ----------------
     const float HallCounterXPx = 1250f, HallCounterYPx = 500f, HallCounterW = 422f, HallCounterH = 145f, HallSohviXPx = 1480f, HallSohviFeetPx = 642f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/308. Viidakon halli: Sohvi baaritiskille (kahvi, voileipä, limsa; aja 279 ja 305 ensin)", false, 308)]
+#endif
     static void AddJungleHallSohvi()
     {
         if (PlayModeBlocked()) return;
@@ -24446,7 +25072,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Rosvokapteenin kuvat takaisin (kaukalon Kapteeni ylikirjoitti kapteeni_idle/kavely/kaatuminen) ----------------
     // Alkuperäiset kuvat on palautettu nimillä rosvokapteeni_idle/kavely/kaatuminen. Tämä asettaa ne UccoLaivan komentosillan rosvokapteenille ja Viidakon hallin kopiolle.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/85c. Rosvokapteenin kuvat takaisin (idle, kävely, kaatuminen; ei sekoitu kaukalon Kapteeniin)", false, 85)]
+#endif
     static void FixShipCaptainArt()
     {
         if (PlayModeBlocked()) return;
@@ -24480,7 +25108,9 @@ public static partial class BeatEmUpSetup
 
     // ---------------- Viidakkokatu: laatikot, tynnyrit ja väki (rosvot, samoalaiset, lippikset, kovikset, prätkäjätkät) ----------------
     // Mallit kopioidaan UccoLaivasta (Rosvo, Samoalainen, Lippis, Kovis, laatikko, tynnyri) ja Alppikylästä (Prätkäjätkä). Vain heroa vastaan, eivät tappele keskenään.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/309. Viidakkokatu: laatikot, tynnyrit ja väki (3 rosvoa, 2 samoalaista, 3 lippistä, 3 koviksia, 2 prätkäjätkää)", false, 309)]
+#endif
     static void AddJungleStreetFolk()
     {
         if (PlayModeBlocked()) return;
@@ -24616,7 +25246,9 @@ public static partial class BeatEmUpSetup
     static readonly Vector2[] JungleRestTables = { new Vector2(700f, 0.75f), new Vector2(1450f, 0.45f), new Vector2(2100f, 0.80f), new Vector2(2900f, 0.50f), new Vector2(3500f, 0.80f), new Vector2(4200f, 0.45f) };
     static readonly Vector2[] JungleRestTvTables = { new Vector2(1600f, 0.12f), new Vector2(3000f, 0.12f), new Vector2(4350f, 0.12f) };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/310. Viidakkoravintola: sisus (Sohvi, pokeripöytä, kalapöydät, telkkarit, väki, tappelu, portsarit) ja ovi kadulta", false, 310)]
+#endif
     static void AddJungleRestaurant()
     {
         if (PlayModeBlocked()) return;
@@ -24886,7 +25518,9 @@ public static partial class BeatEmUpSetup
         ("Rusty", 380f, 0.66f), ("Rusty", 780f, 0.92f), ("Rusty", 1500f, 0.96f), ("Rusty", 2150f, 0.56f),
         ("Betty", 1800f, 0.66f), ("Tom", 950f, 0.58f), ("Amatsoni", 2300f, 0.50f) };
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/321. Vuoriravintola: sisus (Sohvi, kalapöydät ja pullot, snooker, väki, tappelu, portsarit)", false, 321)]
+#endif
     static void AddMountainRestaurant()
     {
         if (PlayModeBlocked()) return;
@@ -25061,7 +25695,9 @@ public static partial class BeatEmUpSetup
         finally { foreach (var sc in opened) if (sc.IsValid()) EditorSceneManager.CloseScene(sc, true); }
     }
 
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/Yksittäiset valikot/324. Työmaaravintola: Sohvi, kalapöydät, väki ja tappelu", false, 324)]
+#endif
     static void AddWorksiteRestaurant()
     {
         if (PlayModeBlocked()) return;
@@ -25223,7 +25859,9 @@ public static partial class BeatEmUpSetup
     }
 
     // ---------------- Viidakko kerralla: kaikki viidakon valikot yhden valikon takaa ----------------
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/311. Viidakko kerralla (85c rosvokapteenin kuvat, 305 kenttä, 306 Amatsoni, 307 hallin viholliset, 308 hallin Sohvi, 309 kadun väki, 310 ravintola)", false, 311)]
+#endif
     static void BuildWholeJungle()
     {
         if (PlayModeBlocked()) return;
@@ -25255,7 +25893,9 @@ public static partial class BeatEmUpSetup
     // ---------------- Alppikylä kerralla: kaikki Alppikylän rakennusvaiheet oikeassa järjestyksessä yhden valikon takaa ----------------
     // Mukana vain vaiheet, jotka käyttävät Alppikylän omaa scenea (AlpineScenePathNow). Pois jätetty: 274/290 lumirinne ja lumilautailu (käyttävät Thaitownin scenepolkua),
     // 283 aloituspaikka, 284 scenejako ja 288 siirto (kertaluonteisia), 299 terminaalin kameran korjaus.
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/312. Alppikylä kerralla (275–282 kenttä, 289 tanssijat, 291–298 gondoli, kone, stadion, väki, jäähalli, 300–304 väki, kaukalon pomo, ravintola, musiikki)", false, 312)]
+#endif
     static void BuildWholeAlpine()
     {
         if (PlayModeBlocked()) return;
@@ -25296,7 +25936,9 @@ public static partial class BeatEmUpSetup
     // Kuvat: viidakko_pantti.png (2659 px, kaksi kuvaa sulatettu) + viidakko_pantti_tiski.png (Tools/JungleAssets/make_jungle_pawn.py). Oma alue x 57000, ovi kadun katu_3:n kanikonttorin ovesta.
     const float JunglePawnX0 = 57000f, JunglePawnWallPx = 690f, JunglePawnDoorPx = 130f, JunglePawnCounterXPx = 890f, JunglePawnCounterYPx = 462f, JunglePawnCounterFrontPx = 680f,
                 JunglePawnHelviXPx = 1450f, JunglePawnHelviFeetPx = 652f, JunglePawnStreetDoorPx = 620f;
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/313. Viidakkokatu: Kanikonttorin sisus (Helvi tiskillä, ovi vasemmalla)", false, 313)]
+#endif
     static void AddJunglePawn()
     {
         if (PlayModeBlocked()) return;

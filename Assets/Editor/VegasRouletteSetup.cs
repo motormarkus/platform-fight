@@ -8,7 +8,9 @@ using UnityEngine;
 /// Lisää pöydän kohdalle RouletteTableEntry (E avaa ruletin). Aja valikko 376 ensin.</summary>
 public static partial class BeatEmUpSetup
 {
+#if TF_DEV_MENUS
     [MenuItem("Beat em up/408. Las Vegas: kasinon ruletti (pelattava pöytä)", false, 408)]
+#endif
     static void AddVegasRoulette()
     {
         if (PlayModeBlocked()) return;
