@@ -71,7 +71,7 @@ public class InventoryView : MonoBehaviour
         Sprite sp;
         if (clueSprites.TryGetValue(path, out sp)) return sp;
         sp = Resources.Load<Sprite>(path);
-        if (sp == null) { var t = Resources.Load<Texture2D>(path); if (t != null) sp = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), 100f); }
+        if (sp == null) { var t = Resources.Load<Texture2D>(path); if (t != null) sp = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect); }
         clueSprites[path] = sp;
         return sp;
     }

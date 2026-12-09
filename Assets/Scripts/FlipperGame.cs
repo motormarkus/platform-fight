@@ -24,7 +24,7 @@ public class FlipperGame : MonoBehaviour
     static Sprite whiteSp;
     static Sprite White()
     {
-        if (whiteSp == null) whiteSp = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f);
+        if (whiteSp == null) whiteSp = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f, 0, SpriteMeshType.FullRect);
         return whiteSp;
     }
 

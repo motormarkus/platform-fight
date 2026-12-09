@@ -539,7 +539,7 @@ public class DeaconCigar : MonoBehaviour
                 tex.SetPixel(x, y, c);
             }
         tex.Apply();
-        sprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 40f);
+        sprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 40f, 0, SpriteMeshType.FullRect);
         return sprite;
     }
 

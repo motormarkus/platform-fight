@@ -28,7 +28,7 @@ public class DamageSmoke : MonoBehaviour
             tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d)));
         }
         tex.Apply();
-        return softSpr = Sprite.Create(tex, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), 32f);
+        return softSpr = Sprite.Create(tex, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), 32f, 0, SpriteMeshType.FullRect);
     }
 
     void Update()

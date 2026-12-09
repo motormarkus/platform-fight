@@ -40,7 +40,7 @@ public class CoverCrate : MonoBehaviour
         go.transform.position = basePos;
         var sr = go.AddComponent<SpriteRenderer>();
         float ppu = tex.height / height;
-        sr.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), ppu);
+        sr.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), ppu, 0, SpriteMeshType.FullRect);
         sr.sortingOrder = Mathf.RoundToInt(-basePos.y * 100f);
         var c = go.AddComponent<CoverCrate>();
         c.height = height;

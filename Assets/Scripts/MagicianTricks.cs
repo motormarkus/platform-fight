@@ -31,12 +31,12 @@ public sealed class MagicianTricks : MonoBehaviour
                     var pr = line.Trim().Split(' '); if (pr.Length < 3) continue;
                     var t = Resources.Load<Texture2D>("Taikuri/kyyhky_lento_" + pr[0]); if (t == null) continue;
                     t.filterMode = FilterMode.Bilinear;
-                    l.Add(Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(.5f, .5f), Ppu));
+                    l.Add(Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(.5f, .5f), Ppu, 0, SpriteMeshType.FullRect));
                     c.Add(new Vector2(float.Parse(pr[1], System.Globalization.CultureInfo.InvariantCulture), float.Parse(pr[2], System.Globalization.CultureInfo.InvariantCulture)));
                 }
             doveFr = l.ToArray(); doveC = c.ToArray();
         }
-        if (hatSp == null) { var t = Resources.Load<Texture2D>("Taikuri/hattu"); if (t != null) { t.filterMode = FilterMode.Bilinear; hatSp = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(.5f, .5f), Ppu); } }
+        if (hatSp == null) { var t = Resources.Load<Texture2D>("Taikuri/hattu"); if (t != null) { t.filterMode = FilterMode.Bilinear; hatSp = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(.5f, .5f), Ppu, 0, SpriteMeshType.FullRect); } }
     }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Reset() { doveFr = null; hatSp = null; }
 

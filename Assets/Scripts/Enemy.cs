@@ -907,6 +907,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
     [Tooltip("Ääni, kun vihu kaatuu eikä nouse enää.")]
     public AudioClip deathVoice;
     [Tooltip("Soitetaan kerran, kun elämät putoavat alle 30 %:n (Kuurobotti).")] public AudioClip lowHealthVoice; public float lowHealthVolume = 1f; bool lowHealthPlayed;
+    [Tooltip("Soitetaan kerran, kun elämät putoavat alle 50 %:n (Rosvokapteeni).")] public AudioClip midHealthVoice; bool midHealthPlayed;
     [Header("Vaurioitunut tila (Kuurobotti): alle damagedFraction elämistä oma idle, savu (DamageSmoke) ja glitch-puheet")]
     public Sprite[] damagedIdleSprites; public AudioClip[] damagedTauntSounds; [Range(0f, 1f)] public float damagedFraction = 0.3f; public float damagedIdleFrameTime = 0.1f;
     public bool Damaged => damagedIdleSprites != null && damagedIdleSprites.Length > 0 && state != State.Dead && health > 0 && health <= maxHealth * damagedFraction;
@@ -1623,7 +1624,27 @@ public class Enemy : MonoBehaviour, IBottleHolder
             var jkFly = JV("ilmalento"); if (jkFly.Length > 0) launchVoice = jkFly[Random.Range(0, jkFly.Length)];
             var jkUp = JV("nousu"); if (jkUp.Length > 0) getUpVoice = jkUp[0];
             var jkWin = JV("voitto"); if (jkWin.Length > 0) { heroDownLaugh = jkWin[Random.Range(0, jkWin.Length)]; knockdownShoutChance = 0.3f; }
-            var jkTalk = JV("speak"); if (jkTalk.Length > 0) { tauntSounds = jkTalk; tauntPause = new Vector2(6f, 12f); tauntNoRepeat = true; tauntOnWakeChance = 0.6f; talksWhenCalm = true; ownTauntTimer = true; }
+            var jkTalk = JV("speak"); if (jkTalk.Length > 0) { tauntSounds = jkTalk; tauntPause = new Vector2(6f, 12f); tauntNoRepeat = true; tauntOnWakeChance = 0.6f; talksWhenCalm = true; ownTauntTimer = true;
+                if (displayName == "Jakuza") { tauntPause = new Vector2(12f, 22f); tauntOnWakeChance = 0.3f; ownTauntTimer = false; } }   // useita Jakuzoja: jaettu puhevuoro, harvempi puhe
+        }
+        if (displayName == "Kapteeni")   // Rosvokapteenin omat äänet Resources/Sfx/Rosvokapteeni (welcome, speak, pain, hit, erikois, lataus, nousu, fall, voitto, puoliva = 50 % elämää, neljannes = 25 %)
+        {
+            var rcAll = Resources.LoadAll<AudioClip>("Sfx/Rosvokapteeni");
+            AudioClip[] RC(string pre) { var l = new System.Collections.Generic.List<AudioClip>(); foreach (var c in rcAll) if (c != null && c.name.StartsWith(pre)) l.Add(c); return l.ToArray(); }
+            var rcPain = RC("pain"); if (rcPain.Length > 0) { hurtSounds = rcPain; hurtVolume = 1f; }
+            var rcHit = RC("hit"); if (rcHit.Length > 0) { attackSounds = rcHit; attackSoundChance = 0.85f; }
+            var rcSp = RC("erikois"); if (rcSp.Length > 0) altSwingSounds = rcSp;
+            var rcCh = RC("lataus"); if (rcCh.Length > 0) altWindupSounds = rcCh;
+            var rcUp = RC("nousu"); if (rcUp.Length > 0) { getUpVoices = rcUp; }
+            var rcFall = RC("fall"); if (rcFall.Length > 0) fallVoice = rcFall[0];
+            var rcWin = RC("voitto"); if (rcWin.Length > 0) { heroDownLaugh = rcWin[Random.Range(0, rcWin.Length)]; knockdownShoutChance = 0.3f; }
+            var rcDead = RC("defeated"); if (rcDead.Length > 0) { deathVoice = rcDead[0]; deathVoiceVolume = 1f; }
+            var rcDead = RC("defeated"); if (rcDead.Length > 0) { deathVoice = rcDead[0]; deathVoiceVolume = 1f; }
+            var rcMid = RC("puoliva"); if (rcMid.Length > 0) { midHealthVoice = rcMid[0]; lowHealthVolume = 1f; }
+            var rcLow = RC("neljannes"); if (rcLow.Length > 0) { lowHealthVoice = rcLow[0]; damagedFraction = 0.25f; lowHealthVolume = 1f; }
+            var rcTalk = RC("speak"); var rcWel = RC("welcome");
+            if (rcTalk.Length > 0) { tauntSounds = rcTalk; tauntPause = new Vector2(8f, 15f); tauntNoRepeat = true; tauntOnWakeChance = 0.6f; talksWhenCalm = true; ownTauntTimer = true; }
+            if (rcWel.Length > 0) { var calm = new System.Collections.Generic.List<AudioClip>(rcWel); calmTauntSounds = calm.ToArray(); if (tauntSounds == null || tauntSounds.Length == 0) tauntSounds = rcWel; }
         }
         if (displayName == "Robottipomo")   // laboratorion pomo: täysin oma vihollinen; äänet Resources/Sfx/Robottipomo (osuma, kaatuminen, nousu, askeleet, iskut)
         {
@@ -1879,6 +1900,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
 
     void Update()
     {
+        if (midHealthVoice != null && !midHealthPlayed && health > 0 && health <= maxHealth * 0.5f && audioSource != null) { midHealthPlayed = true; audioSource.pitch = 1f; audioSource.PlayOneShotLeveled(midHealthVoice, lowHealthVolume, ShoutIsSpeech); }
         if (lowHealthVoice != null && !lowHealthPlayed && health > 0 && health <= maxHealth * damagedFraction && audioSource != null) { lowHealthPlayed = true; audioSource.pitch = 1f; audioSource.PlayOneShotLeveled(lowHealthVoice, lowHealthVolume, ShoutIsSpeech); }
         if (displayName == "Puliukko") TryRetort();
         // toisella alueella olevat viholliset eivät pidä ääntä (äänet eivät jää edellisestä ruudusta kuulumaan)

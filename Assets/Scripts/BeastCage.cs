@@ -50,7 +50,7 @@ public class BeastCage : MonoBehaviour
         {
             var tex = new Texture2D(4, 4); var px = new Color[16]; for (int i = 0; i < 16; i++) px[i] = Color.white; tex.SetPixels(px); tex.Apply();
             var m = new GameObject("Oviaukon maski").AddComponent<SpriteMask>();
-            m.sprite = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);   // 1 x 1 yksikköä
+            m.sprite = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f, 0, SpriteMeshType.FullRect);   // 1 x 1 yksikköä
             m.transform.SetParent(doorLeaf.transform.parent, false);
             m.transform.position = new Vector3(openingCenter.x, openingCenter.y, 0f); m.transform.localScale = new Vector3(openingSize.x, openingSize.y, 1f);
             doorLeaf.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;

@@ -613,7 +613,7 @@ public class Bottle : MonoBehaviour
                 px[y * n + x] = dx * dx + dy * dy <= 0.25f ? new Color32(255, 255, 255, 255) : new Color32(0, 0, 0, 0);
             }
         tex.SetPixels32(px); tex.Apply();
-        circleSprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n);   // 1 yksikön halkaisija
+        circleSprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n, 0, SpriteMeshType.FullRect);   // 1 yksikön halkaisija
         return circleSprite;
     }
 

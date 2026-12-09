@@ -17,7 +17,7 @@ public class KingDust : MonoBehaviour
             tx.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d * 0.3f)));
         }
         tx.Apply();
-        soft = Sprite.Create(tx, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), 32f);
+        soft = Sprite.Create(tx, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), 32f, 0, SpriteMeshType.FullRect);
         return soft;
     }
 

@@ -47,10 +47,10 @@ public static partial class BeatEmUpSetup
             {
                 var jr = new GameObject("Chrissyn koru (kuva)").AddComponent<SpriteRenderer>();
                 jr.transform.SetParent(root.transform, false); jr.sprite = jsp; jr.sortingOrder = -9900;
-                jr.transform.position = new Vector3(SuiteX0 + imgW + 470f / ppu, top - 458f / ppu, 0f);
+                jr.transform.position = new Vector3(SuiteX0 + imgW + 470f / ppu, top - 495f / ppu, 0f);
                 var jc = jr.gameObject.AddComponent<ClueHide>(); jc.clueId = SuiteJewelId;
             }
-            foreach (var (gx, gy, gs, gv) in new[] { (452f, 452f, 0.30f, 2.4f), (488f, 457f, 0.22f, 3.1f), (470f, 447f, 0.34f, 1.9f) })
+            foreach (var (gx, gy, gs, gv) in new[] { (452f, 489f, 0.30f, 2.4f), (488f, 494f, 0.22f, 3.1f), (470f, 484f, 0.34f, 1.9f) })
             {
                 var glint = new GameObject("Korun tuike").AddComponent<ClueGlint>();
                 glint.transform.SetParent(root.transform, false);

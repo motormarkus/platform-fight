@@ -28,7 +28,7 @@ public sealed class FloatingBoat : MonoBehaviour
             float fx = Mathf.Min(x, W - 1 - x) / (W * 0.18f); a *= Mathf.Clamp01(fx);   // reunat häipyvät
             t.SetPixel(x, y, new Color(0.04f, 0.26f, 0.36f, a));
         }
-        t.Apply(); bandSprite = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0.5f, 0f), 64f); return bandSprite;
+        t.Apply(); bandSprite = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0.5f, 0f), 64f, 0, SpriteMeshType.FullRect); return bandSprite;
     }
 
     static Sprite Ring()
@@ -41,7 +41,7 @@ public sealed class FloatingBoat : MonoBehaviour
             float a = Mathf.Clamp01(1f - Mathf.Abs(r - 0.82f) / 0.07f) * 0.7f * Mathf.Clamp01((1f - r) * 6f + 0.4f);   // ohut rengas
             t.SetPixel(x, y, new Color(0.85f, 0.95f, 1f, a));
         }
-        t.Apply(); ringSprite = Sprite.Create(t, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), 64f); return ringSprite;
+        t.Apply(); ringSprite = Sprite.Create(t, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), 64f, 0, SpriteMeshType.FullRect); return ringSprite;
     }
 
     void Start()

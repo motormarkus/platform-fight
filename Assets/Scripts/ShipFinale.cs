@@ -191,7 +191,7 @@ public sealed class ShipFinale : MonoBehaviour
         {
             const int N = 96; var t = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
             for (int y = 0; y < N; y++) for (int x = 0; x < N; x++) { float r = Vector2.Distance(new Vector2(x, y), new Vector2(N * 0.5f, N * 0.5f)) / (N * 0.5f); t.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(1f - r) * Mathf.Clamp01(1f - r))); }
-            t.Apply(); smokeSp = Sprite.Create(t, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), 48f);
+            t.Apply(); smokeSp = Sprite.Create(t, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), 48f, 0, SpriteMeshType.FullRect);
         }
         float hw = cam.orthographicSize * cam.aspect, hh = cam.orthographicSize; Vector3 c = cam.transform.position;
         bool side = Random.value < 0.5f;

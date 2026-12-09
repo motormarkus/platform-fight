@@ -24,7 +24,7 @@ public class ArenaSpot : MonoBehaviour
                     px[y * W + x] = new Color32(255, 255, 255, (byte)(a * 255f));
                 }
             t.SetPixels32(px); t.Apply();
-            sprite = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 100f);
+            sprite = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
         }
         if (!TryGetComponent(out SpriteRenderer sr)) sr = gameObject.AddComponent<SpriteRenderer>();   // ei "??": editorissa GetComponent palauttaa puuttuessa MissingComponentException-olion
         sr.sprite = sprite; sr.color = color; sr.sortingOrder = sortingOrder;

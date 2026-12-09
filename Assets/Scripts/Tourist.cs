@@ -320,7 +320,7 @@ public class Tourist : MonoBehaviour
                 px[y * N + x] = new Color32(255, 255, 255, (byte)(a * 255f));
             }
         tex.SetPixels32(px); tex.Apply();
-        return Sprite.Create(tex, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), N);
+        return Sprite.Create(tex, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), N, 0, SpriteMeshType.FullRect);
     }
 
     static Texture2D MakeVignette()

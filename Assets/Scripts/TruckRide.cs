@@ -61,12 +61,12 @@ public class TruckRide : MonoBehaviour
         var bodyGo = new GameObject("Kori");
         bodyGo.transform.SetParent(root, false);
         var bsr = bodyGo.AddComponent<SpriteRenderer>();
-        bsr.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0f, (ImgH - GroundPx) / ImgH), ppu);
+        bsr.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0f, (ImgH - GroundPx) / ImgH), ppu, 0, SpriteMeshType.FullRect);
         bsr.sortingOrder = order;
         body = bodyGo.transform;
         // renkaat: halkaisija WheelDiaPx kuvapikseliä
         float wppu = wtex.width / (WheelDiaPx * u);
-        var wsprite = Sprite.Create(wtex, new Rect(0, 0, wtex.width, wtex.height), new Vector2(0.5f, 0.5f), wppu);
+        var wsprite = Sprite.Create(wtex, new Rect(0, 0, wtex.width, wtex.height), new Vector2(0.5f, 0.5f), wppu, 0, SpriteMeshType.FullRect);
         for (int i = 0; i < WheelX.Length; i++)
         {
             var w = new GameObject("Rengas " + (i + 1));
@@ -273,7 +273,7 @@ public class TruckRide : MonoBehaviour
         float ppu = tex.height / (2f * size0);
         var sr = new GameObject("Kontin sisus").AddComponent<SpriteRenderer>();
         sr.transform.SetParent(root.transform, false);
-        sr.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), ppu);
+        sr.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), ppu, 0, SpriteMeshType.FullRect);
         sr.sortingOrder = -10000; sr.transform.position = new Vector3(StageX, cy, 0f);
         float halfW = tex.width / ppu * 0.5f, top = cy + size0;
         var cam = Camera.main;
@@ -362,9 +362,9 @@ public class TruckRide : MonoBehaviour
         int gorder = order - 10;
         var gateSr = new GameObject("Portti").AddComponent<SpriteRenderer>();
         gateSr.transform.SetParent(stage.transform, false);
-        gateSr.sprite = Sprite.Create(gtex, new Rect(0, 0, gtex.width, gtex.height), new Vector2(0.5f, 0.5f), ppuG);
+        gateSr.sprite = Sprite.Create(gtex, new Rect(0, 0, gtex.width, gtex.height), new Vector2(0.5f, 0.5f), ppuG, 0, SpriteMeshType.FullRect);
         gateSr.sortingOrder = gorder; gateSr.transform.position = new Vector3(StageX, 0f, 0f);
-        var piece = Sprite.Create(gtex, new Rect(0, 0, RoadCropPx, gtex.height), new Vector2(0f, 0.5f), ppuG);
+        var piece = Sprite.Create(gtex, new Rect(0, 0, RoadCropPx, gtex.height), new Vector2(0f, 0.5f), ppuG, 0, SpriteMeshType.FullRect);
         float pw = RoadCropPx / ppuG, gateLeft = StageX - imgHalfW;
         float camLeft = StageX - size * c.aspect;
         for (int i = 0; gateLeft - i * pw > camLeft - 1f; i++)

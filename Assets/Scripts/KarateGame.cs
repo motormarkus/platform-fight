@@ -25,7 +25,7 @@ public class KarateGame : MonoBehaviour
     static Sprite whiteSp;
     static Sprite White()
     {
-        if (whiteSp == null) whiteSp = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f);
+        if (whiteSp == null) whiteSp = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f, 0, SpriteMeshType.FullRect);
         return whiteSp;
     }
 
@@ -55,7 +55,7 @@ public class KarateGame : MonoBehaviour
             for (int x = 0; x < d; x++)
                 t.SetPixel(x, y, (x - r) * (x - r) + (y - r) * (y - r) <= r * r ? c : Color.clear);
         t.Apply();
-        return Sprite.Create(t, new Rect(0, 0, d, d), new Vector2(0.5f, 0.5f), 1f);
+        return Sprite.Create(t, new Rect(0, 0, d, d), new Vector2(0.5f, 0.5f), 1f, 0, SpriteMeshType.FullRect);
     }
 
     // ---------------------------------------------------------------- äänet (syntetisoitu)

@@ -62,7 +62,7 @@ public class PunchingBag : MonoBehaviour
             tex.filterMode = FilterMode.Bilinear;
             frames = new Sprite[6];
             for (int i = 0; i < 6; i++)
-                frames[i] = Sprite.Create(tex, new Rect((i % 3) * 512, tex.height - (i / 3 + 1) * 512, 512, 512), new Vector2(0.5f, (512f - 25f) / 512f), pixelsPerUnit);
+                frames[i] = Sprite.Create(tex, new Rect((i % 3) * 512, tex.height - (i / 3 + 1) * 512, 512, 512), new Vector2(0.5f, (512f - 25f) / 512f), pixelsPerUnit, 0, SpriteMeshType.FullRect);
         }
         // teline (kuva sakki_teline.png, 1254 x 1254): koukun kohta (896, 232) on ripustuspiste
         var stex = Resources.Load<Texture2D>("Rocco/sakki_teline");
@@ -71,7 +71,7 @@ public class PunchingBag : MonoBehaviour
             var sg = new GameObject("Teline"); sg.transform.SetParent(transform, false);
             sg.transform.localPosition = new Vector3(0f, hangHeight, 0f);
             standSr = sg.AddComponent<SpriteRenderer>();
-            standSr.sprite = Sprite.Create(stex, new Rect(0, 0, stex.width, stex.height), new Vector2(896f / 1254f, 1f - 232f / 1254f), standPixelsPerUnit);
+            standSr.sprite = Sprite.Create(stex, new Rect(0, 0, stex.width, stex.height), new Vector2(896f / 1254f, 1f - 232f / 1254f), standPixelsPerUnit, 0, SpriteMeshType.FullRect);
         }
 
         pivot = new GameObject("Heilunta").transform;

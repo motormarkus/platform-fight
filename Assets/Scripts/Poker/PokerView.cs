@@ -494,7 +494,7 @@ public sealed class PokerView : MonoBehaviour
             px[y * n + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(Mathf.Clamp01((1f - d) * (n / 2f) / 1.5f) * 255));
         }
         tex.SetPixels32(px); tex.Apply(false, true);
-        return circleSprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(.5f, .5f), 100f);
+        return circleSprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(.5f, .5f), 100f, 0, SpriteMeshType.FullRect);
     }
     void UpdateBubbles()
     {

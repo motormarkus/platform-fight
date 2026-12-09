@@ -26,14 +26,14 @@ public class MineTorch : MonoBehaviour
         float flamePx = Mathf.Round(rect.height * flameFraction), holderPx = rect.height - flamePx;
         float stripPx = flamePx / strips; unitH = stripPx / ppu; flameBase = holderPx / ppu;
 
-        var holder = NewRenderer("Pidin", Sprite.Create(sprite.texture, new Rect(rect.x, rect.y, rect.width, holderPx), new Vector2(0.5f, 0f), ppu), 0);
+        var holder = NewRenderer("Pidin", Sprite.Create(sprite.texture, new Rect(rect.x, rect.y, rect.width, holderPx), new Vector2(0.5f, 0f), ppu, 0, SpriteMeshType.FullRect), 0);
         holder.transform.localPosition = Vector3.zero;
 
         flame = new SpriteRenderer[strips];
         for (int i = 0; i < strips; i++)   // i = 0 on liekin kärki
         {
             var r = new Rect(rect.x, rect.y + holderPx + (strips - 1 - i) * stripPx, rect.width, stripPx);
-            flame[i] = NewRenderer("Liekki " + i, Sprite.Create(sprite.texture, r, new Vector2(0.5f, 0f), ppu), 1);
+            flame[i] = NewRenderer("Liekki " + i, Sprite.Create(sprite.texture, r, new Vector2(0.5f, 0f), ppu, 0, SpriteMeshType.FullRect), 1);
         }
 
         if (glowSprite == null) glowSprite = MakeGlow();
@@ -80,6 +80,6 @@ public class MineTorch : MonoBehaviour
                 tx.SetPixel(x, y, new Color(1f, 1f, 1f, a));
             }
         tx.Apply();
-        return Sprite.Create(tx, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n);   // 1 yksikön levyinen; skaalataan säteellä
+        return Sprite.Create(tx, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n, 0, SpriteMeshType.FullRect);   // 1 yksikön levyinen; skaalataan säteellä
     }
 }

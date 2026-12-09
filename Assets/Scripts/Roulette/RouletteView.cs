@@ -97,7 +97,7 @@ public sealed class RouletteView : MonoBehaviour
         // pallo: Flipper Flapperin kromikuula (Resources/Flipper/pallo.png, kuula rajattu kuvasta), pehmeä varjo alla
         var shadow = Img(wheelRect, "Pallon varjo", 0, 0, 26, 26, glowTex, new Color(0, 0, 0, .6f)); CenterAnchor(shadow.rectTransform); ballShadow = shadow.rectTransform; shadow.gameObject.SetActive(false);
         var chrome = Resources.Load<Texture2D>("Flipper/pallo");
-        if (chrome != null) { chrome.filterMode = FilterMode.Bilinear; ball = Img(wheelRect, "Pallo", 0, 0, BallSize, BallSize, null, Color.white); ball.sprite = Sprite.Create(chrome, new Rect(30, 38, 172, 173), new Vector2(.5f, .5f), 100f); }
+        if (chrome != null) { chrome.filterMode = FilterMode.Bilinear; ball = Img(wheelRect, "Pallo", 0, 0, BallSize, BallSize, null, Color.white); ball.sprite = Sprite.Create(chrome, new Rect(30, 38, 172, 173), new Vector2(.5f, .5f), 100f, 0, SpriteMeshType.FullRect); }
         else ball = Img(wheelRect, "Pallo", 0, 0, BallSize, BallSize, discTex, new Color(.9f, .92f, .96f));
         CenterAnchor(ball.rectTransform); ball.gameObject.SetActive(false);
         glow = Img(wheelRect, "Voittohehku", 0, 0, 78, 78, glowTex, new Color(1f, .8f, .3f, .0f)); CenterAnchor(glow.rectTransform); glow.gameObject.SetActive(false);
@@ -146,7 +146,7 @@ public sealed class RouletteView : MonoBehaviour
     static Image Img(Transform parent, string name, float x, float y, float w, float h, Texture2D tex, Color color)
     {
         var r = Rt(parent, name, x, y, w, h); var im = r.gameObject.AddComponent<Image>(); im.color = color; im.raycastTarget = false;
-        if (tex != null) im.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(.5f, .5f), 100f);
+        if (tex != null) im.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(.5f, .5f), 100f, 0, SpriteMeshType.FullRect);
         return im;
     }
     Text Txt(Transform parent, Rect rc, string s, int size, Color color, TextAnchor anchor)

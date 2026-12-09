@@ -43,12 +43,12 @@ public class CreamPuddle : MonoBehaviour
         for (int i = 1; i <= 3; i++)
         {
             var tx = Resources.Load<Texture2D>("Kerma/kerma_" + i);
-            if (tx != null) l.Add(Sprite.Create(tx, new Rect(0, 0, tx.width, tx.height), new Vector2(0.5f, 0.5f), tx.width / WorldWidth));
+            if (tx != null) l.Add(Sprite.Create(tx, new Rect(0, 0, tx.width, tx.height), new Vector2(0.5f, 0.5f), tx.width / WorldWidth, 0, SpriteMeshType.FullRect));
         }
         puddleSprites = l.ToArray();
         var d = new List<Sprite>();
         foreach (var tx in Resources.LoadAll<Texture2D>("Kerma"))
-            if (tx.name.StartsWith("pisara_")) d.Add(Sprite.Create(tx, new Rect(0, 0, tx.width, tx.height), new Vector2(0.5f, 0.5f), 520f));
+            if (tx.name.StartsWith("pisara_")) d.Add(Sprite.Create(tx, new Rect(0, 0, tx.width, tx.height), new Vector2(0.5f, 0.5f), 520f, 0, SpriteMeshType.FullRect));
         dropSprites = d.ToArray();
     }
 

@@ -42,7 +42,7 @@ public class LabAtmosphere : MonoBehaviour
     {
         var tx = new Texture2D(4, 4, TextureFormat.RGBA32, false);
         for (int y = 0; y < 4; y++) for (int x = 0; x < 4; x++) tx.SetPixel(x, y, Color.white);
-        tx.Apply(); white = Sprite.Create(tx, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+        tx.Apply(); white = Sprite.Create(tx, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f, 0, SpriteMeshType.FullRect);
         const int N = 128;
         var vt = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
         for (int y = 0; y < N; y++)
@@ -52,7 +52,7 @@ public class LabAtmosphere : MonoBehaviour
                 float d = Mathf.Clamp01(Mathf.Sqrt(dx * dx * 0.8f + dy * dy) / 1.15f);
                 vt.SetPixel(x, y, new Color(0f, 0f, 0f, Mathf.SmoothStep(0.05f, 1f, d * d)));
             }
-        vt.Apply(); vignetteSprite = Sprite.Create(vt, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), N);
+        vt.Apply(); vignetteSprite = Sprite.Create(vt, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), N, 0, SpriteMeshType.FullRect);
         aud = gameObject.AddComponent<AudioSource>(); aud.playOnAwake = false; aud.spatialBlend = 0f;
         zaps = new[] { MakeZap(0.22f, 11), MakeZap(0.35f, 12), MakeZap(0.16f, 13) };
         buzz = MakeBuzz(0.5f);

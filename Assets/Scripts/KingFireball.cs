@@ -92,7 +92,7 @@ public class KingFx : MonoBehaviour
         var tx = new Texture2D(4, 4, TextureFormat.RGBA32, false);
         for (int y = 0; y < 4; y++) for (int x = 0; x < 4; x++) tx.SetPixel(x, y, Color.white);
         tx.Apply();
-        white = Sprite.Create(tx, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+        white = Sprite.Create(tx, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f, 0, SpriteMeshType.FullRect);
         return white;
     }
 

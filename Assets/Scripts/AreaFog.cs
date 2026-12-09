@@ -173,7 +173,7 @@ public class AreaFog : MonoBehaviour
                 px[y * w + x] = new Color(1f, 1f, 1f, alpha);
             }
         tx.SetPixels(px); tx.Apply();
-        return Sprite.Create(tx, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 16f);
+        return Sprite.Create(tx, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 16f, 0, SpriteMeshType.FullRect);
     }
 
     static float Smooth(float t) { return t * t * (3f - 2f * t); }
@@ -188,6 +188,6 @@ public class AreaFog : MonoBehaviour
                 tx.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d)));
             }
         tx.Apply();
-        return Sprite.Create(tx, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 16f);
+        return Sprite.Create(tx, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 16f, 0, SpriteMeshType.FullRect);
     }
 }

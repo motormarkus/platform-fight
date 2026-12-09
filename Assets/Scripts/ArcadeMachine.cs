@@ -51,7 +51,7 @@ public class ArcadeMachine : MonoBehaviour
         var frame = new GameObject("Kehys"); frame.transform.SetParent(transform, false);
         frame.transform.localPosition = new Vector3(0f, screenLift, 0f);
         var fr = frame.AddComponent<SpriteRenderer>();
-        fr.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f);
+        fr.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f, 0, SpriteMeshType.FullRect);
         fr.color = new Color(0.07f, 0.07f, 0.1f); fr.sortingOrder = -9400;
         frame.transform.localScale = new Vector3(screenWidth + 0.35f, h + 0.35f, 1f);
         var scr = new GameObject("Ruutu"); scr.transform.SetParent(transform, false);

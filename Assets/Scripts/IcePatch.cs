@@ -37,7 +37,7 @@ public sealed class IcePatch : MonoBehaviour
             var tx = Resources.Load<Texture2D>("Jaa/jaa_" + i);
             if (tx == null) continue;
             tx.filterMode = FilterMode.Bilinear; tx.wrapMode = TextureWrapMode.Clamp;
-            l.Add(Sprite.Create(tx, new Rect(0, 0, tx.width, tx.height), new Vector2(0.5f, 0.5f), tx.width / WorldWidth));
+            l.Add(Sprite.Create(tx, new Rect(0, 0, tx.width, tx.height), new Vector2(0.5f, 0.5f), tx.width / WorldWidth, 0, SpriteMeshType.FullRect));
         }
         sprites = l.ToArray();
         // pieni kidelasi: tehdään koodilla (valkoinen sinertävä sirpale)
@@ -48,7 +48,7 @@ public sealed class IcePatch : MonoBehaviour
                 float a = Mathf.Clamp01((1f - d) * 3f); float v = Mathf.Lerp(.75f, 1f, 1f - Mathf.Abs(dx + dy * .3f));
                 st.SetPixel(x, y, new Color(.8f * v, .93f * v, 1f, a));
             }
-        st.Apply(); shardSprite = Sprite.Create(st, new Rect(0, 0, 16, 16), new Vector2(.5f, .5f), 120f);
+        st.Apply(); shardSprite = Sprite.Create(st, new Rect(0, 0, 16, 16), new Vector2(.5f, .5f), 120f, 0, SpriteMeshType.FullRect);
     }
 
     /// <summary>Jääkaistale: alkaa pisteestä origin ja leviää suuntaan dir (+1 oikealle, -1 vasemmalle) length yksikköä (noin 0,5 s); kestää lifetime sekuntia.

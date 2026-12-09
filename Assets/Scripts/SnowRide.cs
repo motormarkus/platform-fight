@@ -299,7 +299,7 @@ public class SnowRide : MonoBehaviour
                 tex.SetPixel(x, y, c);
             }
         tex.Apply();
-        placeholder = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0f), 64f);
+        placeholder = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0f), 64f, 0, SpriteMeshType.FullRect);
         return placeholder;
     }
 

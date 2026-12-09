@@ -255,7 +255,7 @@ public class GasCylinder : MonoBehaviour
         go.transform.position = me;
         var jc = go.AddComponent<Jerrycan>();
         jc.blastRadiusX = blastRadiusX; jc.blastRadiusY = blastRadiusY; jc.blastDamage = blastDamage; jc.heroDamage = 30; jc.bossDamage = bossBlastDamage;
-        if (boomSprs == null) { var tl = Resources.LoadAll<Texture2D>("Kaasupullo"); System.Array.Sort(tl, (x, y) => string.CompareOrdinal(x.name, y.name)); var l = new List<Sprite>(); foreach (var tx in tl) if (tx.name.StartsWith("boom_")) l.Add(Sprite.Create(tx, new Rect(0, 0, tx.width, tx.height), new Vector2(0.5f, 0.5f), 100f)); boomSprs = l.ToArray(); }
+        if (boomSprs == null) { var tl = Resources.LoadAll<Texture2D>("Kaasupullo"); System.Array.Sort(tl, (x, y) => string.CompareOrdinal(x.name, y.name)); var l = new List<Sprite>(); foreach (var tx in tl) if (tx.name.StartsWith("boom_")) l.Add(Sprite.Create(tx, new Rect(0, 0, tx.width, tx.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect)); boomSprs = l.ToArray(); }
         jc.customBoom = boomSprs; jc.customBoomScale = 3.0f;
         jc.DetonateNow();
         if (hiss != null) hiss.Stop();
@@ -287,6 +287,6 @@ public class GasCylinder : MonoBehaviour
             tex.SetPixel(x, y, new Color(1f, 1f, 1f, a));
         }
         tex.Apply();
-        return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 64f);
+        return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 64f, 0, SpriteMeshType.FullRect);
     }
 }

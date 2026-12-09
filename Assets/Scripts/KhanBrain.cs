@@ -263,7 +263,7 @@ public static class KhanWind
             float across = Mathf.Exp(-v * v * 5f);
             t.SetPixel(x, y, new Color(1f, 1f, 1f, along * across * (0.55f + 0.45f * u)));
         }
-        t.Apply(); streak = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 64f); return streak;
+        t.Apply(); streak = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 64f, 0, SpriteMeshType.FullRect); return streak;
     }
     static Sprite Ring()
     {
@@ -275,7 +275,7 @@ public static class KhanWind
             float a = Mathf.Exp(-Mathf.Pow((r - 0.82f) / 0.08f, 2f)) * 0.9f + Mathf.Exp(-Mathf.Pow((r - 0.62f) / 0.12f, 2f)) * 0.25f;
             t.SetPixel(x, y, new Color(1f, 1f, 1f, a * Mathf.Clamp01((1f - r) * 8f + 0.1f)));
         }
-        t.Apply(); ring = Sprite.Create(t, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), 64f); return ring;
+        t.Apply(); ring = Sprite.Create(t, new Rect(0, 0, N, N), new Vector2(0.5f, 0.5f), 64f, 0, SpriteMeshType.FullRect); return ring;
     }
 
     /// Lataus: tuulenvirta kaartaa Khanin ympärillä (pyörre).

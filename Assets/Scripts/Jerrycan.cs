@@ -40,7 +40,7 @@ public class Jerrycan : MonoBehaviour
     {
         var tex = Resources.Load<Texture2D>("Jerrycan/" + name);
         if (tex == null) return null;
-        return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), pivot, ppu);
+        return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), pivot, ppu, 0, SpriteMeshType.FullRect);
     }
 
     // sytytysanimaatio
@@ -519,7 +519,7 @@ public class Jerrycan : MonoBehaviour
             px[y * 32 + x] = new Color32(255, 255, 255, (byte)(a * a * 255));
         }
         tex.SetPixels32(px); tex.Apply();
-        softSpr = Sprite.Create(tex, new Rect(0, 0, 32, 32), new Vector2(0.5f, 0.5f), 32f);
+        softSpr = Sprite.Create(tex, new Rect(0, 0, 32, 32), new Vector2(0.5f, 0.5f), 32f, 0, SpriteMeshType.FullRect);
     }
 
     static Sprite Make(int w, int h, System.Func<int, int, int, int, Color32> f)
@@ -528,6 +528,6 @@ public class Jerrycan : MonoBehaviour
         var px = new Color32[w * h];
         for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) px[y * w + x] = f(x, y, w, h);
         tex.SetPixels32(px); tex.Apply();
-        return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0f), 64f);
+        return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0f), 64f, 0, SpriteMeshType.FullRect);
     }
 }

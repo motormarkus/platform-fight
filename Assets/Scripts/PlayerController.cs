@@ -532,7 +532,7 @@ public class PlayerController : MonoBehaviour, IBottleHolder
         {
             var tex = Resources.Load<Texture2D>("Kansi/" + key + "_" + i.ToString("00"));
             if (tex == null) break;
-            l.Add(Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), 100f));
+            l.Add(Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), 100f, 0, SpriteMeshType.FullRect));
         }
         var arr = l.Count >= min ? l.ToArray() : null;
         lidCache[key] = arr;
@@ -5304,7 +5304,7 @@ public class PlayerController : MonoBehaviour, IBottleHolder
         {
             var tex = Resources.Load<Texture2D>("Syonti/" + ck + "_" + i.ToString("00"));
             if (tex == null) break;
-            l.Add(Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), 100f));
+            l.Add(Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), 100f, 0, SpriteMeshType.FullRect));
         }
         var arr = l.Count >= 6 ? l.ToArray() : null;
         eatCache[ck] = arr;
@@ -5440,7 +5440,7 @@ public class PlayerController : MonoBehaviour, IBottleHolder
         {
             var tex = Resources.Load<Texture2D>("Kanni/" + key + "_" + k.ToString("00"));
             if (tex == null) break;
-            l.Add(Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), who == "rocco" && kind == "nousu" ? 115f : 100f));   // Roccon kännin ylösnousukuvat olivat vähän liian isot: 15 % pienemmiksi
+            l.Add(Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), who == "rocco" && kind == "nousu" ? 115f : 100f, 0, SpriteMeshType.FullRect));   // Roccon kännin ylösnousukuvat olivat vähän liian isot: 15 % pienemmiksi
         }
         var arr = l.Count >= min ? l.ToArray() : null;
         drunkArt[key] = arr;
@@ -6193,7 +6193,7 @@ public class PlayerController : MonoBehaviour, IBottleHolder
                 tex.SetPixel(x, y, new Color(0f, 0f, 0f, a));
             }
         tex.Apply();
-        shadowSprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), w);
+        shadowSprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), w, 0, SpriteMeshType.FullRect);
         return shadowSprite;
     }
 }

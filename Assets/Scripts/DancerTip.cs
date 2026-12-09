@@ -97,7 +97,7 @@ public class DancerTip : MonoBehaviour
     {
         if (heart != null) return heart;
         var tex = Resources.Load<Texture2D>("Ikonit/sydan");
-        if (tex != null) { tex.filterMode = FilterMode.Bilinear; heart = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), tex.width / 0.7f); return heart; }
+        if (tex != null) { tex.filterMode = FilterMode.Bilinear; heart = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), tex.width / 0.7f, 0, SpriteMeshType.FullRect); return heart; }
         // paikkakuva: pikselisydän 13 x 12
         string[] rows =
         {
@@ -124,7 +124,7 @@ public class DancerTip : MonoBehaviour
                 px[ty * (w + 2) + tx] = (x + y < 4 && y < 3 && x < 5 && x > 0) ? new Color32(255, 150, 175, 255) : new Color32(235, 40, 80, 255);
             }
         t.SetPixels32(px); t.Apply();
-        heart = Sprite.Create(t, new Rect(0, 0, w + 2, h + 2), new Vector2(0.5f, 0.5f), 20f);
+        heart = Sprite.Create(t, new Rect(0, 0, w + 2, h + 2), new Vector2(0.5f, 0.5f), 20f, 0, SpriteMeshType.FullRect);
         return heart;
     }
 

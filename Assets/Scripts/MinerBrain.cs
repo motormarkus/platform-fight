@@ -34,7 +34,7 @@ public class MinerBrain : MonoBehaviour, IEnemyBrain, IPartialBrain
     {
         e = GetComponent<Enemy>(); nextRoll = Random.Range(2f, 6f);
         var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false); tex.SetPixels32(new Color32[4]); tex.Apply();
-        blank = Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0f), 100f);
+        blank = Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0f), 100f, 0, SpriteMeshType.FullRect);
     }
 
     void EnsureBall()

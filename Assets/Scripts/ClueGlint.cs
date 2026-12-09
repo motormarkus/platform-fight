@@ -25,7 +25,7 @@ public class ClueGlint : MonoBehaviour
                 t.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(arm1 + arm2 + glow)));
             }
         t.Apply();
-        return Sprite.Create(t, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n);
+        return Sprite.Create(t, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n, 0, SpriteMeshType.FullRect);
     }
 
     void Awake()

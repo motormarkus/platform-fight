@@ -75,7 +75,7 @@ public class Pickup : MonoBehaviour
             bool food = tex.name.StartsWith("ruoka_"), power = tex.name.StartsWith("voima_");
             if (!food && !power) continue;
             var sp = Resources.Load<Sprite>("Pickups/" + tex.name);
-            if (sp == null) sp = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), 100f);
+            if (sp == null) sp = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), 100f, 0, SpriteMeshType.FullRect);
             int amount = 20;
             int us = tex.name.LastIndexOf('_');
             if (us > 0 && int.TryParse(tex.name.Substring(us + 1), out int n) && n > 0) amount = n;
@@ -341,7 +341,7 @@ public class Pickup : MonoBehaviour
                 tex.SetPixel(x, y, col);
             }
         tex.Apply();
-        canFallback = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0f), 100f);
+        canFallback = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0f), 100f, 0, SpriteMeshType.FullRect);
         return canFallback;
     }
 
@@ -368,7 +368,7 @@ public class Pickup : MonoBehaviour
                 tex.SetPixel(x, y, col);
             }
         tex.Apply();
-        coin = Sprite.Create(tex, new Rect(0, 0, S, S), new Vector2(0.5f, 0f), 100f);
+        coin = Sprite.Create(tex, new Rect(0, 0, S, S), new Vector2(0.5f, 0f), 100f, 0, SpriteMeshType.FullRect);
         return coin;
     }
 }

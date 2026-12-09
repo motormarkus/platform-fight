@@ -27,7 +27,7 @@ public class DoorMarker : MonoBehaviour
                 if (head || shaft) px[y * W + x] = edge ? new Color32(120, 70, 0, 255) : new Color32(255, 215, 40, 255);
             }
         t.SetPixels32(px); t.Apply();
-        arrow = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0.5f, 0f), 40f);
+        arrow = Sprite.Create(t, new Rect(0, 0, W, H), new Vector2(0.5f, 0f), 40f, 0, SpriteMeshType.FullRect);
         return arrow;
     }
 

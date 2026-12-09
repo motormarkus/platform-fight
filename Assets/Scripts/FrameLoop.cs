@@ -19,7 +19,7 @@ public class FrameLoop : MonoBehaviour
     {
         var tex = Resources.LoadAll<Texture2D>(folder).OrderBy(t => t.name).ToArray();
         if (tex.Length == 0) { enabled = false; return; }
-        frames = tex.Select(t => { t.filterMode = FilterMode.Point; return Sprite.Create(t, new Rect(0, 0, t.width, t.height), pivot, t.height / worldHeight); }).ToArray();
+        frames = tex.Select(t => { t.filterMode = FilterMode.Point; return Sprite.Create(t, new Rect(0, 0, t.width, t.height), pivot, t.height / worldHeight, 0, SpriteMeshType.FullRect); }).ToArray();
         sr = GetComponent<SpriteRenderer>(); if (sr == null) sr = gameObject.AddComponent<SpriteRenderer>();
         sr.sortingOrder = sortingOrder; sr.sprite = frames[0];
     }

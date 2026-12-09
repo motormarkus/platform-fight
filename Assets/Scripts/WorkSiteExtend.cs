@@ -37,7 +37,7 @@ public static class WorkSiteExtend
             Rect full = src.rect;
             float cropPx = Mathf.Min(CropPx, full.width * 0.5f);
             // pala = kuvan vasen tyhjä osa; sama texture, vain alirajaus (ei uutta kuvaa)
-            var piece = Sprite.Create(src.texture, new Rect(full.x, full.y, cropPx, full.height), new Vector2(0f, 0.5f), ppu);
+            var piece = Sprite.Create(src.texture, new Rect(full.x, full.y, cropPx, full.height), new Vector2(0f, 0.5f), ppu, 0, SpriteMeshType.FullRect);
             float pieceW = cropPx / ppu * tile3.localScale.x;
 
             var ext = new GameObject(ExtName);

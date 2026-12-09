@@ -128,7 +128,7 @@ public class AmazonBrain : MonoBehaviour, IEnemyBrain, IPartialBrain
             {
                 var tex = Resources.Load<Texture2D>("Suukko/suukko_" + n.ToString("00"));
                 if (tex == null) break;
-                list.Add(Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), ppu));
+                list.Add(Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0f), ppu, 0, SpriteMeshType.FullRect));
             }
             kissSprs = list.ToArray();
         }

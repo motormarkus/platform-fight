@@ -43,7 +43,7 @@ public class WorldGlobe : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
     {
-        if (Resources.Load<Texture2D>("Kartta/maailma_5400") == null) return;
+        // kuvaa ei ladata tässä (55 Mt, hidastaisi pelin alkua): Open() tarkistaa sen, AssetWarmup lämmittää sen taustalla
         var go = new GameObject("MaailmanpalloOhjain");
         DontDestroyOnLoad(go);
         instance = go.AddComponent<WorldGlobe>();
