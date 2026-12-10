@@ -166,6 +166,7 @@ public static class Loc
         { "Tuoppi", "Pint of beer" },
         { "Hanasta.", "Straight from the tap." },
         { "Kossupaukku", "Kossu shot (Finnish vodka)" },
+        { "Tarjoa bändille kossupaukku", "Buy the band a Kossu shot" }, { "Ei tarpeeksi rahaa kossupaukkuun", "Not enough money for a shot" }, { "Kippis!", "Cheers!" },
         { "Täydet voimat!", "Full power!" },
         { "Rommi", "Rum" },
         { "Merimieskänni!", "Sailor's bender!" },

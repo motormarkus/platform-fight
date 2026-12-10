@@ -19,8 +19,9 @@ public static class RunPending
     public static void RunBatch()
     {
         // ODOTTAVAT (poista rivi, kun se on ajettu ja testattu; lisää uudet tähän):
-        BeatEmUpSetup.RunKalapudasBatch();        // 440 Kalapudas (uudet 8 katukuvaa + 3 parallaksia, x 5000, syvyysraja)
-        BeatEmUpSetup.RunSuiteCluesBatch();       // 442 sviitin koru ja takki (koru yöpöydälle)
-        BeatEmUpSetup.RunRemoveTestPanBatch();    // 443 testipannu pois Thaitownista (jos vielä paikalla)
+        // (440 Kalapudas, 442 sviitin vihjeet ja 443 testipannu ajettu 9.12.2026)
+        KalapudasFix444.RunPendingStep();         // Kalapudas: baarien Sohvit 1,25 (kuvan alareuna tiskissä) + tarkistuskuvat output/baari_koko_0..2.png
+        UccoCafeFix.RunPendingStep();             // Uccopulcon kahvila: piirakat pois, pöydät+tuolit 0,8, Sohvi 1,3 + kuva output/ucco_kahvila.png
+        BeatEmUpSetup.HorheNewArtStep();          // Horhen uudet kuvat (10.12.): idle, kävely, juoksu, suora, potkut, torjunta, harkko, osuma, kaatuminen, ylösnousu
     }
 }

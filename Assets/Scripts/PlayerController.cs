@@ -2875,7 +2875,7 @@ public class PlayerController : MonoBehaviour, IBottleHolder
                     if (stateTime >= release && carried != null)
                     {
                         if (table) carried.Throw(dir * crateThrowSpeed * (carried.plowThrough && !carried.carryUpsideDown ? basicTableThrowFar : tableThrowFar), crateThrowUp * tableThrowUp);   // pöytä lentää kauemmas, matalalla kaarella (osuu lähelläkin oleviin)
-                        else carried.Throw(dir * crateThrowSpeed, crateThrowUp * tableThrowUp);   // laatikko: sama matala kaari pään yläpuolelta
+                        else carried.Throw(dir * crateThrowSpeed * carried.ThrowMul, crateThrowUp * tableThrowUp * Mathf.Lerp(1f, carried.ThrowMul, 0.4f));   // laatikko: sama matala kaari pään yläpuolelta
                         carried = null;
                         crateReleased = true;
                     }
@@ -4162,6 +4162,33 @@ public class PlayerController : MonoBehaviour, IBottleHolder
         airVel = new Vector2(fromRight ? -speed : speed, 0f);
         verticalVel = up;
         pendingDamage = damage;
+        HitFx.OnHit(true);
+        HitSpark.Spawn(transform.position + new Vector3(fromRight ? 0.4f : -0.4f, 2.0f, 0f), true, Mathf.RoundToInt(-transform.position.y * 100f) + 5);
+        Enter(State.Thrown);
+        knockedDown = true;
+        return true;
+    }
+
+    /// Potkukombon takapotku (Horhe): kaataa myös kipuasennosta (ensimmäinen potku jättää heron kipuun).
+    /// force = purkaus: ei voi torjua eikä väistää (alasväistö ei auta), hero lentää aina kauas ja liukuu lattiaa pitkin.
+    public bool TakeKickLaunch(int damage, float attackerX, float speed, float up, Enemy attacker, bool force, float slideDist = 2.5f)
+    {
+        if (Riding || state == State.Drink || state == State.Counter) return false;
+        if (!force && Ducking) return false;
+        if (!force && state == State.Block) return TakeHit(damage, attackerX, attacker);
+        if (state == State.Special || state == State.CounterThrow || state == State.Pummel || state == State.HeadCrush || state == State.SplitKick || state == State.WhipCatch) return false;
+        if (state == State.Grabbed || state == State.Thrown || state == State.Down || state == State.KipUp) return false;
+        if (GameOver || invulnTimer > 0f) return false;
+        damage = GameSettings.ScaleToPlayer(damage);
+        bool fromRight = attackerX > transform.position.x;
+        if (state == State.Block) Enter(State.Ground);
+        DropCrate(); Bottle.DropHeld(this); Chair.DropHeld(transform.position); Pan.DropHeld(this); Cue.DropHeld(transform.position); LifeRing.DropHeld(transform.position); Lid.DropHeld(transform.position);
+        facingRight = fromRight; heldRot = 0f;
+        height = Mathf.Max(height, 0.05f);
+        airVel = new Vector2(fromRight ? -speed : speed, 0f);
+        verticalVel = up;
+        pendingDamage = damage;
+        if (force) { slideOnLand = true; slideScale = Mathf.Sqrt(Mathf.Max(0.05f, slideDist)); slideVel = Vector2.zero; }
         HitFx.OnHit(true);
         HitSpark.Spawn(transform.position + new Vector3(fromRight ? 0.4f : -0.4f, 2.0f, 0f), true, Mathf.RoundToInt(-transform.position.y * 100f) + 5);
         Enter(State.Thrown);

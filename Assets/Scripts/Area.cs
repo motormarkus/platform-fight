@@ -125,8 +125,8 @@ public class Area : MonoBehaviour
     [Tooltip("Perspektiivi: hahmojen koko takaseinällä (maxDepthY) suhteessa eteen (minDepthY). 1 = ei perspektiiviä (esim. syvä pokerihuone 0.85).")]
     [Range(0.5f, 1f)] public float backScale = 1f;
 
-    [Tooltip("Hahmojen (hero ja vihut) koko tällä alueella kokonaisuutena, kun kuvat ovat hahmoihin nähden suuret (1 = normaali).")]
-    [Range(0.5f, 1f)] public float actorScale = 1f;
+    [Tooltip("Hahmojen (hero ja vihut) koko tällä alueella kokonaisuutena, kun kuvat ovat hahmoihin nähden suuret (1 = normaali, yli 1 = isommat).")]
+    [Range(0.5f, 2.5f)] public float actorScale = 1f;
 
     /// Hahmon kuvan kerroin syvyydessä y nykyisellä alueella (takana pienempi).
     public static float DepthScale(float y)

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -136,7 +137,7 @@ public static partial class BeatEmUpSetup
                 garea.maxDepthY = top - 0.78f * H; garea.minDepthY = top - 0.985f * H;   // lattia alkaa tiskin alareunasta (~78 % kuvan korkeudesta)
                 garea.walkMinX = Gx0 + 1.5f; garea.walkMaxX = Gx0 + gTotal - 1.5f;
                 garea.camMinX = Gx0 + W * 0.5f; garea.camMaxX = Mathf.Max(garea.camMinX, Gx0 + gTotal - W * 0.5f);
-                garea.camSize = 6f * Zoom; garea.camRiseY = 0f; garea.camOffsetY = 0f; garea.backScale = 1f; garea.depthLimits = new Vector2[0];
+                garea.actorScale = 1.6f; garea.camSize = 6f * Zoom; garea.camRiseY = 0f; garea.camOffsetY = 0f; garea.backScale = 1f; garea.depthLimits = new Vector2[0];
                 EditorUtility.SetDirty(garea);
 
                 var gdoors = new GameObject("Kalapudas grillin ovet");
@@ -212,12 +213,60 @@ public static partial class BeatEmUpSetup
                 }
                 var yarea = ReuseArea("Alue: Kalapudas yläbaari");
                 UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(yarea.gameObject, scene);
-                yarea.areaName = "Kalapudas yläbaari"; yarea.useSidewalk = false;
+                yarea.areaName = "Kalapudas yläbaari"; yarea.useSidewalk = false; yarea.music = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/Musiikki/CrashlandedMix4.mp3"); yarea.musicGain = 1f;   // bändin kappale soi baarissa, vessoissa ja terassilla (BarAmbience säätää)
                 yarea.maxDepthY = top - 0.68f * H; yarea.minDepthY = top - 0.985f * H;   // lattia alkaa seinän alareunasta (~62 % kuvan korkeudesta)
                 yarea.walkMinX = Yx0 + 1.5f; yarea.walkMaxX = Yx0 + yTotal - 1.5f;
                 yarea.camMinX = Yx0 + W * 0.5f; yarea.camMaxX = Mathf.Max(yarea.camMinX, Yx0 + yTotal - W * 0.5f);
-                yarea.camSize = 6f * Zoom; yarea.camRiseY = 0f; yarea.camOffsetY = 0f; yarea.backScale = 1f; yarea.depthLimits = new Vector2[0];
+                yarea.actorScale = KalapudasFix444.BarActorScale; yarea.camSize = 6f * Zoom; yarea.camRiseY = 0f; yarea.camOffsetY = 0f; yarea.backScale = 1f; yarea.depthLimits = new Vector2[0];
                 EditorUtility.SetDirty(yarea);
+                foreach (var oldAmb in scene.GetRootGameObjects().Where(g => g.name == "Baarin musiikki").ToArray()) Undo.DestroyObjectImmediate(oldAmb);
+                var ambGo = new GameObject("Baarin musiikki");
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(ambGo, scene);
+                Undo.RegisterCreatedObjectUndo(ambGo, "Baarin musiikki");
+                ambGo.AddComponent<BarAmbience>().stageX = Yx0 + 5760f / ppu;   // lava: kuvien 1–2 rajalta noin 4350–7170 px
+                // KÖLI-bändi lavalle (Tools/BandAssets/koli_kuvat.py -> Assets/Sprites/Band/koli_0..5.png)
+                foreach (var oldBand in scene.GetRootGameObjects().Where(g => g.name == "Bändi KÖLI").ToArray()) Undo.DestroyObjectImmediate(oldBand);
+                string bandInfo = "Assets/Sprites/Band/koli_info.txt";
+                if (File.Exists(bandInfo))
+                {
+                    var bi = File.ReadAllText(bandInfo).Split(' ');
+                    int bcw = int.Parse(bi[0]), bch = int.Parse(bi[1]), bcols = int.Parse(bi[2]), brows = int.Parse(bi[3]), bcount = int.Parse(bi[4]);
+                    var bandFrames = new List<Sprite>();
+                    for (int sh = 0; bandFrames.Count < bcount; sh++)
+                    {
+                        string bp = "Assets/Sprites/Band/koli_" + sh + ".png";
+                        if (!File.Exists(bp)) break;
+                        var ti = (TextureImporter)AssetImporter.GetAtPath(bp);
+                        var tex0 = new Texture2D(2, 2); tex0.LoadImage(File.ReadAllBytes(bp));
+                        int tw = tex0.width, th = tex0.height; Object.DestroyImmediate(tex0);
+                        var metas = new List<SpriteMetaData>();
+                        for (int k = 0; k < bcols * brows && bandFrames.Count + metas.Count < bcount; k++)
+                        {
+                            int rr = k / bcols, cc = k % bcols;
+                            metas.Add(new SpriteMetaData { name = "koli_" + sh + "_" + k, rect = new Rect(cc * bcw, th - (rr + 1) * bch, bcw, bch), alignment = (int)SpriteAlignment.Custom, pivot = new Vector2(0.5f, 0f) });
+                        }
+                        ti.textureType = TextureImporterType.Sprite; ti.spriteImportMode = SpriteImportMode.Multiple; ti.spritePixelsPerUnit = 100f;
+                        ti.filterMode = FilterMode.Bilinear; ti.textureCompression = TextureImporterCompression.CompressedHQ; ti.mipmapEnabled = false; ti.alphaIsTransparency = true; ti.maxTextureSize = 4096;
+                        #pragma warning disable CS0618
+                        ti.spritesheet = metas.ToArray();
+                        #pragma warning restore CS0618
+                        ti.SaveAndReimport();
+                        var subs = AssetDatabase.LoadAllAssetsAtPath(bp).OfType<Sprite>().OrderBy(sp => int.Parse(sp.name.Substring(sp.name.LastIndexOf('_') + 1))).ToList();
+                        bandFrames.AddRange(subs);
+                    }
+                    if (bandFrames.Count > 0)
+                    {
+                        float stageX = Yx0 + 5760f / ppu, stageFeetY = top - 0.545f * H;   // lavan lattian keskikohta (lattia ~0,47–0,54 kuvan korkeudesta)
+                        var bgo = new GameObject("Bändi KÖLI");
+                        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(bgo, scene);
+                        Undo.RegisterCreatedObjectUndo(bgo, "Bändi KÖLI");
+                        bgo.transform.position = new Vector3(stageX, stageFeetY, 0f);
+                        bgo.transform.localScale = Vector3.one * 1.6f;   // päät lähes kattoon (laulajan pää ~0,17 kuvan korkeudesta)
+                        var bsr = bgo.AddComponent<SpriteRenderer>(); bsr.sprite = bandFrames[0]; bsr.sortingOrder = -9900;
+                        var bs = bgo.AddComponent<BandStage>(); bs.frames = bandFrames.ToArray(); bs.stageX = stageX;
+                        EditorUtility.SetDirty(bgo);
+                    }
+                }
                 var ydoors = new GameObject("Kalapudas yläbaarin ovet");
                 UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(ydoors, scene);
                 Undo.RegisterCreatedObjectUndo(ydoors, "Kalapudas yläbaarin ovet");
@@ -260,7 +309,7 @@ public static partial class BeatEmUpSetup
                         Undo.RegisterCreatedObjectUndo(wroot, wcName);
                         var warea = ReuseArea("Alue: " + wcName);
                         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(warea.gameObject, scene);
-                        warea.areaName = wcName; warea.useSidewalk = false;
+                        warea.areaName = wcName; warea.useSidewalk = false; warea.music = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/Musiikki/CrashlandedMix4.mp3"); warea.musicGain = 1f;   // bändin kappale soi baarissa, vessoissa ja terassilla (BarAmbience säätää)
                         warea.maxDepthY = top - 0.60f * H; warea.minDepthY = top - 0.985f * H;
                         warea.walkMinX = wx0 + wcImgW * 0.04f; warea.walkMaxX = wx0 + wcTotal - wcImgW * 0.04f;
                         warea.camMinX = wx0 + W * 0.5f; warea.camMaxX = Mathf.Max(warea.camMinX, wx0 + wcTotal - W * 0.5f);
@@ -305,9 +354,9 @@ public static partial class BeatEmUpSetup
                     }
                     var tarea = ReuseArea("Alue: Kalapudas terassi");
                     UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(tarea.gameObject, scene);
-                    tarea.areaName = "Kalapudas terassi"; tarea.useSidewalk = false;
+                    tarea.areaName = "Kalapudas terassi"; tarea.useSidewalk = false; tarea.music = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/Musiikki/CrashlandedMix4.mp3"); tarea.musicGain = 1f;   // bändin kappale soi baarissa, vessoissa ja terassilla (BarAmbience säätää)
                     tarea.maxDepthY = top - 0.66f * H; tarea.minDepthY = top - 0.985f * H;   // kaiteen/loossien alareuna ~63 % kuvan korkeudesta
-                    tarea.walkMinX = Tx0 + 1.5f; tarea.walkMaxX = Tx0 + tTotal - 1.5f;
+                    tarea.actorScale = KalapudasFix444.BarActorScale; tarea.walkMinX = Tx0 + 1.5f; tarea.walkMaxX = Tx0 + tTotal - 1.5f;
                     tarea.camMinX = Tx0 + W * 0.5f; tarea.camMaxX = Mathf.Max(tarea.camMinX, Tx0 + tTotal - W * 0.5f);
                     tarea.camSize = 6f * Zoom; tarea.camRiseY = 0f; tarea.camOffsetY = 0f; tarea.backScale = 1f; tarea.depthLimits = new Vector2[0];
                     EditorUtility.SetDirty(tarea);
@@ -331,6 +380,7 @@ public static partial class BeatEmUpSetup
                     float barDoorX = Yx0 + 3f * yW + yExitPx / ppu;
                     MakeYDoor("Kalapudas yläbaari: terassille", "Mene terassille", yarea, tarea, new Vector3(barDoorX, yarea.maxDepthY, 0f), new Vector2(Tx0 + 4f, Mathf.Lerp(tarea.maxDepthY, tarea.minDepthY, 0.4f)));
                     MakeYDoor("Kalapudas terassi: takaisin baariin", "Mene sisään baariin", tarea, yarea, new Vector3(Tx0 + 2.5f, tarea.maxDepthY, 0f), new Vector2(barDoorX - 3f, Mathf.Lerp(yarea.maxDepthY, yarea.minDepthY, 0.4f)));
+                    MakeYDoor("Kalapudas terassi: takaisin baariin (oikea pää)", "Mene sisään baariin", tarea, yarea, new Vector3(tarea.walkMaxX - 1.0f, tarea.maxDepthY, 0f), new Vector2(barDoorX - 3f, Mathf.Lerp(yarea.maxDepthY, yarea.minDepthY, 0.4f)));   // 9.12.: oikeasta päästä ei päässyt pois
                     terReport = " Terassi x " + Tx0.ToString("0") + "–" + (Tx0 + tTotal).ToString("0") + ", ovi baarin oikeasta päädystä x " + barDoorX.ToString("0.0") + ", paluuovi terassin vasemmassa päässä.";
                 }
                 else terReport = " Terassin kuvia ei löytynyt: terassia ei tehty.";
@@ -461,7 +511,7 @@ public static partial class BeatEmUpSetup
                             ra.maxDepthY = top - wallFrac * H; ra.minDepthY = top - 0.985f * H;
                             ra.walkMinX = rx0 + 1.5f; ra.walkMaxX = rx0 + 2f * rw - 1.5f;
                             ra.camMinX = rx0 + W * 0.5f; ra.camMaxX = Mathf.Max(ra.camMinX, rx0 + 2f * rw - W * 0.5f);
-                            ra.camSize = 6f * Zoom; ra.camRiseY = 0f; ra.camOffsetY = 0f; ra.backScale = 1f; ra.depthLimits = new Vector2[0];
+                            ra.actorScale = rname.EndsWith("baari") ? KalapudasFix444.BarActorScale : 1f; ra.camSize = 6f * Zoom; ra.camRiseY = 0f; ra.camOffsetY = 0f; ra.backScale = 1f; ra.depthLimits = new Vector2[0];
                             EditorUtility.SetDirty(ra);
                             return ra;
                         }

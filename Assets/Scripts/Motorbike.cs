@@ -516,7 +516,27 @@ public class Motorbike : MonoBehaviour
         }
 
         if (speed >= runOverMinSpeed) RunOver(p);
+        if (wheelie > 0.35f) WheelieRam(p);
         if (CoopInput.Pick(pc.playerIndex) && speed < 1.5f) StartCoroutine(Dismount());
+    }
+
+    [Header("Keulinta-isku")]
+    [Tooltip("Keuliessa (kiihdytys) edessä samalla kaistalla ajava vihuprätkä kaatuu: etupyörä osuu sen perään. Matka eteen (yksikköä) ja kaistan puolileveys.")]
+    public float wheelieRamReach = 3.6f, wheelieRamDepth = 0.6f;
+
+    /// 10.12.2026: jos vihuprätkä pääsee eteen, sen voi kaataa keulimalla päin.
+    void WheelieRam(Vector3 me)
+    {
+        foreach (var eb in FindObjectsByType<EnemyBike>(FindObjectsSortMode.None))
+        {
+            if (eb == null || !eb.CanBeGrabbed) continue;
+            Vector3 q = eb.transform.position;
+            float ahead = (q.x - me.x) * Dir;
+            if (ahead < 0.3f || ahead > wheelieRamReach || Mathf.Abs(q.y - me.y) > wheelieRamDepth) continue;
+            eb.KnockOff(me.x);
+            HitSpark.Spawn(new Vector3(me.x + Dir * halfLength, me.y + 1.4f * Scale, 0f), true, Mathf.RoundToInt(-me.y * 100f) + 5);
+            if (CameraFollow.Instance != null) CameraFollow.Shake(0.14f, 0.25f);
+        }
     }
 
     void RunOver(Vector3 me)

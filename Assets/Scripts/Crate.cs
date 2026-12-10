@@ -79,10 +79,25 @@ public class Crate : MonoBehaviour
     public Sprite[] spillSprites;
     public int spillCount = 7;
     [Tooltip("Harvoin (hatChance) osuman saanut vihu saa tämän päähänsä muutamaksi sekunniksi.")] public Sprite hatSprite;
-    [Range(0f, 1f)] public float hatChance = 0.2f;
+    [Range(0f, 1f)] public float hatChance = 0.5f;   // 9.12.2026: 0,2 -> 0,5 (koodi käyttää vähintään 0,5, scenejen vanhat 0,2:t eivät haittaa)
     Enemy lastHitEnemy;
     [Tooltip("Kansi, joka lentää irti kun pönttö avautuu.")] public Sprite lidSprite;
     bool opened;   // kansi on irronnut ja roskat lentäneet: ei savua eikä uutta purkausta
+    /// Roskapönttö (sillä on kansi): kaatuu kyljelleen ja jää maahan, liukuu kieppumatta, kannetaan pystyssä.
+    bool IsTrash => lidSprite != null;
+    const bool HatTest = true;   // TESTI 10.12.2026: boksarit päähän joka osumalla (palauta false testin jälkeen -> 50 %)
+    bool fallenFlip;   // kaatuneen pöntön suu osoittaa vasemmalle (kannen puolelle)
+    float emptyRest; const float EmptyRestTime = 3f;   // tyhjä pönttö lepää maassa näin kauan ennen häivytystä
+    static Sprite fallenCan, fallenLid;
+    static Sprite LoadRes(string path)
+    {
+        var t = Resources.Load<Texture2D>(path);
+        return t == null ? null : Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0f), 100f);
+    }
+    static Sprite FallenCan => fallenCan != null ? fallenCan : (fallenCan = LoadRes("Roskis/roskis_kaatunut"));
+    static Sprite FallenLid => fallenLid != null ? fallenLid : (fallenLid = LoadRes("Roskis/roskis_kansi_maassa"));
+    /// Pönttö kaatuu (potku, isku): kansi ja roskat lentävät heti.
+    void TipOver() { if (IsTrash) SpillJunk(); }
     /// Vihreä savu nousee, kun pönttö seisoo ehjänä ja kiinni.
     public bool SmokeActive => spillSprites != null && spillSprites.Length > 0 && !opened && state == State.Idle && !lying;
     [Tooltip("Tavallinen (läpi lentävä) pöytä osuu vihuun syvyyssuunnassa näin monta kertaa laajemmalta kuin laatikko.")]
@@ -154,6 +169,8 @@ public class Crate : MonoBehaviour
     [Tooltip("Isku (lyönti tai potku) heittää esineen ilmaan heiton tavoin pään korkeudelta eikä vain vieritä sitä.")]
     public bool kickLaunch;
     public float kickFlySpeed = 11f, kickFlyUp = 3f;
+    /// Roskapöntö (vain sillä on kansi) lentää heitettäessä kauemmas ja kovempaa kuin laatikko.
+    public float ThrowMul => lidSprite != null ? 1.7f : 1f;
     /// Esine lähtee lentoon iskun suuntaan kuin heitettynä (sama kaari ja matka kuin pään päältä heitto).
     public void LaunchByKick(float dir)
     {
@@ -208,7 +225,7 @@ public class Crate : MonoBehaviour
         alreadyHit.Clear(); alreadyHitLinsey.Clear(); alreadyHitPlayer = false;
         state = State.Rolling; stateTime = 0f;
         Disturb++; shakeTimer = 0.15f;
-        PlayBarrel();
+        PlayBarrel(); TipOver();
         return true;
     }
 
@@ -252,7 +269,7 @@ public class Crate : MonoBehaviour
                 alreadyHit.Clear(); alreadyHitLinsey.Clear();
                 state = State.Rolling;
                 stateTime = 0f;
-                PlayBarrel();
+                PlayBarrel(); TipOver();
             }
             return true;
         }
@@ -312,6 +329,7 @@ public class Crate : MonoBehaviour
     public void Drop()
     {
         if (state != State.Carried) return;
+        if (IsTrash) lying = opened;   // ehjä pönttö putoaa pystyyn, avattu kyljelleen
         vel = Vector2.zero;
         verticalVel = 0f;
         thrown = false;
@@ -454,7 +472,7 @@ public class Crate : MonoBehaviour
                     state = State.Idle;
                     thrown = false;
                     thrownBy = null;
-                    if (Random.value < standUpChance) { lying = false; shakeTimer = 0.15f; }   // pomppaa pystyyn
+                    if (!IsTrash && Random.value < standUpChance) { lying = false; shakeTimer = 0.15f; }   // tynnyri pomppaa joskus pystyyn; roskapönttö jää kyljelleen maahan (9.12.2026)
                 }
                 break;
             }
@@ -463,6 +481,13 @@ public class Crate : MonoBehaviour
                 if (stateTime > debrisTime + 0.5f) Destroy(gameObject);
                 break;
         }
+        // tyhjä (avattu) roskapönttö jää hetkeksi kyljelleen ja häipyy sitten (9.12.2026: tyhjänä se menettää merkityksensä)
+        if (IsTrash && opened && state == State.Idle)
+        {
+            emptyRest += dt;
+            if (emptyRest > EmptyRestTime) { state = State.Breaking; stateTime = debrisTime; }
+        }
+        else emptyRest = 0f;
         ApplyVisual();
     }
 
@@ -507,15 +532,18 @@ public class Crate : MonoBehaviour
         opened = true;
         if (trashBreak == null) trashBreak = Resources.Load<AudioClip>("Sfx/Roskis/hajoaa");
         if (trashBreak != null) HitFx.PlayClip(trashBreak, 0.95f);   // pönttö avautuu: kansi irtoaa, roskat lentävät
-        if (hatSprite != null && lastHitEnemy != null && !lastHitEnemy.IsDead && Random.value < hatChance) HeadHat.Attach(lastHitEnemy, hatSprite, Random.Range(2.5f, 4f));
+        if (hatSprite != null && lastHitEnemy != null && !lastHitEnemy.IsDead && (HatTest || Random.value < Mathf.Max(hatChance, 0.5f))) HeadHat.Attach(lastHitEnemy, hatSprite, Random.Range(2.5f, 4f));
+        else if (hatSprite != null) Debug.Log("[Boksarit] ei päähän: " + (lastHitEnemy == null ? "pönttö ei osunut vihuun" : lastHitEnemy.IsDead ? "vihu kuoli" : "arpa (50 %)"));
         float dir = vel.x != 0f ? Mathf.Sign(vel.x) : 1f;
+        fallenFlip = dir > 0f;   // kansi lentää taaksepäin: kaatuneen pöntön suu sinne päin
         for (int i = 0; i < spillCount; i++)
         {
             var sp = spillSprites[Random.Range(0, spillSprites.Length)];
             JunkPiece.Spawn(sp, transform.position, Mathf.Max(0.6f, height + 0.8f),
                 new Vector2(dir * Random.Range(1.5f, 6f) + Random.Range(-1.5f, 1.5f), Random.Range(-1.2f, 1.2f)), Random.Range(4f, 8f), SortOrder + 2);
         }
-        if (lidSprite != null) JunkPiece.Spawn(lidSprite, transform.position, Mathf.Max(0.9f, height + 1.0f), new Vector2(-dir * Random.Range(1f, 3f), Random.Range(-0.8f, 0.8f)), Random.Range(7f, 9f), SortOrder + 3, 0.7f);
+        // kansi lentää irti ja jää maahan lappeelleen (ei häivy)
+        if (lidSprite != null) JunkPiece.Spawn(lidSprite, transform.position, Mathf.Max(0.9f, height + 1.0f), new Vector2(-dir * Random.Range(1f, 3f), Random.Range(-0.8f, 0.8f)), Random.Range(7f, 9f), SortOrder + 3, 0.7f, FallenLid, visualScale);
     }
 
     /// Vihollisen (pomon) heittämä: kaataa pelaajan.
@@ -558,6 +586,9 @@ public class Crate : MonoBehaviour
         // ylösalaisin kannettu leveä pöytä lentää kansi alaspäin pyörimättä (pyöriessä kulma osui lattiaan heti ja lento jäi lyhyeksi)
         float rot = state == State.Flying && thrown && !HasRoll && !carryUpsideDown ? -Mathf.Sign(vel.x) * stateTime * (breakable ? 360f : 540f) : 0f;
         if (state == State.Flying && bounced) rot += -Mathf.Sign(vel.x) * bounceRot;   // kimmotessa pyörähdys
+        if (IsTrash && state == State.Rolling && lying) rot = Mathf.Sin(rollDist * 5f) * 3f;   // kyljellään liukuva pönttö keikkuu vain vähän (ei kieppumista)
+        if (IsTrash && opened && state == State.Flying && thrown) rot = -Mathf.Sign(vel.x) * stateTime * 540f;   // avattu pönttö pyörii lennossa (kaatunut kuva ilman kantta)
+        body.flipX = IsTrash && lying && spr != null && spr == fallenCan && fallenFlip;
         if (carryUpsideDown)
         {
             // nostossa kääntyy ylösalaisin (keskikohdan ympäri), lennossa pysyy ylösalaisin, maassa taas pystyssä
@@ -617,6 +648,14 @@ public class Crate : MonoBehaviour
 
     Sprite CurrentSprite()
     {
+        if (IsTrash)
+        {
+            // kannettaessa pystyssä kuten kadulla; maassa (levossa tai liukuessa) kyljellään, lennossa kieppuu
+            // avattu pönttö (kansi irronnut): aina kaatunut kuva ilman kantta, myös kannettaessa ja lennossa (pystykuvissa ja pyörimiskuvissa on kansi)
+            if (opened && FallenCan != null) return FallenCan;
+            if (state == State.Carried || !lying) return sprites != null && sprites.Length > 0 ? sprites[0] : null;
+            if ((state == State.Idle || state == State.Rolling || (state == State.Flying && !thrown)) && FallenCan != null) return FallenCan;
+        }
         if (HasRoll && lying)
             return rollSprites[state == State.Carried ? 0 : (int)(rollDist / 0.3f) % rollSprites.Length];
         if (sprites == null || sprites.Length == 0) return null;

@@ -35,7 +35,7 @@ public static partial class BeatEmUpSetup
         // x (maailma): osa ovien vieressä (salin, Roccon, BAR:n, S-Clubin ja pelihallin ovet), osa välillä; syvyys 0 = seinän vieressä, 1 = reunakiven vieressä; ei ovien (−32, 0, 29, 58, 66, 151, 175) kohdalle
         var blocked = StreetObstacles(true);   // ovet, prätkät, laatikot ja tynnyrit (vanhat pöntöt on jo poistettu)
         foreach (var jc in Object.FindObjectsByType<Jerrycan>(FindObjectsSortMode.None)) blocked.Add(new Vector2(jc.transform.position.x, 0.8f));
-        const float canHalf = 1.1f;
+        const float canHalf = 0.9f;
         float FreeX(float x0)
         {
             for (int k = 0; k <= 16; k++)
@@ -47,17 +47,18 @@ public static partial class BeatEmUpSetup
                 }
             return x0;
         }
-        foreach (var (x0, d) in new[] { (-29.3f, 0.3f), (3.0f, 0.6f), (-24f, 0.5f), (26f, 0.3f), (32.2f, 0.6f), (54.8f, 0.4f), (80f, 0.5f), (102f, 0.3f), (124f, 0.6f), (148.4f, 0.4f), (162f, 0.5f) })
+        // 9.12.2026: harvennettu puoleen (11 -> 6) käyttäjän pyynnöstä; paikat = scenessä jäljelle jääneet
+        foreach (var (x0, d) in new[] { (-29.3f, 0.3f), (7f, 0.6f), (44.2f, 0.6f), (79f, 0.5f), (124f, 0.6f), (160f, 0.5f) })
         {
-            float x = FreeX(x0); blocked.Add(new Vector2(x, 1.1f));
+            float x = FreeX(x0); blocked.Add(new Vector2(x, 0.9f));
             var go = new GameObject("Roskapönttö " + (++n));
             go.transform.SetParent(root.transform, false);
-            go.transform.position = new Vector3(x, street.MaxDepthAtX(x, street.maxDepthY) + 0.22f - 0.12f * d, 0f);   // aivan kävelyalueen yläreunassa, seinän vieressä
+            go.transform.position = new Vector3(x, street.MaxDepthAtX(x, street.maxDepthY) - 0.625f - 0.12f * d, 0f);   // tynnyreiden linjalla (y ≈ -1,05; -0,16 jätti pöntön leijumaan)
             var vis = new GameObject("Visual").AddComponent<SpriteRenderer>(); vis.transform.SetParent(go.transform, false);
             var sh = new GameObject("Shadow").AddComponent<SpriteRenderer>(); sh.transform.SetParent(go.transform, false);
             var c = go.AddComponent<Crate>();
-            c.sprites = stand; c.breakable = false; c.rollSprites = roll; c.visualScale = 1.275f; c.throwDamage = 18; c.hitRadiusX = 1.0f;
-            c.lidSprite = lid; c.hatSprite = hat; c.hatChance = 0.2f; c.spillSprites = junk; c.spillCount = 7; c.moneyChance = 0f; c.energyChance = 0f; c.body = vis; c.shadow = sh;
+            c.sprites = stand; c.breakable = false; c.rollSprites = roll; c.visualScale = 0.64f; c.throwDamage = 18; c.hitRadiusX = 0.8f;   // kuva 512x384 on ppu 100 (3,3 yks), joten 0,64 = 2,1 yks (tynnyrin korkuinen)
+            c.lidSprite = lid; c.hatSprite = hat; c.hatChance = 0.5f; c.spillSprites = junk; c.spillCount = 7; c.moneyChance = 0f; c.energyChance = 0f; c.body = vis; c.shadow = sh;
             vis.sprite = stand[0];
             go.AddComponent<TrashSmoke>();
         }

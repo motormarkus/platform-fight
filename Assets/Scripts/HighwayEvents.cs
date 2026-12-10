@@ -32,8 +32,8 @@ public class HighwayEvents : MonoBehaviour
         timer -= Time.deltaTime;
         if (timer > 0f || stormLeft > 0f) return;
         timer = Random.Range(gap.x, gap.y);
-        int pick = Random.Range(0, 3);
-        if (pick == last) pick = (pick + 1) % 3;   // ei sama kahdesti peräkkäin
+        // 10.12.2026: rahalinja ja hiekkamyrsky pois (käyttäjä); jäljellä vain saarto. Koodi jätetty (case 0 ja default).
+        int pick = 1;
         last = pick;
         switch (pick)
         {

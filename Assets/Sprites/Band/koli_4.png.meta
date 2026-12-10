@@ -1,0 +1,1063 @@
+fileFormatVersion: 2
+guid: db73b6dab1ccaa44492902256c87aeef
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2825708869225808294
+    second: koli_4_0
+  - first:
+      213: 5154745604485997586
+    second: koli_4_1
+  - first:
+      213: -2332256232965782243
+    second: koli_4_2
+  - first:
+      213: -5780320074375036691
+    second: koli_4_3
+  - first:
+      213: 5684828458944778055
+    second: koli_4_4
+  - first:
+      213: 541387770896208549
+    second: koli_4_5
+  - first:
+      213: 6990139590775481942
+    second: koli_4_6
+  - first:
+      213: 7739247938589520338
+    second: koli_4_7
+  - first:
+      213: 6539901509993099593
+    second: koli_4_8
+  - first:
+      213: 2644874511622518852
+    second: koli_4_9
+  - first:
+      213: -5068416833402323632
+    second: koli_4_10
+  - first:
+      213: 1813248098926065802
+    second: koli_4_11
+  - first:
+      213: -3359837264684013460
+    second: koli_4_12
+  - first:
+      213: 1368239125249128919
+    second: koli_4_13
+  - first:
+      213: 8990560503338108818
+    second: koli_4_14
+  - first:
+      213: 504957267877105204
+    second: koli_4_15
+  - first:
+      213: 1698939186706931337
+    second: koli_4_16
+  - first:
+      213: 1241560481973885963
+    second: koli_4_17
+  - first:
+      213: 7613772508875958102
+    second: koli_4_18
+  - first:
+      213: -5253723582513817402
+    second: koli_4_19
+  - first:
+      213: -424215048615068593
+    second: koli_4_20
+  - first:
+      213: -8733366951227929042
+    second: koli_4_21
+  - first:
+      213: -4668821513767280239
+    second: koli_4_22
+  - first:
+      213: 1580339508794222961
+    second: koli_4_23
+  - first:
+      213: -4014826356586123673
+    second: koli_4_24
+  - first:
+      213: -7473620065483836307
+    second: koli_4_25
+  - first:
+      213: -3904983497361235084
+    second: koli_4_26
+  - first:
+      213: 9037232143356582150
+    second: koli_4_27
+  - first:
+      213: -4598297605242720401
+    second: koli_4_28
+  - first:
+      213: 3049753833194693223
+    second: koli_4_29
+  - first:
+      213: 153492318373241219
+    second: koli_4_30
+  - first:
+      213: -6688450003357783665
+    second: koli_4_31
+  - first:
+      213: -3775617947641715182
+    second: koli_4_32
+  - first:
+      213: -7557715829142710554
+    second: koli_4_33
+  - first:
+      213: 2875700564621505605
+    second: koli_4_34
+  - first:
+      213: 1061462356931169910
+    second: koli_4_35
+  - first:
+      213: 7192939005566710606
+    second: koli_4_36
+  - first:
+      213: -7446169419550501429
+    second: koli_4_37
+  - first:
+      213: -670937998726356084
+    second: koli_4_38
+  - first:
+      213: 3435389521539785616
+    second: koli_4_39
+  - first:
+      213: -3875992197275657130
+    second: koli_4_40
+  - first:
+      213: -5408369705364636094
+    second: koli_4_41
+  - first:
+      213: 1481273589331117283
+    second: koli_4_42
+  - first:
+      213: 116756238250483938
+    second: koli_4_43
+  - first:
+      213: -1154422798762090593
+    second: koli_4_44
+  - first:
+      213: 8946496550044285173
+    second: koli_4_45
+  - first:
+      213: -3851001933426866679
+    second: koli_4_46
+  - first:
+      213: -475074872271218769
+    second: koli_4_47
+  - first:
+      213: -5748650531706758253
+    second: koli_4_48
+  - first:
+      213: -1812126767851552662
+    second: koli_4_49
+  - first:
+      213: -731319966017409489
+    second: koli_4_50
+  - first:
+      213: 8148771276509270653
+    second: koli_4_51
+  - first:
+      213: -5212048002774365504
+    second: koli_4_52
+  - first:
+      213: 2226648831425317019
+    second: koli_4_53
+  - first:
+      213: 6434933612381456721
+    second: koli_4_54
+  - first:
+      213: -7567328018190583057
+    second: koli_4_55
+  - first:
+      213: -3418541337644098869
+    second: koli_4_56
+  - first:
+      213: 5125802714574054796
+    second: koli_4_57
+  - first:
+      213: 7743274992471733789
+    second: koli_4_58
+  - first:
+      213: -3427523018733041404
+    second: koli_4_59
+  - first:
+      213: 7808635297683968957
+    second: koli_4_60
+  - first:
+      213: 245629024586933335
+    second: koli_4_61
+  - first:
+      213: -8432177690376020160
+    second: koli_4_62
+  - first:
+      213: -5177701935177253007
+    second: koli_4_63
+  - first:
+      213: 179286887180041134
+    second: koli_4_64
+  - first:
+      213: -6614336070273851352
+    second: koli_4_65
+  - first:
+      213: -9192355191156911365
+    second: koli_4_66
+  - first:
+      213: 5281731967734872711
+    second: koli_4_67
+  - first:
+      213: -8060304004888970677
+    second: koli_4_68
+  - first:
+      213: -7096646507293166139
+    second: koli_4_69
+  - first:
+      213: 1970947019914915594
+    second: koli_4_70
+  - first:
+      213: 2225471382391927432
+    second: koli_4_71
+  - first:
+      213: -5995099197613683755
+    second: koli_4_72
+  - first:
+      213: -6883599063828206292
+    second: koli_4_73
+  - first:
+      213: 3524321604544140132
+    second: koli_4_74
+  - first:
+      213: 1382965442853394320
+    second: koli_4_75
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: koli_4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2160
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a100ecce3fe63720800000000000000
+      internalID: 2825708869225808294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_1
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 2160
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214e4e6f0d5598740800000000000000
+      internalID: 5154745604485997586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_2
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 2160
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1542ec105922afd0800000000000000
+      internalID: -2332256232965782243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_3
+      rect:
+        serializedVersion: 2
+        x: 2220
+        y: 2160
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de001de848d28cfa0800000000000000
+      internalID: -5780320074375036691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1800
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f4f682d5194ee40800000000000000
+      internalID: 5684828458944778055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_5
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 1800
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a2520a2f45638700800000000000000
+      internalID: 541387770896208549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_6
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 1800
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65621962ce6f10160800000000000000
+      internalID: 6990139590775481942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_7
+      rect:
+        serializedVersion: 2
+        x: 2220
+        y: 1800
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d17d40fef4576b60800000000000000
+      internalID: 7739247938589520338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1440
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 941fd2106c562ca50800000000000000
+      internalID: 6539901509993099593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_9
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 1440
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 448bebcea5b74b420800000000000000
+      internalID: 2644874511622518852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_10
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 1440
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05db17f5ebd59a9b0800000000000000
+      internalID: -5068416833402323632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_11
+      rect:
+        serializedVersion: 2
+        x: 2220
+        y: 1440
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a88f32af983f92910800000000000000
+      internalID: 1813248098926065802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1080
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c68a3671fc57f51d0800000000000000
+      internalID: -3359837264684013460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_13
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 1080
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d9f3443c36fcf210800000000000000
+      internalID: 1368239125249128919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_14
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 1080
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 297002dc423e4cc70800000000000000
+      internalID: 8990560503338108818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_15
+      rect:
+        serializedVersion: 2
+        x: 2220
+        y: 1080
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e0192b5f7f10700800000000000000
+      internalID: 504957267877105204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 720
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98e58ae5038d39710800000000000000
+      internalID: 1698939186706931337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_17
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 720
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0c57372ea8ea3110800000000000000
+      internalID: 1241560481973885963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_18
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 720
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 657af20e1cd89a960800000000000000
+      internalID: 7613772508875958102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_19
+      rect:
+        serializedVersion: 2
+        x: 2220
+        y: 720
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8db24bc360717b0800000000000000
+      internalID: -5253723582513817402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 360
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c7cee29a2ec1af0800000000000000
+      internalID: -424215048615068593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_21
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 360
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2e4cea7709dcc680800000000000000
+      internalID: -8733366951227929042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_22
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 360
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1912338d193053fb0800000000000000
+      internalID: -4668821513767280239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_23
+      rect:
+        serializedVersion: 2
+        x: 2220
+        y: 360
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 179e136096e7ee510800000000000000
+      internalID: 1580339508794222961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76eeecc33b87848c0800000000000000
+      internalID: -4014826356586123673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_25
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 0
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d64ba9ab52e584890800000000000000
+      internalID: -7473620065483836307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_26
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 0
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 473650ad236bec9c0800000000000000
+      internalID: -3904983497361235084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: koli_4_27
+      rect:
+        serializedVersion: 2
+        x: 2220
+        y: 0
+        width: 740
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 609d289c0c2ba6d70800000000000000
+      internalID: 9037232143356582150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      koli_4_0: 2825708869225808294
+      koli_4_1: 5154745604485997586
+      koli_4_10: -5068416833402323632
+      koli_4_11: 1813248098926065802
+      koli_4_12: -3359837264684013460
+      koli_4_13: 1368239125249128919
+      koli_4_14: 8990560503338108818
+      koli_4_15: 504957267877105204
+      koli_4_16: 1698939186706931337
+      koli_4_17: 1241560481973885963
+      koli_4_18: 7613772508875958102
+      koli_4_19: -5253723582513817402
+      koli_4_2: -2332256232965782243
+      koli_4_20: -424215048615068593
+      koli_4_21: -8733366951227929042
+      koli_4_22: -4668821513767280239
+      koli_4_23: 1580339508794222961
+      koli_4_24: -4014826356586123673
+      koli_4_25: -7473620065483836307
+      koli_4_26: -3904983497361235084
+      koli_4_27: 9037232143356582150
+      koli_4_28: -4598297605242720401
+      koli_4_29: 3049753833194693223
+      koli_4_3: -5780320074375036691
+      koli_4_30: 153492318373241219
+      koli_4_31: -6688450003357783665
+      koli_4_32: -3775617947641715182
+      koli_4_33: -7557715829142710554
+      koli_4_34: 2875700564621505605
+      koli_4_35: 1061462356931169910
+      koli_4_36: 7192939005566710606
+      koli_4_37: -7446169419550501429
+      koli_4_38: -670937998726356084
+      koli_4_39: 3435389521539785616
+      koli_4_4: 5684828458944778055
+      koli_4_40: -3875992197275657130
+      koli_4_41: -5408369705364636094
+      koli_4_42: 1481273589331117283
+      koli_4_43: 116756238250483938
+      koli_4_44: -1154422798762090593
+      koli_4_45: 8946496550044285173
+      koli_4_46: -3851001933426866679
+      koli_4_47: -475074872271218769
+      koli_4_48: -5748650531706758253
+      koli_4_49: -1812126767851552662
+      koli_4_5: 541387770896208549
+      koli_4_50: -731319966017409489
+      koli_4_51: 8148771276509270653
+      koli_4_52: -5212048002774365504
+      koli_4_53: 2226648831425317019
+      koli_4_54: 6434933612381456721
+      koli_4_55: -7567328018190583057
+      koli_4_56: -3418541337644098869
+      koli_4_57: 5125802714574054796
+      koli_4_58: 7743274992471733789
+      koli_4_59: -3427523018733041404
+      koli_4_6: 6990139590775481942
+      koli_4_60: 7808635297683968957
+      koli_4_61: 245629024586933335
+      koli_4_62: -8432177690376020160
+      koli_4_63: -5177701935177253007
+      koli_4_64: 179286887180041134
+      koli_4_65: -6614336070273851352
+      koli_4_66: -9192355191156911365
+      koli_4_67: 5281731967734872711
+      koli_4_68: -8060304004888970677
+      koli_4_69: -7096646507293166139
+      koli_4_7: 7739247938589520338
+      koli_4_70: 1970947019914915594
+      koli_4_71: 2225471382391927432
+      koli_4_72: -5995099197613683755
+      koli_4_73: -6883599063828206292
+      koli_4_74: 3524321604544140132
+      koli_4_75: 1382965442853394320
+      koli_4_8: 6539901509993099593
+      koli_4_9: 2644874511622518852
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

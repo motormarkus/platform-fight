@@ -292,6 +292,11 @@ MonoBehaviour:
   throwDamage: 26
   hitRadiusX: 1.3
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 12
   burstTime: 0.35
@@ -7685,6 +7690,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 1.05
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 1.5
   burstTime: 0.35
@@ -10883,6 +10893,11 @@ MonoBehaviour:
   throwDamage: 20
   hitRadiusX: 1.5
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -10977,6 +10992,11 @@ MonoBehaviour:
   throwDamage: 20
   hitRadiusX: 1.5
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -12471,6 +12491,11 @@ MonoBehaviour:
   throwDamage: 26
   hitRadiusX: 1.3
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 12
   burstTime: 0.35
@@ -18387,6 +18412,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -19213,6 +19243,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -22446,111 +22481,6 @@ MonoBehaviour:
   punch2TimeScale: 1
   LastBlockTime: -99
   LastGetUpTime: -99
---- !u!1 &259663095
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 259663096}
-  - component: {fileID: 259663098}
-  - component: {fileID: 259663097}
-  m_Layer: 0
-  m_Name: Chrissyn koru (kuva)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &259663096
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259663095}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128027.31, y: 1.4875664, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 748019071}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &259663097
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259663095}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d0c207cd8587f045b3bf9565bbc5ebe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClueHide
-  clueId: sviitti_chrissyn_koru
---- !u!212 &259663098
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259663095}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -9900
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a5a190d368c994d43b46c0f2a7b5a3e4, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 0.7141339, y: 0.19128588}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
 --- !u!1 &261410025
 GameObject:
   m_ObjectHideFlags: 0
@@ -22752,6 +22682,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -23633,6 +23568,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 1.05
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 1.5
   burstTime: 0.35
@@ -23725,6 +23665,11 @@ MonoBehaviour:
   throwDamage: 26
   hitRadiusX: 1.3
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 12
   burstTime: 0.35
@@ -28033,6 +27978,54 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+--- !u!1 &331154435
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 331154436}
+  - component: {fileID: 331154437}
+  m_Layer: 0
+  m_Name: Korun tuike
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &331154436
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331154435}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128027.31, y: 1.2278426, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 936331718}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &331154437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331154435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a68d3def1db30c94f9c1d3d68e13768e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueGlint
+  clueId: sviitti_chrissyn_koru
+  size: 0.34
+  pulseSpeed: 1.9
+  color: {r: 1, g: 0.97, b: 0.8, a: 1}
 --- !u!1 &331503026
 GameObject:
   m_ObjectHideFlags: 0
@@ -38380,6 +38373,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -43418,6 +43416,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 1.05
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 1.5
   burstTime: 0.35
@@ -44667,6 +44670,11 @@ MonoBehaviour:
   throwDamage: 20
   hitRadiusX: 1.5
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -48688,6 +48696,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 0.9
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 25
   burstTime: 0.35
@@ -56181,6 +56194,11 @@ MonoBehaviour:
   throwDamage: 26
   hitRadiusX: 1.3
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 12
   burstTime: 0.35
@@ -57205,6 +57223,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -60479,6 +60502,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -61114,6 +61142,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -64937,54 +64970,6 @@ MonoBehaviour:
   arrivalTime: 0.7
   manualOnly: 0
   alreadyBlack: 0
---- !u!1 &678635345
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 678635346}
-  - component: {fileID: 678635347}
-  m_Layer: 0
-  m_Name: Korun tuike
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &678635346
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 678635345}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128027.31, y: 1.6278427, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 748019071}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &678635347
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 678635345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a68d3def1db30c94f9c1d3d68e13768e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClueGlint
-  clueId: sviitti_chrissyn_koru
-  size: 0.34
-  pulseSpeed: 1.9
-  color: {r: 1, g: 0.97, b: 0.8, a: 1}
 --- !u!1 &679651737
 GameObject:
   m_ObjectHideFlags: 0
@@ -66141,6 +66126,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 0.9
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 25
   burstTime: 0.35
@@ -66989,54 +66979,6 @@ Transform:
   - {fileID: 1499519827}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &714039564
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 714039565}
-  - component: {fileID: 714039566}
-  m_Layer: 0
-  m_Name: Korun tuike
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &714039565
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 714039564}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128027.55, y: 1.5003188, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 748019071}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &714039566
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 714039564}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a68d3def1db30c94f9c1d3d68e13768e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClueGlint
-  clueId: sviitti_chrissyn_koru
-  size: 0.22
-  pulseSpeed: 3.1
-  color: {r: 1, g: 0.97, b: 0.8, a: 1}
 --- !u!1 &716062499
 GameObject:
   m_ObjectHideFlags: 0
@@ -67463,6 +67405,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 0.9
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 25
   burstTime: 0.35
@@ -67698,6 +67645,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -68103,6 +68055,11 @@ MonoBehaviour:
   throwDamage: 26
   hitRadiusX: 1.3
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 12
   burstTime: 0.35
@@ -68210,44 +68167,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
---- !u!1 &748019070
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 748019071}
-  m_Layer: 0
-  m_Name: Sviitin vihjeet
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &748019071
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 748019070}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1040372711}
-  - {fileID: 259663096}
-  - {fileID: 856815224}
-  - {fileID: 714039565}
-  - {fileID: 678635346}
-  - {fileID: 1552685938}
-  - {fileID: 1248488896}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &749542088
 GameObject:
   m_ObjectHideFlags: 0
@@ -68569,6 +68488,111 @@ Transform:
   m_Children: []
   m_Father: {fileID: 419927848}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &756391711
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 756391712}
+  - component: {fileID: 756391714}
+  - component: {fileID: 756391713}
+  m_Layer: 0
+  m_Name: Chrissyn koru (kuva)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &756391712
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756391711}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128027.31, y: 1.0875663, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 936331718}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &756391713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756391711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0c207cd8587f045b3bf9565bbc5ebe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueHide
+  clueId: sviitti_chrissyn_koru
+--- !u!212 &756391714
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756391711}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -9900
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: a5a190d368c994d43b46c0f2a7b5a3e4, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 0.7141339, y: 0.19128588}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &756432041
 GameObject:
   m_ObjectHideFlags: 0
@@ -73051,6 +73075,11 @@ MonoBehaviour:
   throwDamage: 20
   hitRadiusX: 1.5
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -83267,54 +83296,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &856815223
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 856815224}
-  - component: {fileID: 856815225}
-  m_Layer: 0
-  m_Name: Korun tuike
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &856815224
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 856815223}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128027.086, y: 1.5640807, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 748019071}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &856815225
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 856815223}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a68d3def1db30c94f9c1d3d68e13768e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClueGlint
-  clueId: sviitti_chrissyn_koru
-  size: 0.3
-  pulseSpeed: 2.4
-  color: {r: 1, g: 0.97, b: 0.8, a: 1}
 --- !u!1 &857441735
 GameObject:
   m_ObjectHideFlags: 0
@@ -88643,6 +88624,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -89782,6 +89768,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -90503,6 +90494,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -90687,6 +90683,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -90902,6 +90903,44 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+--- !u!1 &936331717
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 936331718}
+  m_Layer: 0
+  m_Name: Sviitin vihjeet
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &936331718
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 936331717}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1458772899}
+  - {fileID: 756391712}
+  - {fileID: 1173263500}
+  - {fileID: 1584527057}
+  - {fileID: 331154436}
+  - {fileID: 2052212778}
+  - {fileID: 1718599017}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &937189462
 GameObject:
   m_ObjectHideFlags: 0
@@ -94753,6 +94792,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 1.05
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 1.5
   burstTime: 0.35
@@ -95104,6 +95148,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 0.9
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 25
   burstTime: 0.35
@@ -98298,6 +98347,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 0.9
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 25
   burstTime: 0.35
@@ -99754,6 +99808,11 @@ MonoBehaviour:
   throwDamage: 26
   hitRadiusX: 1.3
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 12
   burstTime: 0.35
@@ -100013,6 +100072,11 @@ MonoBehaviour:
   throwDamage: 20
   hitRadiusX: 1.5
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -100988,65 +101052,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 5d46a2e4e6b0b9547833acf86350fb71, type: 3}
   spriteSet: Hummeri
   countMul: 1
---- !u!1 &1040372710
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1040372711}
-  - component: {fileID: 1040372712}
-  m_Layer: 0
-  m_Name: Chrissyn koru
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1040372711
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1040372710}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128027.31, y: -1.2908477, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 748019071}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1040372712
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1040372710}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ade7ebc65ab6534cb7a4c5201442304, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClueSpot
-  prompt: Ota koru
-  clueId: sviitti_chrissyn_koru
-  clueTitle: Chrissyn koru
-  clueText: "Y\xF6p\xF6yd\xE4ll\xE4 on Chrissyn hopeinen koru, ketju katkennut. H\xE4n
-    oli t\xE4\xE4ll\xE4, mutta ei en\xE4\xE4."
-  emptyText: "T\xE4\xE4ll\xE4 ei ole en\xE4\xE4 mit\xE4\xE4n."
-  halfWidth: 1.6
-  halfDepth: 2.6
-  requiredClue: 
-  lockedText: Lukossa.
-  closedVisual: {fileID: 0}
-  money: 0
-  anim: {fileID: 0}
-  openFrames: []
-  openFrameTime: 0.09
 --- !u!1 &1042435631
 GameObject:
   m_ObjectHideFlags: 0
@@ -102011,6 +102016,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -110589,6 +110599,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -110773,6 +110788,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -112030,6 +112050,54 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1173263499
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1173263500}
+  - component: {fileID: 1173263501}
+  m_Layer: 0
+  m_Name: Korun tuike
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1173263500
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1173263499}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128027.086, y: 1.1640806, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 936331718}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1173263501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1173263499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a68d3def1db30c94f9c1d3d68e13768e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueGlint
+  clueId: sviitti_chrissyn_koru
+  size: 0.3
+  pulseSpeed: 2.4
+  color: {r: 1, g: 0.97, b: 0.8, a: 1}
 --- !u!1 &1175858316
 GameObject:
   m_ObjectHideFlags: 0
@@ -117296,97 +117364,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1248488895
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1248488896}
-  - component: {fileID: 1248488897}
-  m_Layer: 0
-  m_Name: Rexin takki (kuva)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1248488896
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1248488895}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128032.164, y: 1.3600425, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 748019071}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &1248488897
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1248488895}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -9900
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fa6fa23a0e3bdd44b825f484077aac25, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.4867163, y: 0.7651435}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
 --- !u!1 &1252591790
 GameObject:
   m_ObjectHideFlags: 0
@@ -119472,6 +119449,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 1.05
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 1.5
   burstTime: 0.35
@@ -120195,6 +120177,11 @@ MonoBehaviour:
   throwDamage: 26
   hitRadiusX: 1.3
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 12
   burstTime: 0.35
@@ -121376,6 +121363,11 @@ MonoBehaviour:
   throwDamage: 20
   hitRadiusX: 1.5
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -125358,6 +125350,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -125504,6 +125501,11 @@ MonoBehaviour:
   throwDamage: 20
   hitRadiusX: 1.5
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -125597,6 +125599,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -128276,6 +128283,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -131486,6 +131498,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -133093,6 +133110,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -135356,6 +135378,65 @@ MonoBehaviour:
   keepDebris: 1
   alwaysBreak: 0
   thrownBy: {fileID: 0}
+--- !u!1 &1458772898
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1458772899}
+  - component: {fileID: 1458772900}
+  m_Layer: 0
+  m_Name: Chrissyn koru
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1458772899
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1458772898}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128027.31, y: -1.2908477, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 936331718}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1458772900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1458772898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ade7ebc65ab6534cb7a4c5201442304, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueSpot
+  prompt: Ota koru
+  clueId: sviitti_chrissyn_koru
+  clueTitle: Chrissyn koru
+  clueText: "Y\xF6p\xF6yd\xE4ll\xE4 on Chrissyn hopeinen koru, ketju katkennut. H\xE4n
+    oli t\xE4\xE4ll\xE4, mutta ei en\xE4\xE4."
+  emptyText: "T\xE4\xE4ll\xE4 ei ole en\xE4\xE4 mit\xE4\xE4n."
+  halfWidth: 1.6
+  halfDepth: 2.6
+  requiredClue: 
+  lockedText: Lukossa.
+  closedVisual: {fileID: 0}
+  money: 0
+  anim: {fileID: 0}
+  openFrames: []
+  openFrameTime: 0.09
 --- !u!1 &1461857131
 GameObject:
   m_ObjectHideFlags: 0
@@ -136296,6 +136377,11 @@ MonoBehaviour:
   throwDamage: 20
   hitRadiusX: 1.5
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -137595,6 +137681,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 0.9
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 25
   burstTime: 0.35
@@ -138457,6 +138548,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -142468,6 +142564,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -142898,6 +142999,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -143104,65 +143210,6 @@ MonoBehaviour:
   keepDebris: 0
   alwaysBreak: 0
   thrownBy: {fileID: 0}
---- !u!1 &1552685937
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1552685938}
-  - component: {fileID: 1552685939}
-  m_Layer: 0
-  m_Name: Rexin takki
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1552685938
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1552685937}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 128032.164, y: -1.2908477, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 748019071}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1552685939
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1552685937}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ade7ebc65ab6534cb7a4c5201442304, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClueSpot
-  prompt: Ota takki
-  clueId: sviitti_rexin_takki
-  clueTitle: Rexin takki
-  clueText: "S\xE4ngylle on heitetty Rexin nahkatakki. Taskussa ei ole mit\xE4\xE4n.
-    Heid\xE4t on viety t\xE4\xE4lt\xE4."
-  emptyText: "T\xE4\xE4ll\xE4 ei ole en\xE4\xE4 mit\xE4\xE4n."
-  halfWidth: 1.6
-  halfDepth: 2.6
-  requiredClue: 
-  lockedText: Lukossa.
-  closedVisual: {fileID: 0}
-  money: 0
-  anim: {fileID: 0}
-  openFrames: []
-  openFrameTime: 0.09
 --- !u!1 &1552941118
 GameObject:
   m_ObjectHideFlags: 0
@@ -145967,6 +146014,54 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 5d46a2e4e6b0b9547833acf86350fb71, type: 3}
   spriteSet: Hummeri
   countMul: 1
+--- !u!1 &1584527056
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1584527057}
+  - component: {fileID: 1584527058}
+  m_Layer: 0
+  m_Name: Korun tuike
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1584527057
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584527056}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128027.55, y: 1.1003187, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 936331718}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1584527058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584527056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a68d3def1db30c94f9c1d3d68e13768e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueGlint
+  clueId: sviitti_chrissyn_koru
+  size: 0.22
+  pulseSpeed: 3.1
+  color: {r: 1, g: 0.97, b: 0.8, a: 1}
 --- !u!28 &1584885069
 Texture2D:
   m_ObjectHideFlags: 0
@@ -148287,6 +148382,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -150199,6 +150299,11 @@ MonoBehaviour:
   throwDamage: 20
   hitRadiusX: 1.5
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -153231,6 +153336,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 1.05
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 1.5
   burstTime: 0.35
@@ -154083,6 +154193,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 1.05
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 1.5
   burstTime: 0.35
@@ -157842,6 +157957,11 @@ MonoBehaviour:
   throwDamage: 20
   hitRadiusX: 1.5
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -159362,6 +159482,97 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1718599016
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1718599017}
+  - component: {fileID: 1718599018}
+  m_Layer: 0
+  m_Name: Rexin takki (kuva)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1718599017
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718599016}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128032.164, y: 0.9600424, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 936331718}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1718599018
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718599016}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -9900
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: fa6fa23a0e3bdd44b825f484077aac25, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.4867163, y: 0.7651435}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &1720293384
 GameObject:
   m_ObjectHideFlags: 0
@@ -159847,6 +160058,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 0.9
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 25
   burstTime: 0.35
@@ -160129,6 +160345,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -160923,6 +161144,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -162801,6 +163027,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -167481,6 +167712,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -179023,6 +179259,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 0.9
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 25
   burstTime: 0.35
@@ -182077,6 +182318,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -184144,6 +184390,11 @@ MonoBehaviour:
   throwDamage: 16
   hitRadiusX: 0.9
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 25
   burstTime: 0.35
@@ -184540,6 +184791,65 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &2052212777
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2052212778}
+  - component: {fileID: 2052212779}
+  m_Layer: 0
+  m_Name: Rexin takki
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2052212778
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052212777}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128032.164, y: -1.2908477, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 936331718}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2052212779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052212777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ade7ebc65ab6534cb7a4c5201442304, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClueSpot
+  prompt: Ota takki
+  clueId: sviitti_rexin_takki
+  clueTitle: Rexin takki
+  clueText: "S\xE4ngylle on heitetty Rexin nahkatakki. Taskussa ei ole mit\xE4\xE4n.
+    Heid\xE4t on viety t\xE4\xE4lt\xE4."
+  emptyText: "T\xE4\xE4ll\xE4 ei ole en\xE4\xE4 mit\xE4\xE4n."
+  halfWidth: 1.6
+  halfDepth: 2.6
+  requiredClue: 
+  lockedText: Lukossa.
+  closedVisual: {fileID: 0}
+  money: 0
+  anim: {fileID: 0}
+  openFrames: []
+  openFrameTime: 0.09
 --- !u!1 &2052531402
 GameObject:
   m_ObjectHideFlags: 0
@@ -186394,6 +186704,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -190387,6 +190702,11 @@ MonoBehaviour:
   throwDamage: 22
   hitRadiusX: 1.8199999
   hitRadiusY: 0.5
+  spillSprites: []
+  spillCount: 7
+  hatSprite: {fileID: 0}
+  hatChance: 0.2
+  lidSprite: {fileID: 0}
   tableDepthFactor: 1.6
   debrisTime: 6
   burstTime: 0.35
@@ -192292,4 +192612,4 @@ SceneRoots:
   - {fileID: 1106314003}
   - {fileID: 1462014070}
   - {fileID: 382737690}
-  - {fileID: 748019071}
+  - {fileID: 936331718}

@@ -57,10 +57,36 @@ public class MusicPlayer : MonoBehaviour
     static readonly System.Collections.Generic.Dictionary<string, float> MusicRms = new System.Collections.Generic.Dictionary<string, float>
     {
         { "Aavikko", -16.3f }, { "Aavikkobaari", -17.4f }, { "Blade Anthem", -16.4f }, { "S-Club", -15.8f }, { "Shadows in the Neon", -18.1f }, { "Sini ja Dinan asunto", -18.2f },
-        { "Thaitown", -16.7f }, { "Turpaan vaan", -16.4f }, { "Uccopulco", -14.0f }, { "Viemari", -19.7f }, { "tanssi_tausta", -17.8f }, { "Alppikyla", -19.3f }, { "Lunar Base", -17.1f }, { "Kuu Main", -18.7f }, { "Vegaswedding", -19.4f }, { "Vegas", -18.9f },
+        { "Thaitown", -16.7f }, { "Turpaan vaan", -16.4f }, { "Uccopulco", -14.0f }, { "Viemari", -19.7f }, { "tanssi_tausta", -17.8f }, { "Alppikyla", -19.3f }, { "Lunar Base", -17.1f }, { "Kuu Main", -18.7f }, { "Vegaswedding", -19.4f }, { "Vegas", -18.9f }, { "CrashlandedMix4", -10.8f },   // KÖLI-bändin kappale (yläbaari): alkuperäinen huomattavasti kovempi, peak +0,6 dB
     };
     static float ClipGain(AudioClip c) => c != null && MusicRms.TryGetValue(c.name, out float db) ? Mathf.Pow(10f, (MusicTargetDb - db) / 20f) : 1f;
     MusicBoost mainBoost, areaBoost;
+    AudioLowPassFilter areaLow; AudioReverbFilter areaReverb;
+
+    /// Alueen musiikin voimakkuus lennossa (Area.Apply nollaa sen aluetta vaihdettaessa).
+    public static void SetAreaGain(float g) { if (Instance != null) Instance.areaGain = g; }
+    /// Alueen musiikin nykyinen soittoaika (s); -1 jos mikään alueen kappale ei soi. Bändin ajoitus seuraa tätä.
+    public static float AreaTime => Instance != null && Instance.areaSource.isPlaying ? Instance.areaSource.time : -1f;
+    public static AudioClip AreaClip => Instance != null ? Instance.areaClip : null;
+    /// Alueen musiikin kaiku (0 = ei kaikua, 1 = paljon) ja yläpään vaimennus (lowpass, Hz; yli 20000 = pois).
+    public static void SetAreaFx(float reverb01, float lowpassHz)
+    {
+        if (Instance == null) return;
+        var m = Instance;
+        bool rv = reverb01 > 0.001f, lp = lowpassHz < 20000f;
+        if (m.areaReverb.enabled != rv) m.areaReverb.enabled = rv;
+        if (m.areaLow.enabled != lp) m.areaLow.enabled = lp;
+        if (rv)
+        {
+            float r = Mathf.Clamp01(reverb01);
+            m.areaReverb.dryLevel = 0f; m.areaReverb.room = Mathf.Lerp(-1500f, -300f, r); m.areaReverb.roomHF = -600f;
+            m.areaReverb.decayTime = Mathf.Lerp(1.1f, 3.4f, r); m.areaReverb.decayHFRatio = 0.6f;
+            m.areaReverb.reflectionsLevel = Mathf.Lerp(-3000f, -500f, r); m.areaReverb.reflectionsDelay = 0.03f;
+            m.areaReverb.reverbLevel = Mathf.Lerp(-3200f, 500f, r); m.areaReverb.reverbDelay = 0.04f;
+            m.areaReverb.diffusion = 100f; m.areaReverb.density = 100f; m.areaReverb.hfReference = 5000f; m.areaReverb.roomLF = 0f; m.areaReverb.lfReference = 250f;
+        }
+        if (lp) m.areaLow.cutoffFrequency = Mathf.Max(300f, lowpassHz);
+    }
     float areaGain = 1f;   // alueen musiikin vahvistus (1 = kappaleen oma taso; 1,334 = +2,5 dB)
 
     void Awake()
@@ -75,6 +101,9 @@ public class MusicPlayer : MonoBehaviour
         source.volume = fadeInTime > 0f ? 0f : volume;
         var areaGo = new GameObject("Alueen musiikki"); areaGo.transform.SetParent(transform, false);
         areaSource = areaGo.AddComponent<AudioSource>(); areaBoost = areaGo.AddComponent<MusicBoost>();
+        // alueen musiikin tilaefektit (baarin kaiku, seinän läpi kuuluva vaimennus): pois päältä, kunnes BarAmbience säätää
+        areaLow = areaGo.AddComponent<AudioLowPassFilter>(); areaLow.cutoffFrequency = 22000f; areaLow.enabled = false;
+        areaReverb = areaGo.AddComponent<AudioReverbFilter>(); areaReverb.reverbPreset = AudioReverbPreset.User; areaReverb.enabled = false;
         areaSource.playOnAwake = false;
         areaSource.loop = true;
         areaSource.spatialBlend = 0f;

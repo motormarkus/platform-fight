@@ -98,6 +98,11 @@ public class Enemy : MonoBehaviour, IBottleHolder
     public bool punch3IsPunch;
     [Tooltip("Iskua 3 ei voi torjua (Horhen tuplanyrkkivasara), mutta sitä ei myöskään voi napata vastaliikkeellä kuten haymakeria.")]
     public bool punch3Unblockable;
+    [Tooltip("Kolmas isku liukuu eteen vedon ja iskun ajan (yksikköä/s), esim. Horhen polvipotku. 0 = ei liukua.")]
+    public float punch3Glide = 0f;
+    [Tooltip("Juoksun päätteeksi liukuva polvi (taklaus): juoksee kohti ja liukuu polvi edellä, kaataa. Horhe.")]
+    public bool runKneeTackle;
+    bool runKnee; float nextRunKnee;
     [Tooltip("Lataus-grunt (soi vedon alussa) ja huuto/puhallus (soi heilautuksessa). Tyhjä = tavallinen hyökkäysääni.")]
     public AudioClip[] punch3WindupSounds, punch3SwingSounds;
     [Range(0f, 1f)] public float punch3Volume = 1f;
@@ -106,6 +111,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
     [Header("Alakoukku (Rekkamies, kombon kirjain U): lennättää osuneen ruudun yläreunaan, kevyet (lightweight) yli ruudun")]
     public Sprite[] uppercutSprites;
     public int uppercutImpactFrame = 3;
+    [Tooltip("Kuvakohtaiset kestot (koko sarja): veto ja palautus näytetään näiden suhteessa, skaalattuna veto- ja palautusaikaan (Horhe: nopea alku). Tyhjä = tasainen jako.")]
+    public float[] uppercutTimes;
     public int uppercutDamage = 22;
     [Tooltip("Todennäköisyys, että tavallisen iskun tilalle tulee alakoukku (kombojen ulkopuolella).")]
     [Range(0f, 1f)] public float uppercutChance = 0f;
@@ -119,6 +126,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
     public int uppercutChargedDamage = 26;
     [Tooltip("Ladatun alakoukun lennätys: vaakanopeus (28 = noin ruudun toiselle puolelle) ja nousu.")]
     public float uppercutChargeKnockX = 28f, uppercutChargeKnockUp = 13f;
+    bool TimedUppercut => usingUppercut && !usingAlt && !ChargedUppercut && uppercutTimes != null && uppercutSprites != null && uppercutTimes.Length == uppercutSprites.Length && uppercutImpactFrame >= 1;
     bool ChargedUppercut => usingUppercut && uppercutCharged && comboSeq == null && !usingAlt;
 
     [Header("Kombot")]
@@ -199,6 +207,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
     [Header("Puhuen kävely (huuto, esim. \"tämä on ryöstö\")")]
     [Tooltip("Kävely suu liikkuen: samassa vaiheessa kuin walkSprites, käytetään huudon ajan.")]
     public Sprite[] walkTalkSprites;
+    [Tooltip("Paikallaan puhuminen (suu liikkuu): näytetään lepokuvien sijaan repliikin ajan (Horhe).")]
+    public Sprite[] idleTalkSprites;
     [Tooltip("Ilman huutoääniä: kauanko puhekävely kestää kerrallaan (s).")]
     public float talkDuration = 1.6f;
     float talkUntil;
@@ -302,6 +312,14 @@ public class Enemy : MonoBehaviour, IBottleHolder
     public float strikeStep = 0f;
     [Tooltip("Alakoukun liuku eteen (yksikköä/s) latauksen loppuosan aikana; 0 = käytetään strikeStep-arvoa. Pysähtyy kohteen eteen.")]
     public float uppercutStep = 0f;
+    /// Polvipotkun liuku eteen (Horhe): pysähtyy, kun pelaaja on jo polven ulottuvilla.
+    void Punch3Glide(float dt)
+    {
+        Transform tt = enemyTarget != null ? enemyTarget.transform : player != null ? player.transform : null;
+        if (tt != null && Mathf.Abs(tt.position.x - transform.position.x) < 0.75f) return;
+        Move(new Vector2((facingRight ? 1f : -1f) * (runKnee ? 8.5f : punch3Glide) * dt, 0f));   // juoksupolvi liukuu juoksuvauhdilla
+    }
+
     void StrikeStep(float dt)
     {
         float step = usingUppercut && !usingAlt && uppercutStep > 0f ? uppercutStep : strikeStep;   // alakoukulla oma liuku eteen (Tankki-Tony)
@@ -480,6 +498,10 @@ public class Enemy : MonoBehaviour, IBottleHolder
     [Header("Heitto (vapaaehtoinen): tarttuu, nostaa pään yli ja heittää taakse")]
     [Tooltip("8 kuvaa: 0 kurotus, 1 ote, 2–4 nosto, 5–6 heitto, 7 asento heiton jälkeen (katsoo heittosuuntaan).")]
     public Sprite[] grabSprites;
+    [Tooltip("Ajastettu heittosarja (Horhe): kuvakohtaiset kestot. Tarttuminen kuvan grabCatchFrame alussa, irrotus kuvan grabReleaseFrame alussa; "
+           + "hero pidetään rinnalla, kääntö ja matala viskaus selän taakse, hero liukuu lattiaa pitkin. Tyhjä = tavallinen 8 kuvan heitto.")]
+    public float[] grabTimes;
+    public int grabCatchFrame = 5, grabReleaseFrame = 16, grabTurnFrame = 10;
     [Header("Ote ja turpaanveto (Horhe): kurotus, rinnuksista kiinni, iskuja takakädellä, viimeinen kaataa")]
     [Tooltip("0 kurotus, 1 avoin käsi, 2 ote, 3 pito, 4 käsi taakse, 5 isku, 6 isku perillä")]
     public Sprite[] clinchSprites;
@@ -516,6 +538,12 @@ public class Enemy : MonoBehaviour, IBottleHolder
     public float barThrowMinRange = 3.2f, barThrowMaxRange = 11f, barThrowCooldown = 4f;
     public int barDamage = 16;
     static readonly float[] BarThrowTimes = { 0.06f, 0.09f, 0.13f, 0.05f, 0.2f, 0.1f, 0.12f };   // nopea: harkko lähtee n. 0,33 s
+    [Tooltip("Heittokuvien kestot (s), yksi per kuva. Tyhjä = vanha 7 kuvan ajoitus.")]
+    public float[] barThrowTimes;
+    [Tooltip("Kuva, jonka alussa harkko lähtee kädestä (vanhassa 7 kuvan sarjassa 4).")]
+    public int barReleaseFrame = 4;
+    [Tooltip("Harkon lähtöpiste: x eteenpäin ja korkeus (yksikköä) hahmon jalkojen kohdasta.")]
+    public Vector2 barSpawnOffset = new Vector2(1.1f, 2.7f);
     float nextBarThrow;
 
     [Header("Rengas (Romuukko)")]
@@ -660,6 +688,9 @@ public class Enemy : MonoBehaviour, IBottleHolder
     [Header("Potkukombo (Horhe): pyörähdyspotku ja perään takapotku")]
     [Tooltip("22 kuvaa: 0–2 lataus, 3 ensimmäinen potku osuu, 4–13 pyörähdys, 14 toinen potku osuu, 15–21 palautus.")]
     public Sprite[] kickComboSprites;
+    [Tooltip("Toinen potkukombo samalla rakenteella (22 kuvaa, osumat kuvissa 3 ja 14): kombo arvotaan näistä kahdesta (Horhe: pyörähdyspotku / videon sivupotku+takapotku).")]
+    public Sprite[] kickCombo2Sprites;
+    Sprite[] kickSet;
     [Range(0f, 1f)] public float kickComboChance = 0.35f;
     public int kickDamage1 = 14, kickDamage2 = 20;
     public float kickReach = 3.9f, kickStartRange = 3.6f;
@@ -728,7 +759,9 @@ public class Enemy : MonoBehaviour, IBottleHolder
     }
 
     bool HasKickCombo => kickComboSprites != null && kickComboSprites.Length >= 22;
-    int KickFrame() => ThrowPose.Index(KickTimes, stateTime);
+    [Tooltip("Potkukombon nopeuskerroin (Horhe 1,8 = lähes puolet nopeampi, käyttäjä 10.12.).")]
+    public float kickComboSpeed = 1f;
+    int KickFrame() => ThrowPose.Index(KickTimes, stateTime * Mathf.Max(0.1f, kickComboSpeed));
     [Tooltip("Kuinka usein hyökkäys on heitto (0–1).")]
     [Range(0f, 1f)] public float grabChance = 0.3f;
     [Tooltip("Heittoyrityksen todennäköisyys, kun hero torjuu (suojaa) Tonya kohti; 0 = ei erikseen.")]
@@ -1106,6 +1139,9 @@ public class Enemy : MonoBehaviour, IBottleHolder
     public static float ChainMaxHeight = 99f;   // kombossa vihu ei nouse tämän korkeammalle (Ruby: matalalla, tuplanyrkissä vähän ylemmäs)
     public bool IsAirborneNow => state == State.Airborne || height > 0.15f;
     public bool IsDownNow => state == State.Down;   // makaa maassa (ei vielä nousemassa)
+    /// Pystyssä jaloillaan (ei lennä, makaa, nouse eikä ole kannettavana): pään kohta on kuvan yläosassa (HeadHat).
+    public bool IsGettingUpNow => state == State.GetUp;
+    public bool IsUprightNow => state != State.Airborne && state != State.Down && state != State.GetUp && state != State.Held && state != State.Dead && state != State.Yanked && height <= 0.15f;
     public bool StateAirborne => state == State.Airborne;   // taikurin hattu seuraa kaatumista (MagicianHat)
     public bool StateGetUp => state == State.GetUp;
     public float StateTimeNow => stateTime;
@@ -1449,7 +1485,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
             ownTauntTimer = true; tauntPause = new Vector2(3.5f, 7f); oneSpeakerPerKind = false; tauntNoRepeat = true;   // puhuu usein, vaikka muita puhujia olisi paikalla
             if (altVariants != null) foreach (var v in altVariants) if (v != null && v.hitAllAround) v.weight = Mathf.Max(v.weight, 2.5f);   // pyörähdyspotku useammin (45 % potkuista)
         }
-        if (displayName == "Prätkäjätkä" || displayName == "Rekkamies") throwArtMirrored = true;
+        if (displayName == "Prätkäjätkä") throwArtMirrored = true;
+        if (displayName == "Rekkamies") throwArtMirrored = false;   // 10.12.: heitto- ja pöytäkuvat katsovat samaan suuntaan kuin taisteluasento: peilaus sai hänet heittämään selän taakse lentosuuntaan nähden
         if (displayName == "Rekkamies") { throwForward = true; throwFlip = false; throwTurnsAround = false; }   // heittokuvat työntävät eteen (peilattu kuva katsoo heitettävää): vihu lentää samaan suuntaan kuin heitto, ei selän taakse
         if (displayName == "Warden") { throwSpeed = Mathf.Max(throwSpeed, 18f); throwUp = Mathf.Max(throwUp, 7f); }   // Wardenin heitto lennättää kauas (oli oletus 5,5: hero tuskin liikahti)
         if (displayName == "Rekkamies") throwArtScale = 1.35f;   // pöydän nosto- ja heittokuvat on piirretty n. 30 % pienemmiksi kuin taisteluasento: ei kutistu heittäessä (säädettävissä pelin aikana)   // noston ja heiton kuvat katsoivat väärään suuntaan: peilataan (lentosuunta pysyy katsomissuuntana)
@@ -1518,13 +1555,40 @@ public class Enemy : MonoBehaviour, IBottleHolder
             attackCooldown = Mathf.Min(attackCooldown, 0.9f);
             blockChance = Mathf.Max(blockChance, 0.4f); maxBlocksInRow = Mathf.Max(maxBlocksInRow, 2); guardWhenHurt = true;   // torjuu, myös kesken kombon
             barThrowChance = Mathf.Max(barThrowChance, 0.6f);
-            punch2Uppercut = true; punch2Damage = Mathf.Max(punch2Damage, 16); punch2Chance = Mathf.Max(punch2Chance, 0.45f);
-            hammerArt = true; punch3Unblockable = true; punch3WindupTime = Mathf.Max(punch3WindupTime, 0.75f);
+            punch2Uppercut = !(punch2Sprites != null && punch2Sprites.Length > 0 && punch2Sprites[0] != null && punch2Sprites[0].name.StartsWith("horhe_suora"));   // vanha takakoukku lennätti; uusi takasuora (10.12.) on tavallinen isku
+            punch2Damage = Mathf.Max(punch2Damage, 16); punch2Chance = Mathf.Max(punch2Chance, 0.45f);
+            bool knee = punch3Sprites != null && punch3Sprites.Length > 0 && punch3Sprites[0] != null && punch3Sprites[0].name.StartsWith("horhe_polvi");
+            if (knee)
+            {   // polvipotku (10.12.): nopea, liukuu eteen, ei kaada
+                hammerArt = false; punch3Unblockable = false; punch3Knockdown = false; punch3IsPunch = false;
+                punch3WindupTime = 0.28f; punch3RecoverTime = 0.34f; punch3Damage = 14; punch3Reach = 1.7f; punch3Glide = 3.2f;
+                punch3Chance = Mathf.Max(punch3Chance, 0.35f);
+            }
+            else { hammerArt = true; punch3Unblockable = true; punch3WindupTime = Mathf.Max(punch3WindupTime, 0.75f); }
+            if (uppercutTimes != null && uppercutTimes.Length > 0 && Has(uppercutSprites))
+            {   // alakoukku (10.12.): lennättää heron kattoon kuten vanha takakoukku; nopea alku
+                uppercutChance = Mathf.Max(uppercutChance, 0.3f); uppercutWindupTime = 0.6f; uppercutRecoverTime = 0.73f;
+                uppercutDamage = Mathf.Max(uppercutDamage, 22); uppercutReach = 2.0f; uppercutHeroUp = 24f;
+            }
+            // kombot (käyttäjä 10.12.): J suora, S takasuora, K polvipotku, U alakoukku, L potkukombo, H heitto
+            if (Has(uppercutSprites) && punch3Sprites != null && punch3Sprites.Length >= 12)
+            {
+                combos = new[] { "JSK", "JSL", "JKU", "JSKH" };
+                kickComboSpeed = 1.8f; runKneeTackle = true;
+                comboChance = 0.65f; comboWindupScale = 0.6f; comboGap = 0.06f;
+                uppercutChance = 0.12f; punch3Chance = 0.12f;   // yksittäisinä harvemmin: tulevat pääosin kombojen kautta
+            }
+            if (grabTimes != null && grabTimes.Length > 0 && Has(grabSprites))
+            {   // heitto (10.12.): ote rinnuksista, kääntö ja matala viskaus taakse, hero liukuu lattiaa pitkin
+                grabsHero = true; grabChance = 0.12f; grabVsBlockChance = 0.75f;   // suojaavaa heroa heitetään (käyttäjä 10.12.)
+                grabRange = 1.25f; slideThrow = true; throwSpeed = 13f; throwUp = 2.2f; throwDamage = Mathf.Max(throwDamage, 20);
+            }
             // läpsykombo liukuu reilusti eteen (10 läpsyä ≈ 5 yksikköä)
             slapGlide = true; slapStep = Mathf.Max(slapStep, 0.5f); slapReach = Mathf.Max(slapReach, 2.9f);
             // vaarallisempi läpsykombo: nopeammat ja kovemmat läpsyt, 12 kpl, viimeinen kaataa lujaa; suoja murtuu viidennestä torjutusta läpsystä
-            slapCount = Mathf.Max(slapCount, 12); slapDamage = Mathf.Max(slapDamage, 5); slapFinalDamage = Mathf.Max(slapFinalDamage, 18);
-            slapTime = Mathf.Min(slapTime, 0.16f); slapWindup = Mathf.Min(slapWindup, 0.85f); slapGuardBreak = 5;
+            slapCount = slapSprites != null && slapSprites.Length >= 24 ? 10 : Mathf.Max(slapCount, 12); slapDamage = Mathf.Max(slapDamage, 5); slapFinalDamage = Mathf.Max(slapFinalDamage, 18);
+            slapTime = Mathf.Min(slapTime, 0.16f); slapWindup = Mathf.Min(slapWindup, slapSprites != null && slapSprites.Length >= 24 ? 0.5f : 0.85f);   // uusi läpsysarja: lataus 0,5 s (käyttäjä 10.12.)
+            slapGuardBreak = 5;
             // tuplanyrkkivasaran ääni myös läpsykombon lataukseen
             var hv = Resources.Load<AudioClip>("Sfx/horhe/horhe_vasara");
             if (hv != null) { slapWindupSounds = new[] { hv }; punch3WindupSounds = new[] { hv }; }
@@ -1532,7 +1596,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
             helpShout = Resources.Load<AudioClip>("Sfx/horhe/horhe_avunhuuto");
             // juoksu (horhe_juoksu, 14 kuvaa = kaksi askelta): selvästi kävelyä nopeampi, askel noin 2 yksikköä
             if (hv != null) kickComboSounds = new[] { hv };   // potkuihin sama ääni kuin tuplanyrkkivasaraan
-            if (runSprites != null && runSprites.Length >= 8) { runSpeedMultiplier = Mathf.Max(runSpeedMultiplier, 2.1f); runFrameTime = 0.055f; }
+            if (runSprites != null && runSprites.Length >= 8) { runSpeedMultiplier = Mathf.Max(runSpeedMultiplier, 2.1f); runFrameTime = runSprites.Length >= 18 ? 0.045f : 0.055f; }   // uusi juoksu (19 kuvaa = yksi sykli videosta, 10.12.2026)
         }
         if (displayName == "Tanya")   // äänet Resources/Sfx/Tanya: kipu, iskut, erikoisliikkeiden huuto (heitto, tuplapotku, käsinseisontapotku), puhe, taisteluhuuto ja voitto; sama kaikissa sceneissä
         {
@@ -1804,7 +1868,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
         if (shadow != null && shadow.sprite == null) shadow.sprite = PlayerController.CreateShadowSprite();
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
-        if (displayName == "Horhe") audioSource.volume = 0.55f;   // Horhen äänet olivat liian kovia (noin -5 dB)
+        // Horhen äänet on tasattu tiedostoihin samalle tasolle kuin muiden puheet (Tools/AudioLevels/level_hits.py): ei enää erillistä vaimennusta (oli 0,55)
         audioSource.playOnAwake = false;
         audioSource.spatialBlend = 0f;
         cooldown = Random.Range(0.5f, 1.2f);
@@ -1963,7 +2027,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
                 if (!awake && wakeOnFightRadius > 0f && FightNearby()) awake = true;
                 if (!awake && guardOf != null && guardOf.awake) awake = true;   // saattue herää yhdessä
                 if (!awake && guards != null && System.Array.Exists(guards, g => g != null && g.awake)) awake = true;   // tappelu syntyi lähellä: mukaan
-                if (awake && stateTime > 0.3f) Enter(State.Chase);
+                if (HelpShouting && player != null) facingRight = player.transform.position.x > transform.position.x;   // avunhuuto: seisoo heroa kohti
+                if (awake && stateTime > 0.3f && !HelpShouting) Enter(State.Chase);
                 break;
 
             case State.Chase:
@@ -1973,7 +2038,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
                 break;
 
             case State.Windup:
-                if (stateTime > CurrentWindup * 0.4f) StrikeStep(dt);
+                if (usingPunch3 && !usingAlt && punch3Glide > 0f) Punch3Glide(dt);
+                else if (stateTime > CurrentWindup * 0.4f) StrikeStep(dt);
                 if (stateTime >= CurrentWindup)
                 {
                     punchLanded = false;
@@ -1989,7 +2055,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
             case State.Punch:
             {
                 bool lunging = usingAlt && altLungeSpeed > 0f;
-                if (!lunging && stateTime < 0.12f) StrikeStep(dt);
+                if (usingPunch3 && !usingAlt && punch3Glide > 0f) Punch3Glide(dt);
+                else if (!lunging && stateTime < 0.12f) StrikeStep(dt);
                 // pusku: syöksy eteen, kunnes osuu tai aika loppuu
                 if (lunging && !punchLanded && (stateTime < altLungeTime || ChargeContinues()))
                 {
@@ -2008,7 +2075,15 @@ public class Enemy : MonoBehaviour, IBottleHolder
                 // kombo: seuraava isku heti perään
                 if (ComboContinues && stateTime >= (comboRecoverFraction > 0f ? CurrentRecover * comboRecoverFraction : comboGap))
                 {
-                    if (ComboTargetOk()) { comboPos++; SetAttack(comboSeq[comboPos]); ComboLog($"isku {comboPos + 1}/{comboSeq.Length}: {comboSeq[comboPos]}"); Enter(State.Windup); break; }
+                    if (ComboTargetOk())
+                    {
+                        comboPos++;
+                        char cc = comboSeq[comboPos];
+                        // kombon päätteet (Horhe): L = potkukombo (päättyy takapotkuun), H = heitto
+                        if (cc == 'L' && HasKickCombo) { ComboLog("päätteenä potkukombo"); comboSeq = null; Enter(State.KickCombo); break; }
+                        if (cc == 'H' && Has(grabSprites) && enemyTarget == null) { ComboLog("päätteenä heitto"); comboSeq = null; thrown = false; grabIntent = false; Enter(State.GrabReach); break; }
+                        SetAttack(cc); ComboLog($"isku {comboPos + 1}/{comboSeq.Length}: {cc}"); Enter(State.Windup); break;
+                    }
                     ComboLog(ComboBreakReason());
                     comboSeq = null;
                 }
@@ -2381,7 +2456,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
             case State.BarThrow:
             {
                 int f = BarFrame();
-                if (!barReleased && f >= (usingTireThrow ? tireReleaseFrame : 4))
+                if (!barReleased && f >= (usingTireThrow ? tireReleaseFrame : barReleaseFrame))
                 {
                     barReleased = true;
                     float d = facingRight ? 1f : -1f;
@@ -2395,30 +2470,51 @@ public class Enemy : MonoBehaviour, IBottleHolder
                     else
                     {
                         if (HasSlaps || HasKickCombo) { rushAfterBar = true; rushUntil = Time.time + 4f; }
-                        GoldBar.Spawn(barSprite, transform.position + new Vector3(d * 1.1f, -0.02f, 0f), 2.7f, d, this, barDamage);
+                        GoldBar.Spawn(barSprite, transform.position + new Vector3(d * barSpawnOffset.x, -0.02f, 0f), barSpawnOffset.y, d, this, barDamage);
                         PlayClipFrom(punch3SwingSounds, punch3Volume);
                     }
                 }
-                if (f < 0) { cooldown = attackCooldown; Enter(State.Recover); }
+                if (f < 0) { cooldown = attackCooldown; Enter(!usingTireThrow && barThrowTimes != null && barThrowTimes.Length > 0 ? State.Idle : State.Recover); }   // uusi heittosarja palaa itse valmiusasentoon: ei palautusiskukuvia perään
                 break;
             }
 
             case State.GrabReach:
-                if (stateTime >= grabReachTime)
+                if (stateTime >= (TimedGrab ? ThrowPose.Start(grabTimes, grabCatchFrame) : grabReachTime))
                 {
                     grabIntent = false;
                     if (CanGrabPlayer() && player.BeginGrab(transform.position.x)) { Enter(State.GrabLift); holdsPlayerGrab = true; }
+                    else if (TimedGrab) { cooldown = attackCooldown; Enter(State.Idle); }   // ohi: ajastettu sarja palaa suoraan valmiusasentoon
                     else Enter(State.Recover);           // ohi
                 }
                 break;
 
             case State.GrabLift:
                 if (grabbedEnemy != null) { HoldEnemy(LiftEase * 3f); if (stateTime >= grabLiftTime) Enter(CanCarryWalk() ? State.CarryWalk : State.GrabThrow); break; }
+                if (TimedGrab)
+                {
+                    HoldPlayerTimed(ThrowPose.Start(grabTimes, grabCatchFrame) + stateTime);
+                    if (stateTime >= ThrowPose.Start(grabTimes, grabReleaseFrame) - ThrowPose.Start(grabTimes, grabCatchFrame)) Enter(State.GrabThrow);
+                    break;
+                }
                 HoldPlayer(LiftEase * 3f);        // avainasennot 0..3 (kuvat 1..4), nosto pehmeästi kiihtyen ja hidastuen
                 if (stateTime >= grabLiftTime) Enter(State.GrabThrow);
                 break;
 
             case State.GrabThrow:
+                if (TimedGrab && grabbedEnemy == null)
+                {
+                    if (!thrown)
+                    {   // matala viskaus selän taakse: hero lentää matalalla ja liukuu lattiaa pitkin
+                        thrown = true;
+                        if (holdsPlayerGrab && player != null) { player.Throw((facingRight ? -1f : 1f) * throwSpeed, throwUp, throwDamage, true, 2.2f); holdsPlayerGrab = false; }
+                        if (CameraFollow.Instance != null) CameraFollow.Shake(0.15f, 0.2f);
+                    }
+                    if (stateTime >= ThrowPose.Total(grabTimes) - ThrowPose.Start(grabTimes, grabReleaseFrame))
+                    {
+                        cooldown = attackCooldown * Random.Range(0.9f, 1.3f); grabIntent = false; Enter(State.Idle);
+                    }
+                    break;
+                }
                 if (stateTime < ThrowSwing) { float k = stateTime / ThrowSwing; if (grabbedEnemy != null) HoldEnemy(3f + k * k); else HoldPlayer(3f + k * k); }   // heilautus kiihtyy loppua kohti
                 else if (!thrown)
                 {
@@ -2672,7 +2768,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
     }
 
     bool HasBarThrow => barThrowSprites != null && barThrowSprites.Length >= 7 && barSprite != null;
-    int BarFrame() => ThrowPose.Index(usingTireThrow ? tireThrowTimes : BarThrowTimes, stateTime);
+    int BarFrame() => ThrowPose.Index(usingTireThrow ? tireThrowTimes : (barThrowTimes != null && barThrowTimes.Length > 0 ? barThrowTimes : BarThrowTimes), stateTime);
 
     bool HasSlaps => slapSprites != null && slapSprites.Length >= 8;
     int slapsDone, slapsBlocked;
@@ -2723,14 +2819,18 @@ public class Enemy : MonoBehaviour, IBottleHolder
     /// Potkukombo: lataus, pyörähdyspotku (osuma), pyörähdys, takapotku (kaataa). Torjuttavissa.
     void UpdateKickCombo()
     {
-        if (!kickSoundPlayed && stateTime >= 0.12f)
+        if (!kickSoundPlayed && stateTime * Mathf.Max(0.1f, kickComboSpeed) >= 0.12f)
         {
             // ääni kahdella iskulla (n. 0,1 s ja 1,0 s alusta): ajoitettu potkuihin
             kickSoundPlayed = true;
             PlayClipFrom(kickComboSounds != null && kickComboSounds.Length > 0 ? kickComboSounds : punch3WindupSounds, punch3Volume);
         }
         int f = KickFrame();
-        if (f < 0) { cooldown = attackCooldown * Random.Range(1.0f, 1.4f); Enter(State.Recover); return; }
+        if (f < 0)
+        {
+            kickBurst = false;
+            cooldown = attackCooldown * Random.Range(1.0f, 1.4f); Enter(State.Recover); return;
+        }
         int hitIdx = kicksDone == 0 ? KickHit1 : kicksDone == 1 ? KickHit2 : 99;
         if (f >= hitIdx)
         {
@@ -2738,16 +2838,20 @@ public class Enemy : MonoBehaviour, IBottleHolder
             if (player != null && KickInReach())
             {
                 if (kicksDone == 1) player.TakeHit(kickDamage1, transform.position.x, this, true);
-                else player.TakeKnockdown(kickDamage2, transform.position.x, 7f, 4f, this);
+                else if (kickBurst) player.TakeKickLaunch(Mathf.Min(kickDamage2, 12), transform.position.x, 16f, 5f, this, true, 3f);   // purkaus: ei torjuntaa eikä väistöä, lentää kauas ja liukuu
+                else player.TakeKickLaunch(kickDamage2, transform.position.x, 7f, 4f, this, false);
                 if (CameraFollow.Instance != null) CameraFollow.Shake(0.12f, 0.14f);
             }
         }
     }
 
+    bool kickBurst;   // potkukombo purkauksena (Horhe)
+
     bool KickInReach()
     {
         Vector3 p = player.transform.position, me = transform.position;
         float dx = (p.x - me.x) * (facingRight ? 1f : -1f);
+        if (kickBurst) return dx > -0.4f && dx <= kickReach + 0.8f && Mathf.Abs(p.y - me.y) <= depthTolerance * 1.6f && player.AirHeight <= 2.5f;   // purkaus: väistö ei auta
         return dx > -0.2f && dx <= kickReach && Mathf.Abs(p.y - me.y) <= depthTolerance && player.AirHeight <= 1.4f;
     }
 
@@ -2759,7 +2863,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
         if (heroDownLaugh == null || audioSource == null || Time.time < nextShout) return;
         nextShout = Time.time + 2.5f;
         if (displayName == "Luurankosoturi" && !SkeletonMaySpeak(heroDownLaugh.length)) return;
-        audioSource.PlayOneShotLeveled(heroDownLaugh, winVolume);
+        Voice(heroDownLaugh, winVolume, 1, true);
     }
 
     void BossVoices()
@@ -2772,22 +2876,34 @@ public class Enemy : MonoBehaviour, IBottleHolder
                 && Mathf.Abs(player.transform.position.x - transform.position.x) < 12f && audioSource != null)
             {
                 nextHeroLaugh = Time.time + 6f;
-                if (displayName != "Luurankosoturi" || SkeletonMaySpeak(heroDownLaugh.length)) audioSource.PlayOneShotLeveled(heroDownLaugh, winVolume);
+                if (displayName != "Luurankosoturi" || SkeletonMaySpeak(heroDownLaugh.length)) Voice(heroDownLaugh, winVolume, 1, true);
             }
             heroWasFloored = floored;
         }
-        if (helpShout != null && !helpCalled && health > 0 && health <= maxHealth / 3)
+        // avunhuuto (käyttäjä 10.12.): Horhe pysähtyy, puhuu (puhuva lepo), on vahingoittumaton puheen ajan,
+        // ja portsarit ilmestyvät vasta puheen jälkeen. Odottaa, kunnes Horhe on jaloillaan eikä kesken liikkeen.
+        if (helpShout != null && !helpCalled && health > 0 && health <= maxHealth / 3
+            && (state == State.Idle || state == State.Chase || state == State.Recover || state == State.Block || state == State.Hurt))
         {
             helpCalled = true;
-            if (audioSource != null) audioSource.PlayOneShotLeveled(helpShout, 1f);
-            CallBouncers();
+            comboSeq = null; moving = false; attackRolled = false; rushAfterBar = false;
+            facingRight = player.transform.position.x > transform.position.x;
+            Enter(State.Idle);
+            Voice(helpShout, 1f, 3, true);   // avunhuuto keskeyttää muut omat äänet; muut vihut vaikenevat sen ajaksi
+            helpShoutUntil = Time.time + helpShout.length + 0.1f;
+            bouncersPending = true;
         }
+        if (bouncersPending && Time.time >= helpShoutUntil) { bouncersPending = false; CallBouncers(); }
         if (isBoss && !coopHelpCalled && displayName != "Horhe" && Players.Count > 1 && health > 0 && health <= maxHealth * 0.2f)
         {
             coopHelpCalled = true;
             CallCoopHelpers();
         }
     }
+
+    float helpShoutUntil; bool bouncersPending;
+    /// Avunhuudon ajan Horhe seisoo, puhuu eikä ota vahinkoa.
+    public bool HelpShouting => Time.time < helpShoutUntil;
 
     /// Kaksi portsaria tulee ruudun reunoilta Horhen avuksi (kopio kentän portsarista, käy vain heron kimppuun).
     void CallBouncers()
@@ -2824,12 +2940,30 @@ public class Enemy : MonoBehaviour, IBottleHolder
 
     int SlapFrame()
     {
+        if (slapSprites.Length >= 24) return SlapLoopFrame();
         if (stateTime < slapWindup) return 0;   // takakäsi taakse: varoitus
         float t = stateTime - slapWindup;
         int k = Mathf.Min(Mathf.FloorToInt(t / slapTime), slapCount - 1);
         float ph = Mathf.Clamp01(t / slapTime - k);
         int b = k % 2 == 0 ? 0 : 4;                 // vuorotellen takakäsi ja etukäsi
         return b + (ph < 0.35f ? 1 : ph < 0.6f ? 2 : 3);
+    }
+
+    /// Horhen uusi läpsysarja (24 kuvaa, 10.12.2026): lataus kuvat 0–5, sitten läpsyparit toistuvat:
+    /// etukäsi kuvat 2–11 (osuu 6), takakäsi 12–19 (osuu 16); viimeisen läpsyn jälkeen palautus 20–23.
+    /// Osumakuva näkyy läpsyn vaiheessa 0,35–0,5, jolloin UpdateSlaps tekee osuman.
+    int SlapLoopFrame()
+    {
+        if (stateTime < slapWindup) return Mathf.Min(5, Mathf.FloorToInt(stateTime / 0.06f));
+        float t = stateTime - slapWindup;
+        int k = Mathf.FloorToInt(t / slapTime);
+        if (k >= slapCount) return Mathf.Min(23, 20 + Mathf.FloorToInt((t - slapCount * slapTime) / 0.1f));
+        float ph = Mathf.Clamp01(t / slapTime - k);
+        bool lead = k % 2 == 0;
+        int a = lead ? 2 : 12, hit = lead ? 6 : 16, b = lead ? 11 : 19;
+        if (ph < 0.35f) return a + Mathf.Min(hit - a - 1, Mathf.FloorToInt(ph / 0.35f * (hit - a)));
+        if (ph < 0.5f) return hit;
+        return Mathf.Min(b, hit + 1 + Mathf.FloorToInt((ph - 0.5f) / 0.5f * (b - hit)));
     }
 
     bool CanClinch()
@@ -2849,6 +2983,21 @@ public class Enemy : MonoBehaviour, IBottleHolder
     }
 
     /// Pidä pelaajaa käsissä. k = 0 ote, 1 nosto, 2–3 pään yllä, 4 heilautus taakse.
+    bool TimedGrab => grabTimes != null && grabTimes.Length > 0 && grabSprites != null && grabSprites.Length >= grabTimes.Length;
+
+    /// Ajastetun heiton pito (Horhe): e = aika sarjan alusta. Veto rintaan, kääntö (hero siirtyy selän puolelle), matala heilautus.
+    void HoldPlayerTimed(float e)
+    {
+        float tc = ThrowPose.Start(grabTimes, grabCatchFrame), tt = ThrowPose.Start(grabTimes, grabTurnFrame), tr = ThrowPose.Start(grabTimes, grabReleaseFrame);
+        float tTurnEnd = ThrowPose.Start(grabTimes, grabTurnFrame + 1);
+        float x, h;
+        if (e < tt) { float u = Mathf.InverseLerp(tc, tt, e); u = u * u * (3f - 2f * u); x = Mathf.Lerp(0.95f, 0.55f, u); h = 0.1f * u; }              // veto rintaan
+        else if (e < tTurnEnd) { float u = Mathf.InverseLerp(tt, tTurnEnd, e); x = Mathf.Lerp(0.55f, -0.55f, u); h = 0.1f + 0.2f * u; }              // kääntö
+        else { float u = Mathf.InverseLerp(tTurnEnd, tr, e); u *= u; x = Mathf.Lerp(-0.55f, -1.25f, u); h = Mathf.Lerp(0.3f, 0.45f, u); }          // heilautus kiihtyy
+        float dir = facingRight ? 1f : -1f; Vector3 me = transform.position;
+        player.SetHeld(new Vector3(me.x + dir * x, me.y - 0.05f, 0f), h, 0f, e < tt ? 0 : 1);
+    }
+
     void HoldPlayer(float k)
     {
         // avainasennot: (x eteenpäin, korkeus, kierto) Koviksen katsesuunnan mukaan
@@ -3135,13 +3284,13 @@ public class Enemy : MonoBehaviour, IBottleHolder
         if (brain is TomBrain tomBrain && (s == State.Hurt || s == State.Airborne || s == State.Down || s == State.GetUp || s == State.Dead || s == State.Held || s == State.Yanked)) tomBrain.Interrupt();
         if (s == State.Clinch) { clinchHolding = false; clinchHitsDone = 0; }
         if (s == State.SlideTackle) { slidePhase = 0; slideT = 0f; slideHit = false; nextSlide = Time.time + slideCooldown; rushAfterBar = false; }
-        if (s == State.KickCombo) { kicksDone = 0; kickSoundPlayed = false; rushAfterBar = false; }
+        if (s == State.KickCombo) { kickBurst = false; kicksDone = 0; kickSoundPlayed = false; rushAfterBar = false; kickSet = kickCombo2Sprites != null && kickCombo2Sprites.Length >= 22 && Random.value < 0.5f ? kickCombo2Sprites : kickComboSprites; }
         if (s == State.Slaps) rushAfterBar = false;
         if (s == State.BarThrow) { barReleased = false; nextBarThrow = Time.time + (usingTireThrow ? tireThrowCooldown : barThrowCooldown); }
         if (s == State.Airborne && state != State.Airborne) PickFallVariant();
-        if (s == State.Airborne && fallVoice != null && state != State.Airborne && audioSource != null && VoiceGate("fall")) audioSource.PlayOneShotLeveled(fallVoiceAlt != null && Random.value < 0.5f ? fallVoiceAlt : fallVoice, fallVoiceVolume, ShoutIsSpeech);
+        if (s == State.Airborne && fallVoice != null && state != State.Airborne && audioSource != null && VoiceGate("fall")) Voice(fallVoiceAlt != null && Random.value < 0.5f ? fallVoiceAlt : fallVoice, fallVoiceVolume, 0, ShoutIsSpeech);
         if (s == State.Dead && state != State.Dead && deathVoice != null && audioSource != null && VoiceGate("death")) { audioSource.pitch = 1f; audioSource.PlayOneShotLeveled(deathVoice, deathVoiceVolume, ShoutIsSpeech); }
-        if (s == State.GetUp && (getUpVoice != null || (getUpVoices != null && getUpVoices.Length > 0)) && audioSource != null && Random.value < getUpVoiceChance && Time.time >= nextGetUpVoice) { nextGetUpVoice = Time.time + getUpVoiceGap; audioSource.PlayOneShotLeveled(getUpVoices != null && getUpVoices.Length > 0 ? getUpVoices[Random.Range(0, getUpVoices.Length)] : getUpVoiceAlt != null && Random.value < 0.5f ? getUpVoiceAlt : getUpVoice, 1f); }
+        if (s == State.GetUp && (getUpVoice != null || (getUpVoices != null && getUpVoices.Length > 0)) && audioSource != null && Random.value < getUpVoiceChance && Time.time >= nextGetUpVoice) { nextGetUpVoice = Time.time + getUpVoiceGap; Voice(getUpVoices != null && getUpVoices.Length > 0 ? getUpVoices[Random.Range(0, getUpVoices.Length)] : getUpVoiceAlt != null && Random.value < 0.5f ? getUpVoiceAlt : getUpVoice, 1f, 0, false); }
         if (s == State.Slaps)
         {
             slapsDone = 0; slapsBlocked = 0;
@@ -3257,9 +3406,9 @@ public class Enemy : MonoBehaviour, IBottleHolder
         {
             var clip = tauntSounds[i];
             if (clip == null || !clip.name.ToLowerInvariant().Contains(part.ToLowerInvariant())) continue;
-            lastTaunt = i;
             audioSource.pitch = 1f;
-            audioSource.PlayOneShotLeveled(clip, tauntVolume, true);
+            if (!Voice(clip, tauntVolume, 2, true)) return false;
+            lastTaunt = i;
             talkUntil = Time.time + clip.length;
             NoteSpeech(this, clip.length);
             NextTaunt = Time.time + clip.length + Random.Range(tauntPause.x, tauntPause.y);
@@ -3281,6 +3430,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
     void SayTaunt()
     {
         if (quietUntilFight && !awake) return;
+        if (Time.time < bossLineUntil && bossLineBy != this && bossLineBy != null) return;   // pomon repliikki (esim. Horhen avunhuuto) kuuluu yksin
         if (tauntSounds == null || tauntSounds.Length == 0 || audioSource == null || Time.time < NextTaunt || !CanSpeakNow()) return;
         var pool = Damaged && damagedTauntSounds != null && damagedTauntSounds.Length > 0 ? damagedTauntSounds : tauntSounds;
         if (!awake && calmTauntSounds != null && calmTauntSounds.Length > 0)   // rauhassa mukana myös vain idleen tarkoitetut repliikit
@@ -3298,10 +3448,10 @@ public class Enemy : MonoBehaviour, IBottleHolder
         var clip = pool[i];
         if (clip == null) return;
         if (displayName == "Luurankosoturi" && !SkeletonMaySpeak(clip.length)) { NextTaunt = Time.time + Random.Range(1.5f, 4f); return; }   // toinen luuranko puhuu: odota vuoroa
+        audioSource.pitch = 1f;
+        if (!Voice(clip, tauntVolume, 2, true)) { NextTaunt = Time.time + 1.5f; return; }   // oma puhekanava varattu (Horhe): yritetään hetken päästä
         lastTaunt = i;
         if (SlideDiagnostics) Debug.Log("[Puhe] " + name + " (" + displayName + "): " + clip.name + " / " + pool.Length + " repliikkiä");
-        audioSource.pitch = 1f;
-        audioSource.PlayOneShotLeveled(clip, tauntVolume, true);
         talkUntil = Time.time + clip.length;
         NoteSpeech(this, clip.length);
         NextTaunt = Time.time + clip.length + Random.Range(tauntPause.x, tauntPause.y);
@@ -3310,6 +3460,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
     void Chase(float dt)
     {
         if (player == null) { moving = false; return; }
+        if (HelpShouting) { moving = false; Enter(State.Idle); return; }
         MaybeTaunt();
         if (UpdateEnemyTarget()) { ChaseEnemy(dt); return; }   // portsari tai kosto: toisen vihun kimppuun
         if ((guardOf != null || guards != null) && !ally && EscortStep(dt)) return;
@@ -3492,6 +3643,17 @@ public class Enemy : MonoBehaviour, IBottleHolder
 
         // rynnäkkö (taklaus): samalla syvyydellä matkan päässä -> syöksy pelaajaa kohti
         float adx = Mathf.Abs(me.x - p.x);
+        // juoksun päätteeksi liukuva polvi (taklaus): juoksusta suoraan polvi edellä heroa kohti
+        if (runKneeTackle && running && moving && cooldown <= 0.3f && Time.time >= nextRunKnee && !player.IsDown && Has(punch3Sprites)
+            && adx >= 1.5f && adx <= 3.3f && Mathf.Abs(me.y - p.y) <= depthTolerance && Random.value < 3f * Time.deltaTime)   // noin puolet juoksuista
+        {
+            nextRunKnee = Time.time + 3.5f; rushAfterBar = false;
+            moving = false; attackRolled = false; facingRight = p.x > me.x;
+            usingCap = usingCapCross = usingAlt = usingPunch2 = usingUppercut = usingDoubleKick = false; comboSeq = null;
+            SetAttack('K'); runKnee = true;
+            Enter(State.Windup);
+            return;
+        }
         // harkon heiton jälkeen juostaan lähelle ja aloitetaan läpsy- tai potkukombo
         if (rushAfterBar && (Time.time > rushUntil || player.IsDown)) rushAfterBar = false;
         if (rushAfterBar && cooldown <= 0.6f && adx <= kickStartRange && Mathf.Abs(me.y - p.y) <= depthTolerance)
@@ -3935,7 +4097,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
         facingRight = turningFromEdge ? target.x > me.x : t.x > me.x;
         bool inRange = Mathf.Abs(me.x - t.x) <= attackRange && Mathf.Abs(me.y - t.y) <= depthTolerance;
         // heittäjä (Kovis) voi napata liittolaisen (seilorin) ja heittää sen
-        if (inRange && cooldown <= 0f && !TargetDown(enemyTarget) && (enemyTarget.ally || grabsAnyone) && Has(grabSprites)
+        if (inRange && cooldown <= 0f && !TargetDown(enemyTarget) && (enemyTarget.ally || grabsAnyone) && Has(grabSprites) && !TimedGrab
             && (!grabsLightOnly || (!IsHeavyweight(enemyTarget) && !enemyTarget.bigBody))
             && Mathf.Abs(me.x - t.x) <= grabRange + 0.3f && enemyTarget.state != State.Held && enemyTarget.state != State.Airborne
             && enemyTarget.state != State.GrabLift && enemyTarget.state != State.GrabThrow   // ei kesken toisen heittoa
@@ -3972,6 +4134,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
     /// Toinen ja kolmas isku arvotaan, ellei vaihtoehtoista hyökkäystä valittu.
     void RollPunch23()
     {
+        runKnee = false;
         usingDoubleKick = false;
         comboSeq = null;
         usingUppercut = false;
@@ -3994,6 +4157,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
 
     void SetAttack(char c)
     {
+        runKnee = false;
         usingDoubleKick = c == 'D' && Has(doubleKickSprites);
         usingCap = c == 'C' && Has(capSprites); usingCapCross = c == 'X' && Has(capCrossSprites);
         forcedAlt = -1;
@@ -4161,6 +4325,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
             }
             return hit;
         }
+        if (!usingAlt && usingPunch3 && runKnee) return player.TakeKnockdown(Mathf.Max(punch3Damage, 16), me.x, 7f, 4.5f, this);   // juoksupolvi kaataa
         if (!usingAlt && usingPunch3) return player.TakeHit(punch3Damage, me.x, this, comboFollow);
         if (!usingAlt && usingPunch2 && punch2Uppercut)
         {
@@ -4211,6 +4376,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
         if (PieWar.Active && !PieWar.PieDamage) return false;   // piirakkasodassa vain piirakka osuu
         if (ally && !EnemyStrike) return false;   // heron liittolaiseen ei osu heron iskut, esineet eikä räjähdykset (vain vihujen iskut)
         if (waitingToAppear) return false;   // piilossa odottava pomo
+        if (HelpShouting) return false;   // avunhuudon ajan vahingoittumaton
         if (brain != null && brain.enabled && brain.InterceptHit(damage, attackerX, knockdown)) return false;   // Deacon väistää
         // nurkkapurkaus: sen aikana iskut uppoavat (puolet vahingosta) mutta eivät keskeytä
         if (isBoss && Time.time < breakoutUntil && state != State.Down && state != State.GetUp && state != State.Dead && state != State.Held && state != State.Ringed)
@@ -4532,6 +4698,14 @@ public class Enemy : MonoBehaviour, IBottleHolder
             brainBurst = !(brain is IPartialBrain pb) || pb.Active;   // osittainen aivo ei aina aloita liikettä (ei sopivaa): silloin tavallinen purkaus
             if (brainBurst) dur = 3.4f;
         }
+        if (!brainBurst && displayName == "Horhe" && HasKickCombo)
+        {   // Horhen purkaus: potkukombo (potku + kaatava takapotku), ei mitään perään (käyttäjä 10.12.)
+            usingCap = usingCapCross = usingAlt = usingPunch2 = usingPunch3 = usingUppercut = usingDoubleKick = false; comboSeq = null;
+            Enter(State.KickCombo);
+            dur = ThrowPose.Total(KickTimes) / Mathf.Max(0.1f, kickComboSpeed) + 0.4f;
+            kickBurst = true;
+            brainBurst = true;
+        }
         if (!brainBurst)
         {
             string seq = BurstSeq();
@@ -4834,7 +5008,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
     [System.NonSerialized] public Enemy thrownBy;       // heittäjä (Tom): heitetty vihu ei kaada häntä lentoreitillään
 
     /// Voiko pelaaja tarttua rinnuksista (pystyssä, ei kantamassa mitään eikä jo kiinni).
-    public bool CanBeGrabbed => !ally && !(brain is TomBrain tomBrain && tomBrain.Invulnerable) && ((brain is LokkiBrain lokF && lokF.finale && !lokF.Fleeing && state != State.Dead && state != State.Down && state != State.GetUp && state != State.Airborne && state != State.Held) || state == State.Idle || state == State.Block || state == State.Chase || state == State.Windup
+    public bool CanBeGrabbed => !ally && !HelpShouting && !(brain is TomBrain tomBrain && tomBrain.Invulnerable) && ((brain is LokkiBrain lokF && lokF.finale && !lokF.Fleeing && state != State.Dead && state != State.Down && state != State.GetUp && state != State.Airborne && state != State.Held) || state == State.Idle || state == State.Block || state == State.Chase || state == State.Windup
                                           || state == State.Punch || state == State.Recover || state == State.Hurt);
 
     /// Otteesta irti tavallisena kaatavana iskuna (Rubyn viimeinen lyönti): kaatuu taaksepäin kuin kaatavasta lyönnistä, ei heittolentoa eikä pyörimistä.
@@ -4968,6 +5142,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
         var c = clips[Random.Range(0, clips.Length)];
         if (c == null) return null;
         audioSource.pitch = 1f;   // ei sävelkorkeuden vaihtelua: pituus pysyy (veto ajoitetaan äänen mukaan)
+        if (VoiceLane && c.name.StartsWith("horhe_")) { Voice(c, volume, 1, false); return c; }   // Horhen vasarahuuto on ääntä: puhekanavaan (ei puheen päälle)
         audioSource.PlayOneShotLeveled(c, volume);
         return c;
     }
@@ -5026,7 +5201,35 @@ public class Enemy : MonoBehaviour, IBottleHolder
         lastSound = i;
         if (hurtSounds[i] == null) return;
         audioSource.pitch = Random.Range(0.95f, 1.05f);
-        audioSource.PlayOneShotLeveled(hurtSounds[i], hurtVolume);
+        Voice(hurtSounds[i], hurtVolume, 0, false);
+    }
+
+    // ---- Puhekanava (Horhe, 10.12.2026): puhe, nauru, avunhuuto, kipu-, kaatumis- ja nousuäänet soivat omasta lähteestä yksi kerrallaan ----
+    // Ennen kaikki soivat samasta (0,55:een vaimennetusta) lähteestä päällekkäin: puheesta ei saanut selvää, avunhuuto hukkui portsarien puheisiin.
+    // Tärkeys: 0 kipu/kaatuminen/nousu, 1 nauru, 2 repliikki, 3 avunhuuto. Tärkeämpi keskeyttää, yhtä tärkeä tai vähäisempi jää soittamatta.
+    AudioSource voiceSource; float voiceUntil; int voicePrio;
+    static float bossLineUntil; static Enemy bossLineBy;
+    bool VoiceLane => displayName == "Horhe";
+    bool Voice(AudioClip clip, float vol, int prio, bool speech)
+    {
+        if (clip == null || audioSource == null) return false;
+        if (!VoiceLane) { audioSource.PlayOneShotLeveled(clip, vol, speech); return true; }
+        if (voiceSource == null)
+        {
+            voiceSource = gameObject.AddComponent<AudioSource>();
+            voiceSource.playOnAwake = false; voiceSource.spatialBlend = 0f; voiceSource.volume = 1f;
+            voiceSource.outputAudioMixerGroup = audioSource.outputAudioMixerGroup;
+        }
+        if (Time.time < voiceUntil)
+        {
+            if (prio <= voicePrio) return false;
+            voiceSource.Stop();
+        }
+        voiceSource.pitch = prio == 0 ? audioSource.pitch : 1f;
+        voiceSource.PlayOneShotLeveled(clip, vol, speech || prio >= 1);
+        voiceUntil = Time.time + clip.length; voicePrio = prio;
+        if (prio >= 2) { bossLineUntil = voiceUntil + 0.3f; bossLineBy = this; NoteSpeech(this, clip.length); if (speech) talkUntil = Mathf.Max(talkUntil, voiceUntil); }
+        return true;
     }
 
     // ---------------- Liike ja maa ----------------
@@ -5229,7 +5432,11 @@ public class Enemy : MonoBehaviour, IBottleHolder
                     if (state == State.Belly) return attackArtScale * 1.05f;
                     if (usingAlt && (state == State.Windup || state == State.Punch || state == State.Recover)) return attackArtScale * 1.07f;   // taklaus 7 % isommaksi (kyyryssä näytti pienemmältä)
                 }
-                if (displayName == "Rekkamies" && usingUppercut && state == State.Windup && body != null && Has(uppercutSprites) && uppercutSprites.Length > 3 && (body.sprite == uppercutSprites[2] || body.sprite == uppercutSprites[3])) return attackArtScale * 1.10f;   // alakoukun kuvat 2 ja 3 ovat pienempiä kuin muut: +10 %
+                if (displayName == "Rekkamies" && usingUppercut && (state == State.Windup || state == State.Punch || state == State.Recover) && body != null && Has(uppercutSprites) && System.Array.IndexOf(uppercutSprites, body.sprite) >= 0)
+                {   // 10.12.: koko alakoukkusarja on piirretty n. 15 % pienemmäksi kuin taisteluasento (saappaat 31 px vs 36 px): kyyryn kuvat 1-2 vielä vähän pienempiä
+                    int ui = System.Array.IndexOf(uppercutSprites, body.sprite);
+                    return attackArtScale * (ui == 1 || ui == 2 ? 1.19f : 1.15f);
+                }
                 return attackArtScale;   // Metsurin vanhat vatsatöytäisykuvat ovat n. 5 % pienempiä kuin uudet taistelukuvat (mitattu saappaista)
             case State.Airborne: case State.Down: case State.Dead: case State.GetUp: case State.Held: case State.Yanked:
                 return knockArtScale;
@@ -5338,6 +5545,11 @@ public class Enemy : MonoBehaviour, IBottleHolder
                 return IdleFrame();
 
             case State.Windup:
+                if (TimedUppercut)
+                {
+                    int ui = PunchImpact; float sum = ThrowPose.Start(uppercutTimes, ui), tt = stateTime / Mathf.Max(0.01f, CurrentWindup) * sum;
+                    int g = ThrowPose.Index(uppercutTimes, tt); return uppercutSprites[g < 0 ? ui - 1 : Mathf.Min(g, ui - 1)];
+                }
                 if (ChargedUppercut && Has(uppercutSprites))
                 {
                     // lataus: käsi taakse ja vartalo vapisee, lopussa (viimeiset 20 %) humaus
@@ -5386,6 +5598,12 @@ public class Enemy : MonoBehaviour, IBottleHolder
                     if (stateTime >= capCrossRecover) return CapPick[CapPickIndex(stateTime - capCrossRecover)];
                     int ci = PunchImpact, cn = AtkSprites.Length - ci;
                     return AtkSprites[ci + Mathf.Min((int)(stateTime / capCrossRecover * cn), cn - 1)];
+                }
+                if (TimedUppercut)
+                {
+                    int ui = PunchImpact + 1; float sum = ThrowPose.Total(uppercutTimes) - ThrowPose.Start(uppercutTimes, ui);
+                    float tt = ThrowPose.Start(uppercutTimes, ui) + stateTime / Mathf.Max(0.01f, CurrentRecover) * sum;
+                    int g = ThrowPose.Index(uppercutTimes, tt); return uppercutSprites[g < 0 ? uppercutSprites.Length - 1 : Mathf.Max(g, ui)];
                 }
                 if (Has(AtkSprites))
                 {
@@ -5530,7 +5748,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
             case State.KickCombo:
             {
                 int f = KickFrame();
-                return kickComboSprites[f < 0 ? kickComboSprites.Length - 1 : f];
+                var ks = kickSet != null && kickSet.Length >= 22 ? kickSet : kickComboSprites;
+                return ks[f < 0 ? ks.Length - 1 : Mathf.Min(f, ks.Length - 1)];
             }
 
             case State.BarThrow:
@@ -5541,14 +5760,17 @@ public class Enemy : MonoBehaviour, IBottleHolder
             }
 
             case State.GrabReach:
+                if (TimedGrab) { int g = ThrowPose.Index(grabTimes, stateTime); return grabSprites[g < 0 ? grabCatchFrame : Mathf.Min(g, grabCatchFrame)]; }
                 return Has(grabSprites) ? grabSprites[0] : IdleFrame();
 
             case State.GrabLift:
+                if (TimedGrab) { int g = ThrowPose.Index(grabTimes, ThrowPose.Start(grabTimes, grabCatchFrame) + stateTime); return grabSprites[g < 0 ? grabReleaseFrame - 1 : Mathf.Min(g, grabReleaseFrame - 1)]; }
                 if (somersaultThrow && Has(grabSprites)) return grabSprites[Mathf.Min(1 + (int)(LiftEase * 4f), Mathf.Min(4, grabSprites.Length - 1))];
                 if (Has(grabSprites)) return grabSprites[Mathf.Clamp(1 + (int)((slideThrow ? AttackEase.Progress(Mathf.Clamp01(stateTime / grabLiftTime)) : LiftEase) * 4f), 1, 4)];   // liukuheiton (Timppa, Kapteeni) nosto kiihtyy: hidas alku, nopea loppu
                 return IdleFrame();
 
             case State.GrabThrow:
+                if (TimedGrab) { int g = ThrowPose.Index(grabTimes, ThrowPose.Start(grabTimes, grabReleaseFrame) + stateTime); return grabSprites[g < 0 ? grabTimes.Length - 1 : g]; }
                 if (Has(grabSprites))
                 {
                     if (somersaultThrow)
@@ -5634,6 +5856,7 @@ public class Enemy : MonoBehaviour, IBottleHolder
     {
         var set = !awake && Has(calmIdleSprites) ? calmIdleSprites : idleSprites;   // ennen tappelua rauhallinen asento
         float ft = idleFrameTime;
+        if (Has(idleTalkSprites) && Time.time < talkUntil) set = idleTalkSprites;   // puhuu paikallaan: suu liikkuu repliikin ajan
         if (Damaged) { set = damagedIdleSprites; ft = damagedIdleFrameTime; }
         if (!Has(set)) return null;
         int n = set.Length;

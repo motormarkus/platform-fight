@@ -2,7 +2,8 @@ using UnityEngine;
 
 /// <summary>
 /// Horhen heittämä kultaharkko: lentää kovaa suoraan eteenpäin pään korkeudella pyörien, kaataa osuessaan
-/// (suojaus torjuu). Osuman tai lennon jälkeen putoaa lattialle ja muuttuu rahaksi, jonka pelaaja voi poimia.
+/// (suojaus torjuu). Osuman tai lennon jälkeen putoaa lattialle. Heittäjän kolme ensimmäistä harkkoa muuttuvat rahaksi,
+/// loput vilkkuvat ja katoavat (ei rahan farmausta, käyttäjä 10.12.2026).
 /// </summary>
 public class GoldBar : MonoBehaviour
 {
@@ -12,6 +13,10 @@ public class GoldBar : MonoBehaviour
     float dir, height, vy, travelled, rot;
     bool flying = true, falling;
     Enemy thrower;
+    public const int MoneyBarsPerThrower = 3;
+    static readonly System.Collections.Generic.Dictionary<Enemy, int> moneyBars = new System.Collections.Generic.Dictionary<Enemy, int>();
+    bool givesMoney;
+    float vanishTime = -1f;
     PlayerController pc;
 
     public static void Spawn(Sprite sprite, Vector3 groundPos, float height, float dir, Enemy by, int damage)
@@ -24,12 +29,24 @@ public class GoldBar : MonoBehaviour
         var sh = new GameObject("Shadow").AddComponent<SpriteRenderer>(); sh.transform.SetParent(go.transform, false);
         sh.sprite = PlayerController.CreateShadowSprite(); sh.color = new Color(0f, 0f, 0f, 0.3f);
         g.body = b; g.shadow = sh; g.dir = dir; g.height = height; g.thrower = by; g.damage = damage;
+        int n = 0; if (by != null) moneyBars.TryGetValue(by, out n);
+        g.givesMoney = by == null || n < MoneyBarsPerThrower;
+        if (by != null && g.givesMoney) moneyBars[by] = n + 1;
     }
 
     void Update()
     {
         float dt = Time.deltaTime;
         Vector3 p = transform.position;
+        if (vanishTime >= 0f)
+        {   // ei rahaa: harkko vilkkuu lattialla ja katoaa
+            vanishTime += dt;
+            bool on = Mathf.FloorToInt(vanishTime * 14f) % 2 == 0;
+            if (body != null) body.enabled = on;
+            if (shadow != null) shadow.enabled = on;
+            if (vanishTime > 0.8f) Destroy(gameObject);
+            return;
+        }
         if (flying)
         {
             float step = speed * dt;
@@ -57,8 +74,9 @@ public class GoldBar : MonoBehaviour
             {
                 height = 0f; falling = false;
                 HitFx.OnHitQuiet();
-                Pickup.SpawnMoney(transform.position, value, true);   // harkko lattialla: poimittavaa rahaa
-                Destroy(gameObject);
+                if (givesMoney) { Pickup.SpawnMoney(transform.position, value, true); Destroy(gameObject); return; }   // harkko lattialla: poimittavaa rahaa
+                vanishTime = 0f;
+                body.transform.localPosition = Vector3.zero; body.transform.localRotation = Quaternion.Euler(0f, 0f, 0f);
                 return;
             }
         }
