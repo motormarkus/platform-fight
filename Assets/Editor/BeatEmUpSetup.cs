@@ -3648,7 +3648,7 @@ public static partial class BeatEmUpSetup
         ti.spriteImportMode = SpriteImportMode.Single;
         ti.spritePixelsPerUnit = ppu;
         ti.filterMode = FilterMode.Bilinear;
-        ti.textureCompression = TextureImporterCompression.Uncompressed;
+        ti.textureCompression = TextureImporterCompression.CompressedHQ;
         ti.maxTextureSize = 8192;
         ti.mipmapEnabled = false;
         var st = new TextureImporterSettings();
@@ -3692,7 +3692,7 @@ public static partial class BeatEmUpSetup
             bti.spriteImportMode = SpriteImportMode.Single;
             bti.spritePixelsPerUnit = bgPpu;
             bti.filterMode = FilterMode.Bilinear;
-            bti.textureCompression = TextureImporterCompression.Uncompressed;
+            bti.textureCompression = TextureImporterCompression.CompressedHQ;
             bti.maxTextureSize = 8192;
             bti.mipmapEnabled = false;
             bti.alphaIsTransparency = true;

@@ -87,7 +87,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -232,8 +232,8 @@ TextureImporter:
       name: horhe_idle_4
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 2048
+        y: 384
         width: 512
         height: 384
       alignment: 7
@@ -254,8 +254,8 @@ TextureImporter:
       name: horhe_idle_5
       rect:
         serializedVersion: 2
-        x: 512
-        y: 0
+        x: 2560
+        y: 384
         width: 512
         height: 384
       alignment: 7
@@ -268,6 +268,160 @@ TextureImporter:
       bones: []
       spriteID: c384174e8c9d5eb10800000000000000
       internalID: 2010252265540110396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_idle_6
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 384
+        width: 512
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b6e2399685557844877f24b7baba8f3
+      internalID: -1480237691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_idle_7
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 384
+        width: 512
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb1962290c922b143b2d8a87500421d9
+      internalID: 578209285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_idle_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08dbee090d1e216439ecbc059a8aa59b
+      internalID: -1634406514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_idle_9
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 109e4967b6dac6844912f941aa5dc866
+      internalID: -1763105192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_idle_10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e2f83a653b55c44d866dfabcf4b76f5
+      internalID: -584948400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_idle_11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aadc3f702ca09bb43a446a0ac4dcdea1
+      internalID: -195277653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_idle_12
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 512
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dac77a96177301746921471bffc64cff
+      internalID: -254407927
       vertices: []
       indices: 
       edges: []
@@ -288,10 +442,17 @@ TextureImporter:
     nameFileIdTable:
       horhe_idle_0: 8877543881336159684
       horhe_idle_1: -4538155824863651529
+      horhe_idle_10: -584948400
+      horhe_idle_11: -195277653
+      horhe_idle_12: -254407927
       horhe_idle_2: 2887571922648585929
       horhe_idle_3: -6254411334955114416
       horhe_idle_4: 433635973270725713
       horhe_idle_5: 2010252265540110396
+      horhe_idle_6: -1480237691
+      horhe_idle_7: 578209285
+      horhe_idle_8: -1634406514
+      horhe_idle_9: -1763105192
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

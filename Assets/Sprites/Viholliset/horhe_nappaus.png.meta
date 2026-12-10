@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: b01588882d064a148bc30624478c5cac
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2823166141338962727
+    second: horhe_nappaus_0
+  - first:
+      213: 1240953636415638530
+    second: horhe_nappaus_1
+  - first:
+      213: -3984166566673336563
+    second: horhe_nappaus_2
+  - first:
+      213: 9004197825844223561
+    second: horhe_nappaus_3
+  - first:
+      213: -304022884477888516
+    second: horhe_nappaus_4
+  - first:
+      213: -7845685967188388940
+    second: horhe_nappaus_5
+  - first:
+      213: 1508761442706646134
+    second: horhe_nappaus_6
+  - first:
+      213: -5372957872928387764
+    second: horhe_nappaus_7
+  - first:
+      213: 6416583756473114418
+    second: horhe_nappaus_8
+  - first:
+      213: -3980297895232402557
+    second: horhe_nappaus_9
+  - first:
+      213: 1723358893992415496
+    second: horhe_nappaus_10
+  - first:
+      213: 7439223444084931373
+    second: horhe_nappaus_11
+  - first:
+      213: 5658043205296417650
+    second: horhe_nappaus_12
+  - first:
+      213: -4216126869135002374
+    second: horhe_nappaus_13
+  - first:
+      213: -6325976039780780061
+    second: horhe_nappaus_14
+  - first:
+      213: -3318873964753153127
+    second: horhe_nappaus_15
+  - first:
+      213: 8607388701383538530
+    second: horhe_nappaus_16
+  - first:
+      213: -4323511046615393706
+    second: horhe_nappaus_17
+  - first:
+      213: -7654510228046944204
+    second: horhe_nappaus_18
+  - first:
+      213: 8318864178389028240
+    second: horhe_nappaus_19
+  - first:
+      213: 8924814600193408735
+    second: horhe_nappaus_20
+  - first:
+      213: -7763663286485134218
+    second: horhe_nappaus_21
+  - first:
+      213: -2396211463821833470
+    second: horhe_nappaus_22
+  - first:
+      213: -4631502183344531570
+    second: horhe_nappaus_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: horhe_nappaus_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b4b64d5a6ed2720800000000000000
+      internalID: 2823166141338962727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_1
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 896
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c8849e1c0c83110800000000000000
+      internalID: 1240953636415638530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_2
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 896
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d07b27bdd9565b8c0800000000000000
+      internalID: -3984166566673336563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_3
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 896
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e1ac0673655fc70800000000000000
+      internalID: 9004197825844223561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_4
+      rect:
+        serializedVersion: 2
+        x: 4096
+        y: 896
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf71b1f1cc4e7cbf0800000000000000
+      internalID: -304022884477888516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_5
+      rect:
+        serializedVersion: 2
+        x: 5120
+        y: 896
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b3187a5e268e1390800000000000000
+      internalID: -7845685967188388940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_6
+      rect:
+        serializedVersion: 2
+        x: 6144
+        y: 896
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 674e553d98230f410800000000000000
+      internalID: 1508761442706646134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_7
+      rect:
+        serializedVersion: 2
+        x: 7168
+        y: 896
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d07fe184b6f65b0800000000000000
+      internalID: -5372957872928387764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23f1f141ee84c0950800000000000000
+      internalID: 6416583756473114418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_9
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 448
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b007e172423c8c0800000000000000
+      internalID: -3980297895232402557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_10
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 448
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8019de888c99ae710800000000000000
+      internalID: 1723358893992415496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_11
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 448
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2bb075ce4e6d3760800000000000000
+      internalID: 7439223444084931373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_12
+      rect:
+        serializedVersion: 2
+        x: 4096
+        y: 448
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b618f4158658e40800000000000000
+      internalID: 5658043205296417650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_13
+      rect:
+        serializedVersion: 2
+        x: 5120
+        y: 448
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af47a3553fe4d75c0800000000000000
+      internalID: -4216126869135002374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_14
+      rect:
+        serializedVersion: 2
+        x: 6144
+        y: 448
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e7fb3bee4e9538a0800000000000000
+      internalID: -6325976039780780061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_15
+      rect:
+        serializedVersion: 2
+        x: 7168
+        y: 448
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 993989496bdf0f1d0800000000000000
+      internalID: -3318873964753153127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2673da58b66937770800000000000000
+      internalID: 8607388701383538530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_17
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a130c2c9dcff3c0800000000000000
+      internalID: -4323511046615393706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_18
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438eaafb087b5c590800000000000000
+      internalID: -7654510228046944204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_19
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 0
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d899f15ea827370800000000000000
+      internalID: 8318864178389028240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_20
+      rect:
+        serializedVersion: 2
+        x: 4096
+        y: 0
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde7fbad79f4bdb70800000000000000
+      internalID: 8924814600193408735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_21
+      rect:
+        serializedVersion: 2
+        x: 5120
+        y: 0
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 674df45ef5de14490800000000000000
+      internalID: -7763663286485134218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_22
+      rect:
+        serializedVersion: 2
+        x: 6144
+        y: 0
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b4e2c8e52febed0800000000000000
+      internalID: -2396211463821833470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_nappaus_23
+      rect:
+        serializedVersion: 2
+        x: 7168
+        y: 0
+        width: 1024
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e879d419d4999bfb0800000000000000
+      internalID: -4631502183344531570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a01ebf2fbc419df45b13f364269db55f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      horhe_nappaus_0: 2823166141338962727
+      horhe_nappaus_1: 1240953636415638530
+      horhe_nappaus_10: 1723358893992415496
+      horhe_nappaus_11: 7439223444084931373
+      horhe_nappaus_12: 5658043205296417650
+      horhe_nappaus_13: -4216126869135002374
+      horhe_nappaus_14: -6325976039780780061
+      horhe_nappaus_15: -3318873964753153127
+      horhe_nappaus_16: 8607388701383538530
+      horhe_nappaus_17: -4323511046615393706
+      horhe_nappaus_18: -7654510228046944204
+      horhe_nappaus_19: 8318864178389028240
+      horhe_nappaus_2: -3984166566673336563
+      horhe_nappaus_20: 8924814600193408735
+      horhe_nappaus_21: -7763663286485134218
+      horhe_nappaus_22: -2396211463821833470
+      horhe_nappaus_23: -4631502183344531570
+      horhe_nappaus_3: 9004197825844223561
+      horhe_nappaus_4: -304022884477888516
+      horhe_nappaus_5: -7845685967188388940
+      horhe_nappaus_6: 1508761442706646134
+      horhe_nappaus_7: -5372957872928387764
+      horhe_nappaus_8: 6416583756473114418
+      horhe_nappaus_9: -3980297895232402557
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

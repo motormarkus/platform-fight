@@ -1,0 +1,975 @@
+fileFormatVersion: 2
+guid: f04364b6beb0cfe449c4894ab58ff6d1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7047909162389388104
+    second: horhe_alakoukku_0
+  - first:
+      213: -3421664715269013043
+    second: horhe_alakoukku_1
+  - first:
+      213: -9082147709609037502
+    second: horhe_alakoukku_2
+  - first:
+      213: 124344334664911567
+    second: horhe_alakoukku_3
+  - first:
+      213: 4952821646479590756
+    second: horhe_alakoukku_4
+  - first:
+      213: -2572976032779994287
+    second: horhe_alakoukku_5
+  - first:
+      213: 8260172747207555583
+    second: horhe_alakoukku_6
+  - first:
+      213: 1379589947401998502
+    second: horhe_alakoukku_7
+  - first:
+      213: 6986073818045502391
+    second: horhe_alakoukku_8
+  - first:
+      213: -7406503576584374122
+    second: horhe_alakoukku_9
+  - first:
+      213: -6502019239917770447
+    second: horhe_alakoukku_10
+  - first:
+      213: -8301049244858186028
+    second: horhe_alakoukku_11
+  - first:
+      213: 2711234812446179617
+    second: horhe_alakoukku_12
+  - first:
+      213: 6287550545952857704
+    second: horhe_alakoukku_13
+  - first:
+      213: -3855812329766888060
+    second: horhe_alakoukku_14
+  - first:
+      213: -7109207544426816584
+    second: horhe_alakoukku_15
+  - first:
+      213: -669375329361388407
+    second: horhe_alakoukku_16
+  - first:
+      213: -5845903180511807951
+    second: horhe_alakoukku_17
+  - first:
+      213: -289373925253031553
+    second: horhe_alakoukku_18
+  - first:
+      213: -4117965203063585642
+    second: horhe_alakoukku_19
+  - first:
+      213: -903209366190302372
+    second: horhe_alakoukku_20
+  - first:
+      213: -1769989644792914401
+    second: horhe_alakoukku_21
+  - first:
+      213: 6707283871957553712
+    second: horhe_alakoukku_22
+  - first:
+      213: 7264564977188797060
+    second: horhe_alakoukku_23
+  - first:
+      213: 3835915645576768121
+    second: horhe_alakoukku_24
+  - first:
+      213: 1679504985649798255
+    second: horhe_alakoukku_25
+  - first:
+      213: -7611768975627188639
+    second: horhe_alakoukku_26
+  - first:
+      213: 1829670947278134482
+    second: horhe_alakoukku_27
+  - first:
+      213: -6746830705766388871
+    second: horhe_alakoukku_28
+  - first:
+      213: 7664589730590234022
+    second: horhe_alakoukku_29
+  - first:
+      213: 8743244394733979589
+    second: horhe_alakoukku_30
+  - first:
+      213: 3742319359550696434
+    second: horhe_alakoukku_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: horhe_alakoukku_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1344
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84bb071ba043fc160800000000000000
+      internalID: 7047909162389388104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_1
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1344
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc107e9f11ec380d0800000000000000
+      internalID: -3421664715269013043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_2
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1344
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 241302307cab5f180800000000000000
+      internalID: -9082147709609037502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_3
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1344
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcac8897382c9b100800000000000000
+      internalID: 124344334664911567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_4
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 1344
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 465084adb05fbb440800000000000000
+      internalID: 4952821646479590756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_5
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 1344
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15bfd8e2ee3fa4cd0800000000000000
+      internalID: -2572976032779994287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_6
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 1344
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff93bac695702a270800000000000000
+      internalID: 8260172747207555583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_7
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 1344
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a0989e6fb9452310800000000000000
+      internalID: 1379589947401998502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b3524baf1583f060800000000000000
+      internalID: 6986073818045502391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_9
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 698370a0d30d63990800000000000000
+      internalID: -7406503576584374122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_10
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 896
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13922f153ff24c5a0800000000000000
+      internalID: -6502019239917770447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_11
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 896
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d6043151bfbccc80800000000000000
+      internalID: -8301049244858186028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_12
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 896
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 121078a72bd30a520800000000000000
+      internalID: 2711234812446179617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_13
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 896
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e55de98edd14750800000000000000
+      internalID: 6287550545952857704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_14
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 896
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48d5ca37d176d7ac0800000000000000
+      internalID: -3855812329766888060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_15
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 896
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb99ef8765075d90800000000000000
+      internalID: -7109207544426816584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c11083fa6e5b6f0800000000000000
+      internalID: -669375329361388407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_17
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 136744eb70e2fdea0800000000000000
+      internalID: -5845903180511807951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_18
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f79580ab2ffebfbf0800000000000000
+      internalID: -289373925253031553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_19
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 694c9f9377c0ad6c0800000000000000
+      internalID: -4117965203063585642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_20
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5bdb6aedd72773f0800000000000000
+      internalID: -903209366190302372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_21
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e9ffdbbcbbf67e0800000000000000
+      internalID: -1769989644792914401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_22
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0329cb3152f051d50800000000000000
+      internalID: 6707283871957553712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_23
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48af4118b5be0d460800000000000000
+      internalID: 7264564977188797060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a67f2c4f8eb3530800000000000000
+      internalID: 3835915645576768121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_25
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c5724d2ecce4710800000000000000
+      internalID: 1679504985649798255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_26
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 166076f02709d5690800000000000000
+      internalID: -7611768975627188639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_27
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dc9d54580c446910800000000000000
+      internalID: 1829670947278134482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_28
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ba81728317e52a0800000000000000
+      internalID: -6746830705766388871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_29
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a510f050c71e5a60800000000000000
+      internalID: 7664589730590234022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_30
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c74b8c047e365970800000000000000
+      internalID: 8743244394733979589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_alakoukku_31
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fb261e31a36fe330800000000000000
+      internalID: 3742319359550696434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e9fc2e91b73fb8e4e85e8ebb688e1cfc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      horhe_alakoukku_0: 7047909162389388104
+      horhe_alakoukku_1: -3421664715269013043
+      horhe_alakoukku_10: -6502019239917770447
+      horhe_alakoukku_11: -8301049244858186028
+      horhe_alakoukku_12: 2711234812446179617
+      horhe_alakoukku_13: 6287550545952857704
+      horhe_alakoukku_14: -3855812329766888060
+      horhe_alakoukku_15: -7109207544426816584
+      horhe_alakoukku_16: -669375329361388407
+      horhe_alakoukku_17: -5845903180511807951
+      horhe_alakoukku_18: -289373925253031553
+      horhe_alakoukku_19: -4117965203063585642
+      horhe_alakoukku_2: -9082147709609037502
+      horhe_alakoukku_20: -903209366190302372
+      horhe_alakoukku_21: -1769989644792914401
+      horhe_alakoukku_22: 6707283871957553712
+      horhe_alakoukku_23: 7264564977188797060
+      horhe_alakoukku_24: 3835915645576768121
+      horhe_alakoukku_25: 1679504985649798255
+      horhe_alakoukku_26: -7611768975627188639
+      horhe_alakoukku_27: 1829670947278134482
+      horhe_alakoukku_28: -6746830705766388871
+      horhe_alakoukku_29: 7664589730590234022
+      horhe_alakoukku_3: 124344334664911567
+      horhe_alakoukku_30: 8743244394733979589
+      horhe_alakoukku_31: 3742319359550696434
+      horhe_alakoukku_4: 4952821646479590756
+      horhe_alakoukku_5: -2572976032779994287
+      horhe_alakoukku_6: 8260172747207555583
+      horhe_alakoukku_7: 1379589947401998502
+      horhe_alakoukku_8: 6986073818045502391
+      horhe_alakoukku_9: -7406503576584374122
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

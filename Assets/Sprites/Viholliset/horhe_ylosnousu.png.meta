@@ -87,7 +87,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -145,7 +145,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 448
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -167,7 +167,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 448
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -189,7 +189,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1280
-        y: 448
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -211,7 +211,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1920
-        y: 448
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -232,8 +232,8 @@ TextureImporter:
       name: horhe_ylosnousu_4
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 2560
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -254,8 +254,8 @@ TextureImporter:
       name: horhe_ylosnousu_5
       rect:
         serializedVersion: 2
-        x: 640
-        y: 0
+        x: 3200
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -268,6 +268,248 @@ TextureImporter:
       bones: []
       spriteID: 498a0a5c05fd8d8b0800000000000000
       internalID: -5127102637755291500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_ylosnousu_6
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 896
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18a225bfa24a37d49a8ee041ca951f6d
+      internalID: 662113798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_ylosnousu_7
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 896
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50524ef368a4d8347ace243b751239c5
+      internalID: -202426661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_ylosnousu_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd18a7d9f75cc7649a9b16c9aace6591
+      internalID: -967801797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_ylosnousu_9
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b7b49813a26e5541a9af4b1077b7925
+      internalID: -1060928987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_ylosnousu_10
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0919afa7139b34c45a7c35961d818391
+      internalID: -1382572295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_ylosnousu_11
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 669532bb89b241b44960a79132fee284
+      internalID: 499438721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_ylosnousu_12
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d94e3547a8f4cb4587e6caa9bd40e47
+      internalID: 1980420515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_ylosnousu_13
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92f4cb487b0abc94f92d11c762a86533
+      internalID: -1467904185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_ylosnousu_14
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dabc7322dbe28be43b9283101796d242
+      internalID: -85209574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_ylosnousu_15
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4503cba4bc4516b458d74f5db5930189
+      internalID: 1269371861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_ylosnousu_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e79dfcb10505fe748886d22a0cb62030
+      internalID: 1515663742
       vertices: []
       indices: 
       edges: []
@@ -288,10 +530,21 @@ TextureImporter:
     nameFileIdTable:
       horhe_ylosnousu_0: -2184207210368059018
       horhe_ylosnousu_1: -4473335028854209622
+      horhe_ylosnousu_10: -1382572295
+      horhe_ylosnousu_11: 499438721
+      horhe_ylosnousu_12: 1980420515
+      horhe_ylosnousu_13: -1467904185
+      horhe_ylosnousu_14: -85209574
+      horhe_ylosnousu_15: 1269371861
+      horhe_ylosnousu_16: 1515663742
       horhe_ylosnousu_2: -8317470089962606627
       horhe_ylosnousu_3: -7919921495962049779
       horhe_ylosnousu_4: 8800283356228967989
       horhe_ylosnousu_5: -5127102637755291500
+      horhe_ylosnousu_6: 662113798
+      horhe_ylosnousu_7: -202426661
+      horhe_ylosnousu_8: -967801797
+      horhe_ylosnousu_9: -1060928987
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

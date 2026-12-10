@@ -90,7 +90,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -148,7 +148,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 448
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -170,7 +170,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 448
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -192,7 +192,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1280
-        y: 448
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -214,7 +214,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1920
-        y: 448
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -235,8 +235,8 @@ TextureImporter:
       name: horhe_harkko_4
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 2560
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -257,8 +257,8 @@ TextureImporter:
       name: horhe_harkko_5
       rect:
         serializedVersion: 2
-        x: 640
-        y: 0
+        x: 3200
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -279,8 +279,8 @@ TextureImporter:
       name: horhe_harkko_6
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 0
+        x: 3840
+        y: 896
         width: 640
         height: 448
       alignment: 7
@@ -293,6 +293,380 @@ TextureImporter:
       bones: []
       spriteID: 34a69a26ba310b070800000000000000
       internalID: 8120011754964609603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_7
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 896
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6479c26503b4011438a1f0a59be91ffc
+      internalID: -188776488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0761f81ec0768164a8ad06453e312a1f
+      internalID: 848943533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_9
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ad626edff1990a4c946c524fac64b2f
+      internalID: 655355746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_10
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5ee18372102f0f479f9092690f2cf1d
+      internalID: -1250242398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_11
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 220a1c37b2fea364aa97deb7fb02581d
+      internalID: 1545537076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_12
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90320e66345fe06478dec87a01a47bb0
+      internalID: 64948981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_13
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea781020400394f4ca068f13936d2e0d
+      internalID: -1941236617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_14
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef46b213e3f67c3498bdd7fbeaa534f8
+      internalID: 16698515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_15
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8330611b283864e48b3679f29b36278a
+      internalID: 659605659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a38e6e3e0369e9479c627ccc8ebd6fa
+      internalID: 5942582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_17
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f345d55c84e1ed84c81d22588b676f28
+      internalID: 1657049135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_18
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4be39680364823040831533d6b0bd7b3
+      internalID: -454065943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_19
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40d3b19441cdb024386a7377f6f37823
+      internalID: 1057284904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_20
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0c81883e23dd584d9c1c7ef1a115d3f
+      internalID: -4114806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_21
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d576e8eea052f547b13512afdd8e101
+      internalID: 1876914987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_22
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fc76f5ac5ff37645bd1fc9a6828b780
+      internalID: -1024523957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_harkko_23
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eb1b9935e1decd4abef118a4ef248b0
+      internalID: -70634475
       vertices: []
       indices: 
       edges: []
@@ -313,11 +687,28 @@ TextureImporter:
     nameFileIdTable:
       horhe_harkko_0: -6099856582911401083
       horhe_harkko_1: -7978946331894490149
+      horhe_harkko_10: -1250242398
+      horhe_harkko_11: 1545537076
+      horhe_harkko_12: 64948981
+      horhe_harkko_13: -1941236617
+      horhe_harkko_14: 16698515
+      horhe_harkko_15: 659605659
+      horhe_harkko_16: 5942582
+      horhe_harkko_17: 1657049135
+      horhe_harkko_18: -454065943
+      horhe_harkko_19: 1057284904
       horhe_harkko_2: -4464720159977528357
+      horhe_harkko_20: -4114806
+      horhe_harkko_21: 1876914987
+      horhe_harkko_22: -1024523957
+      horhe_harkko_23: -70634475
       horhe_harkko_3: 5076767950457617983
       horhe_harkko_4: 4556074840319029895
       horhe_harkko_5: 954184278942835571
       horhe_harkko_6: 8120011754964609603
+      horhe_harkko_7: -188776488
+      horhe_harkko_8: 848943533
+      horhe_harkko_9: 655355746
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

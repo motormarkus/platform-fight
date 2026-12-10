@@ -1549,8 +1549,8 @@ public class Enemy : MonoBehaviour, IBottleHolder
             if (gr.Count > 0) { hurtSounds = gr.ToArray(); hurtVolume = 1f; }
             fallVoice = Resources.Load<AudioClip>("Sfx/horhe/horhe_kaatuminen");
             getUpVoice = Resources.Load<AudioClip>("Sfx/horhe/horhe_ylosnousu");
-            // välipomo: läpsykombo useammin, kestävämpi
-            slapChance = Mathf.Max(slapChance, 0.55f);
+            // välipomo: kestävämpi; läpsykombo vain mausteena (10.12.: 0,55 -> 0,12, läpsyjä tuli liikaa ja tappelu oli tylsä)
+            slapChance = 0.12f;
             maxHealth = Mathf.Max(maxHealth, 360); health = maxHealth;
             attackCooldown = Mathf.Min(attackCooldown, 0.9f);
             blockChance = Mathf.Max(blockChance, 0.4f); maxBlocksInRow = Mathf.Max(maxBlocksInRow, 2); guardWhenHurt = true;   // torjuu, myös kesken kombon

@@ -10,7 +10,7 @@ using UnityEngine;
 public class DancerTip : MonoBehaviour
 {
     public const int TipAmount = 20;
-    public float range = 2.4f;
+    public float range = 1.6f;
     static readonly List<DancerTip> All = new List<DancerTip>();
     static readonly string[] NameParts = { "tanssija", "tanko", "yläkerran mary", "yläkerran liz", "klubin liz", "klubin candi", "mary ja tanko" };
 
@@ -38,6 +38,8 @@ public class DancerTip : MonoBehaviour
         foreach (var p in Players.All)
         {
             if (p == null || p.GameOver || p.Scripted) continue;
+            // 10.12.: tippi vain lavan reunalta: hero lattian takareunassa (lavan edessä) ja tanssijan kohdalla, ei salin etuosasta
+            if (p.transform.position.y < p.maxDepthY - 0.7f) continue;
             float d = Mathf.Abs(p.transform.position.x - transform.position.x);
             if (d < dist) { dist = d; best = p; }
         }

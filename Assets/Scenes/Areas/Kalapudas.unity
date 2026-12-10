@@ -301,6 +301,85 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &8573576
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8573577}
+  - component: {fileID: 8573578}
+  m_Layer: 0
+  m_Name: "Kalapudas terassi: takaisin baariin (oikea p\xE4\xE4)"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8573577
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8573576}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 14074.092, y: -0.80800056, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 266700678}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8573578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8573576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8680bd71042773c4cb9b273ef7650a86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  prompt: "Mene sis\xE4\xE4n baariin"
+  here: {fileID: 1961854440}
+  target: {fileID: 1744736738}
+  targetName: 
+  targetScene: 
+  spawnPoint: {x: 9146.986, y: -2.7676005}
+  returnToLastDoor: 0
+  faceLeftOnArrival: 0
+  atFront: 0
+  autoTrigger: 0
+  needsJunkyardKey: 0
+  guards: []
+  guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
+  confirmText: 
+  endCredits: 0
+  requiredClue: 
+  lockedClueText: Ovi on lukossa.
+  halfWidth: 1.6
+  maxDistanceFromWall: 2.2
+  fadeTime: 0.25
+  climbHeight: 0
+  climbTime: 0.8
+  anim: {fileID: 0}
+  animWait: 0.7
+  blockedDuringFight: 0
+  fightBlockRange: 20
+  onGround: 0
+  groundHalfDepth: 0.9
+  manhole: {fileID: 0}
+  manholeWait: 0.55
+  emergeManhole: {fileID: 0}
+  arrivalOffsetY: 0
+  arrivalTime: 0.7
+  manualOnly: 0
+  alreadyBlack: 0
 --- !u!1 &10417791
 GameObject:
   m_ObjectHideFlags: 0
@@ -2040,6 +2119,8 @@ MonoBehaviour:
   punch3Heavy: 1
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds:
   - {fileID: 8300000, guid: 474db42468c98d74cbdf315052a43a56, type: 3}
   - {fileID: 8300000, guid: d82a745f7ced07242a43ca7257ccd25a, type: 3}
@@ -2050,6 +2131,7 @@ MonoBehaviour:
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -2089,6 +2171,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 6579147883016782109, guid: 5402322e62c516f4aac25359a9364d64, type: 3}
@@ -2233,6 +2316,10 @@ MonoBehaviour:
   - {fileID: 205543336836982789, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 9030492707381293572, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 220776351147299722, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -2267,6 +2354,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -2329,6 +2419,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -2347,6 +2438,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -4448,11 +4540,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -4504,6 +4599,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 9114737880697983550, guid: e2d25a2050c30924ab273e4f8983c6ef, type: 3}
@@ -4697,6 +4793,10 @@ MonoBehaviour:
   blockTime: 0.45
   guardWhenHurt: 1
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -4731,6 +4831,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -4793,6 +4896,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -4811,6 +4915,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -5350,6 +5455,8 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 1
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
@@ -5382,6 +5489,7 @@ MonoBehaviour:
   - {fileID: 6401702500841984442, guid: 056bd6d598dffd6439f72fd48fb09502, type: 3}
   - {fileID: -2029095938428952526, guid: 056bd6d598dffd6439f72fd48fb09502, type: 3}
   uppercutImpactFrame: 14
+  uppercutTimes: []
   uppercutDamage: 26
   uppercutChance: 0.14
   uppercutReach: 2.7
@@ -5426,6 +5534,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 3645154894386608394, guid: e16a30155425af94e856f4283241c095, type: 3}
@@ -5686,6 +5795,10 @@ MonoBehaviour:
   - {fileID: 6335880935495452872, guid: 7346f4dcc8712c141a6d89fedd59150d, type: 3}
   - {fileID: 612885877521350518, guid: 7346f4dcc8712c141a6d89fedd59150d, type: 3}
   - {fileID: -6304246675930142793, guid: 7346f4dcc8712c141a6d89fedd59150d, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -5720,6 +5833,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -5782,6 +5898,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -5800,6 +5917,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.5
   grabVsBlockChance: 0.9
   grabRange: 1.3
@@ -6959,6 +7077,8 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 1
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
@@ -6991,6 +7111,7 @@ MonoBehaviour:
   - {fileID: 6401702500841984442, guid: 056bd6d598dffd6439f72fd48fb09502, type: 3}
   - {fileID: -2029095938428952526, guid: 056bd6d598dffd6439f72fd48fb09502, type: 3}
   uppercutImpactFrame: 14
+  uppercutTimes: []
   uppercutDamage: 26
   uppercutChance: 0.14
   uppercutReach: 2.7
@@ -7035,6 +7156,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 3645154894386608394, guid: e16a30155425af94e856f4283241c095, type: 3}
@@ -7295,6 +7417,10 @@ MonoBehaviour:
   - {fileID: 6335880935495452872, guid: 7346f4dcc8712c141a6d89fedd59150d, type: 3}
   - {fileID: 612885877521350518, guid: 7346f4dcc8712c141a6d89fedd59150d, type: 3}
   - {fileID: -6304246675930142793, guid: 7346f4dcc8712c141a6d89fedd59150d, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -7329,6 +7455,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -7391,6 +7520,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -7409,6 +7539,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.5
   grabVsBlockChance: 0.9
   grabRange: 1.3
@@ -8427,7 +8558,7 @@ Transform:
   - {fileID: 1039372863}
   - {fileID: 503965654}
   - {fileID: 75122164}
-  - {fileID: 731004025}
+  - {fileID: 8573577}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &272533631
@@ -12141,6 +12272,8 @@ MonoBehaviour:
   punch3Heavy: 1
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds:
   - {fileID: 8300000, guid: 474db42468c98d74cbdf315052a43a56, type: 3}
   - {fileID: 8300000, guid: d82a745f7ced07242a43ca7257ccd25a, type: 3}
@@ -12151,6 +12284,7 @@ MonoBehaviour:
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -12190,6 +12324,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 6579147883016782109, guid: 5402322e62c516f4aac25359a9364d64, type: 3}
@@ -12334,6 +12469,10 @@ MonoBehaviour:
   - {fileID: 205543336836982789, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 9030492707381293572, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 220776351147299722, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -12368,6 +12507,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -12430,6 +12572,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -12448,6 +12591,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -13064,11 +13208,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -13108,6 +13255,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 5806225647793584855, guid: ddfddcc0943966541b5ca2843f49d14f, type: 3}
@@ -13285,6 +13433,10 @@ MonoBehaviour:
   - {fileID: -9138754069853316896, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
   - {fileID: -9138754069853316896, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
   - {fileID: -2981146986365378909, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -13319,6 +13471,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -13381,6 +13536,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -13399,6 +13555,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.25
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -15666,6 +15823,8 @@ MonoBehaviour:
   punch3Heavy: 1
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds:
   - {fileID: 8300000, guid: 474db42468c98d74cbdf315052a43a56, type: 3}
   - {fileID: 8300000, guid: d82a745f7ced07242a43ca7257ccd25a, type: 3}
@@ -15676,6 +15835,7 @@ MonoBehaviour:
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -15715,6 +15875,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 6579147883016782109, guid: 5402322e62c516f4aac25359a9364d64, type: 3}
@@ -15859,6 +16020,10 @@ MonoBehaviour:
   - {fileID: 205543336836982789, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 9030492707381293572, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 220776351147299722, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -15893,6 +16058,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -15955,6 +16123,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -15973,6 +16142,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -16543,11 +16713,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -16587,6 +16760,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 5817070043108898721, guid: 5a23fb6b6fd993a49a3a3a2a1f0cf899, type: 3}
@@ -16740,6 +16914,10 @@ MonoBehaviour:
   blockTime: 0.35
   guardWhenHurt: 0
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -16774,6 +16952,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -16836,6 +17017,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -16854,6 +17036,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -19041,6 +19224,8 @@ MonoBehaviour:
   punch3Heavy: 1
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds:
   - {fileID: 8300000, guid: 474db42468c98d74cbdf315052a43a56, type: 3}
   - {fileID: 8300000, guid: d82a745f7ced07242a43ca7257ccd25a, type: 3}
@@ -19051,6 +19236,7 @@ MonoBehaviour:
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -19090,6 +19276,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 6579147883016782109, guid: 5402322e62c516f4aac25359a9364d64, type: 3}
@@ -19234,6 +19421,10 @@ MonoBehaviour:
   - {fileID: 205543336836982789, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 9030492707381293572, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 220776351147299722, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -19268,6 +19459,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -19330,6 +19524,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -19348,6 +19543,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -20246,11 +20442,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -20290,6 +20489,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 5817070043108898721, guid: 5a23fb6b6fd993a49a3a3a2a1f0cf899, type: 3}
@@ -20443,6 +20643,10 @@ MonoBehaviour:
   blockTime: 0.35
   guardWhenHurt: 0
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -20477,6 +20681,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -20539,6 +20746,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -20557,6 +20765,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -21759,11 +21968,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -21803,6 +22015,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 5806225647793584855, guid: ddfddcc0943966541b5ca2843f49d14f, type: 3}
@@ -21980,6 +22193,10 @@ MonoBehaviour:
   - {fileID: -9138754069853316896, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
   - {fileID: -9138754069853316896, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
   - {fileID: -2981146986365378909, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -22014,6 +22231,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -22076,6 +22296,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -22094,6 +22315,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.25
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -23236,85 +23458,6 @@ MonoBehaviour:
   keepDebris: 0
   alwaysBreak: 0
   thrownBy: {fileID: 0}
---- !u!1 &731004024
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 731004025}
-  - component: {fileID: 731004026}
-  m_Layer: 0
-  m_Name: "Kalapudas terassi: takaisin baariin (oikea p\xE4\xE4)"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &731004025
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 731004024}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14074.092, y: -0.80800056, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 266700678}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &731004026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 731004024}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8680bd71042773c4cb9b273ef7650a86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Door
-  prompt: "Mene sis\xE4\xE4n baariin"
-  here: {fileID: 1961854440}
-  target: {fileID: 1744736738}
-  targetName: 
-  targetScene: 
-  spawnPoint: {x: 9146.986, y: -2.7676005}
-  returnToLastDoor: 0
-  faceLeftOnArrival: 0
-  atFront: 0
-  autoTrigger: 0
-  needsJunkyardKey: 0
-  guards: []
-  guardsLockedText: Ovi on lukossa. Voita ensin pihan vartijat.
-  confirmText: 
-  endCredits: 0
-  requiredClue: 
-  lockedClueText: Ovi on lukossa.
-  halfWidth: 1.6
-  maxDistanceFromWall: 2.2
-  fadeTime: 0.25
-  climbHeight: 0
-  climbTime: 0.8
-  anim: {fileID: 0}
-  animWait: 0.7
-  blockedDuringFight: 0
-  fightBlockRange: 20
-  onGround: 0
-  groundHalfDepth: 0.9
-  manhole: {fileID: 0}
-  manholeWait: 0.55
-  emergeManhole: {fileID: 0}
-  arrivalOffsetY: 0
-  arrivalTime: 0.7
-  manualOnly: 0
-  alreadyBlack: 0
 --- !u!1 &742658481
 GameObject:
   m_ObjectHideFlags: 0
@@ -25817,6 +25960,8 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 1
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
@@ -25849,6 +25994,7 @@ MonoBehaviour:
   - {fileID: 6401702500841984442, guid: 056bd6d598dffd6439f72fd48fb09502, type: 3}
   - {fileID: -2029095938428952526, guid: 056bd6d598dffd6439f72fd48fb09502, type: 3}
   uppercutImpactFrame: 14
+  uppercutTimes: []
   uppercutDamage: 26
   uppercutChance: 0.14
   uppercutReach: 2.7
@@ -25893,6 +26039,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 3645154894386608394, guid: e16a30155425af94e856f4283241c095, type: 3}
@@ -26153,6 +26300,10 @@ MonoBehaviour:
   - {fileID: 6335880935495452872, guid: 7346f4dcc8712c141a6d89fedd59150d, type: 3}
   - {fileID: 612885877521350518, guid: 7346f4dcc8712c141a6d89fedd59150d, type: 3}
   - {fileID: -6304246675930142793, guid: 7346f4dcc8712c141a6d89fedd59150d, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -26187,6 +26338,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -26249,6 +26403,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -26267,6 +26422,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.5
   grabVsBlockChance: 0.9
   grabRange: 1.3
@@ -27310,11 +27466,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -27366,6 +27525,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 9114737880697983550, guid: e2d25a2050c30924ab273e4f8983c6ef, type: 3}
@@ -27559,6 +27719,10 @@ MonoBehaviour:
   blockTime: 0.45
   guardWhenHurt: 1
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -27593,6 +27757,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -27655,6 +27822,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -27673,6 +27841,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -29650,11 +29819,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -29694,6 +29866,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 5806225647793584855, guid: ddfddcc0943966541b5ca2843f49d14f, type: 3}
@@ -29871,6 +30044,10 @@ MonoBehaviour:
   - {fileID: -9138754069853316896, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
   - {fileID: -9138754069853316896, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
   - {fileID: -2981146986365378909, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -29905,6 +30082,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -29967,6 +30147,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -29985,6 +30166,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.25
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -30642,11 +30824,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -30686,6 +30871,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 5817070043108898721, guid: 5a23fb6b6fd993a49a3a3a2a1f0cf899, type: 3}
@@ -30839,6 +31025,10 @@ MonoBehaviour:
   blockTime: 0.35
   guardWhenHurt: 0
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -30873,6 +31063,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -30935,6 +31128,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -30953,6 +31147,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -31831,6 +32026,8 @@ MonoBehaviour:
   punch3Heavy: 1
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds:
   - {fileID: 8300000, guid: 474db42468c98d74cbdf315052a43a56, type: 3}
   - {fileID: 8300000, guid: d82a745f7ced07242a43ca7257ccd25a, type: 3}
@@ -31841,6 +32038,7 @@ MonoBehaviour:
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -31880,6 +32078,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 6579147883016782109, guid: 5402322e62c516f4aac25359a9364d64, type: 3}
@@ -32024,6 +32223,10 @@ MonoBehaviour:
   - {fileID: 205543336836982789, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 9030492707381293572, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 220776351147299722, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -32058,6 +32261,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -32120,6 +32326,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -32138,6 +32345,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -33183,11 +33391,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -33239,6 +33450,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 9114737880697983550, guid: e2d25a2050c30924ab273e4f8983c6ef, type: 3}
@@ -33432,6 +33644,10 @@ MonoBehaviour:
   blockTime: 0.45
   guardWhenHurt: 1
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -33466,6 +33682,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -33528,6 +33747,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -33546,6 +33766,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -34124,6 +34345,8 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds:
   - {fileID: 8300000, guid: 474db42468c98d74cbdf315052a43a56, type: 3}
   - {fileID: 8300000, guid: d82a745f7ced07242a43ca7257ccd25a, type: 3}
@@ -34140,6 +34363,7 @@ MonoBehaviour:
   - {fileID: 4192614630730104949, guid: 7d393c47a012f994eafebf93b69f41fa, type: 3}
   - {fileID: 8009972235991080223, guid: 7d393c47a012f994eafebf93b69f41fa, type: 3}
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0.15
   uppercutReach: 2.4
@@ -34184,6 +34408,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: -3261497508060742242, guid: bf80835500136d14286d63745a9ec522, type: 3}
@@ -34366,6 +34591,10 @@ MonoBehaviour:
   - {fileID: -4633628240257296228, guid: d96835176b281c74296bc03e79d2fb9a, type: 3}
   - {fileID: -4633628240257296228, guid: d96835176b281c74296bc03e79d2fb9a, type: 3}
   - {fileID: -5039175008161196831, guid: d96835176b281c74296bc03e79d2fb9a, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -34400,6 +34629,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -34462,6 +34694,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -34490,6 +34723,7 @@ MonoBehaviour:
   slideStartDist: 3.6
   slideUpTime: 0.45
   slideDamage: 26
+  kickComboSpeed: 1
   grabChance: 0.25
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -36188,6 +36422,8 @@ MonoBehaviour:
   punch3Heavy: 1
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds:
   - {fileID: 8300000, guid: 474db42468c98d74cbdf315052a43a56, type: 3}
   - {fileID: 8300000, guid: d82a745f7ced07242a43ca7257ccd25a, type: 3}
@@ -36198,6 +36434,7 @@ MonoBehaviour:
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -36237,6 +36474,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 6579147883016782109, guid: 5402322e62c516f4aac25359a9364d64, type: 3}
@@ -36381,6 +36619,10 @@ MonoBehaviour:
   - {fileID: 205543336836982789, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 9030492707381293572, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 220776351147299722, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -36415,6 +36657,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -36477,6 +36722,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -36495,6 +36741,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -38542,11 +38789,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -38586,6 +38836,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 5806225647793584855, guid: ddfddcc0943966541b5ca2843f49d14f, type: 3}
@@ -38763,6 +39014,10 @@ MonoBehaviour:
   - {fileID: -9138754069853316896, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
   - {fileID: -9138754069853316896, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
   - {fileID: -2981146986365378909, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -38797,6 +39052,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -38859,6 +39117,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -38877,6 +39136,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.25
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -39817,6 +40077,8 @@ MonoBehaviour:
   punch3Heavy: 1
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds:
   - {fileID: 8300000, guid: 474db42468c98d74cbdf315052a43a56, type: 3}
   - {fileID: 8300000, guid: d82a745f7ced07242a43ca7257ccd25a, type: 3}
@@ -39827,6 +40089,7 @@ MonoBehaviour:
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -39866,6 +40129,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 6579147883016782109, guid: 5402322e62c516f4aac25359a9364d64, type: 3}
@@ -40010,6 +40274,10 @@ MonoBehaviour:
   - {fileID: 205543336836982789, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 9030492707381293572, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 220776351147299722, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -40044,6 +40312,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -40106,6 +40377,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -40124,6 +40396,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -43629,11 +43902,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -43673,6 +43949,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 5806225647793584855, guid: ddfddcc0943966541b5ca2843f49d14f, type: 3}
@@ -43850,6 +44127,10 @@ MonoBehaviour:
   - {fileID: -9138754069853316896, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
   - {fileID: -9138754069853316896, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
   - {fileID: -2981146986365378909, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -43884,6 +44165,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -43946,6 +44230,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -43964,6 +44249,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.25
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -47816,11 +48102,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -47860,6 +48149,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 5806225647793584855, guid: ddfddcc0943966541b5ca2843f49d14f, type: 3}
@@ -48037,6 +48327,10 @@ MonoBehaviour:
   - {fileID: -9138754069853316896, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
   - {fileID: -9138754069853316896, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
   - {fileID: -2981146986365378909, guid: 23cdfa9d35dbb7b4fa29e7f98f9581a5, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -48071,6 +48365,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -48133,6 +48430,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -48151,6 +48449,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.25
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -49978,6 +50277,8 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 1
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
@@ -50010,6 +50311,7 @@ MonoBehaviour:
   - {fileID: 6401702500841984442, guid: 056bd6d598dffd6439f72fd48fb09502, type: 3}
   - {fileID: -2029095938428952526, guid: 056bd6d598dffd6439f72fd48fb09502, type: 3}
   uppercutImpactFrame: 14
+  uppercutTimes: []
   uppercutDamage: 26
   uppercutChance: 0.14
   uppercutReach: 2.7
@@ -50054,6 +50356,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 3645154894386608394, guid: e16a30155425af94e856f4283241c095, type: 3}
@@ -50314,6 +50617,10 @@ MonoBehaviour:
   - {fileID: 6335880935495452872, guid: 7346f4dcc8712c141a6d89fedd59150d, type: 3}
   - {fileID: 612885877521350518, guid: 7346f4dcc8712c141a6d89fedd59150d, type: 3}
   - {fileID: -6304246675930142793, guid: 7346f4dcc8712c141a6d89fedd59150d, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -50348,6 +50655,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -50410,6 +50720,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -50428,6 +50739,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.5
   grabVsBlockChance: 0.9
   grabRange: 1.3
@@ -51819,6 +52131,8 @@ MonoBehaviour:
   punch3Heavy: 1
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds:
   - {fileID: 8300000, guid: 474db42468c98d74cbdf315052a43a56, type: 3}
   - {fileID: 8300000, guid: d82a745f7ced07242a43ca7257ccd25a, type: 3}
@@ -51829,6 +52143,7 @@ MonoBehaviour:
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -51868,6 +52183,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 6579147883016782109, guid: 5402322e62c516f4aac25359a9364d64, type: 3}
@@ -52012,6 +52328,10 @@ MonoBehaviour:
   - {fileID: 205543336836982789, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 9030492707381293572, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 220776351147299722, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -52046,6 +52366,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -52108,6 +52431,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -52126,6 +52450,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -54547,11 +54872,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -54603,6 +54931,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 9114737880697983550, guid: e2d25a2050c30924ab273e4f8983c6ef, type: 3}
@@ -54796,6 +55125,10 @@ MonoBehaviour:
   blockTime: 0.45
   guardWhenHurt: 1
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -54830,6 +55163,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -54892,6 +55228,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -54910,6 +55247,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -55872,11 +56210,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -55917,6 +56258,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: -100070967366953602, guid: 03bc558095386b64191d37f6bd497bdf, type: 3}
@@ -56071,6 +56413,10 @@ MonoBehaviour:
   blockTime: 0.35
   guardWhenHurt: 0
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -56105,6 +56451,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -56167,6 +56516,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -56185,6 +56535,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -58075,11 +58426,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -58119,6 +58473,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 5817070043108898721, guid: 5a23fb6b6fd993a49a3a3a2a1f0cf899, type: 3}
@@ -58272,6 +58627,10 @@ MonoBehaviour:
   blockTime: 0.35
   guardWhenHurt: 0
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -58306,6 +58665,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -58368,6 +58730,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -58386,6 +58749,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -59386,11 +59750,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -59431,6 +59798,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: -100070967366953602, guid: 03bc558095386b64191d37f6bd497bdf, type: 3}
@@ -59585,6 +59953,10 @@ MonoBehaviour:
   blockTime: 0.35
   guardWhenHurt: 0
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -59619,6 +59991,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -59681,6 +60056,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -59699,6 +60075,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -61966,11 +62343,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -62010,6 +62390,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 5817070043108898721, guid: 5a23fb6b6fd993a49a3a3a2a1f0cf899, type: 3}
@@ -62163,6 +62544,10 @@ MonoBehaviour:
   blockTime: 0.35
   guardWhenHurt: 0
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -62197,6 +62582,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -62259,6 +62647,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -62277,6 +62666,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -63700,11 +64090,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -63745,6 +64138,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: -100070967366953602, guid: 03bc558095386b64191d37f6bd497bdf, type: 3}
@@ -63899,6 +64293,10 @@ MonoBehaviour:
   blockTime: 0.35
   guardWhenHurt: 0
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -63933,6 +64331,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -63995,6 +64396,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -64013,6 +64415,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -65073,6 +65476,8 @@ MonoBehaviour:
   punch3Heavy: 1
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds:
   - {fileID: 8300000, guid: 474db42468c98d74cbdf315052a43a56, type: 3}
   - {fileID: 8300000, guid: d82a745f7ced07242a43ca7257ccd25a, type: 3}
@@ -65083,6 +65488,7 @@ MonoBehaviour:
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -65122,6 +65528,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: 6579147883016782109, guid: 5402322e62c516f4aac25359a9364d64, type: 3}
@@ -65266,6 +65673,10 @@ MonoBehaviour:
   - {fileID: 205543336836982789, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 9030492707381293572, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
   - {fileID: 220776351147299722, guid: 8eb8a1f4efa7f9346ab00ce77e512f4c, type: 3}
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -65300,6 +65711,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -65362,6 +65776,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -65380,6 +65795,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3
@@ -68377,11 +68793,14 @@ MonoBehaviour:
   punch3Heavy: 0
   punch3IsPunch: 0
   punch3Unblockable: 0
+  punch3Glide: 0
+  runKneeTackle: 0
   punch3WindupSounds: []
   punch3SwingSounds: []
   punch3Volume: 1
   uppercutSprites: []
   uppercutImpactFrame: 3
+  uppercutTimes: []
   uppercutDamage: 22
   uppercutChance: 0
   uppercutReach: 2.4
@@ -68422,6 +68841,7 @@ MonoBehaviour:
   grabArmor: 0
   debugCombos: 0
   walkTalkSprites: []
+  idleTalkSprites: []
   talkDuration: 1.6
   punchSprites:
   - {fileID: -100070967366953602, guid: 03bc558095386b64191d37f6bd497bdf, type: 3}
@@ -68576,6 +68996,10 @@ MonoBehaviour:
   blockTime: 0.35
   guardWhenHurt: 0
   grabSprites: []
+  grabTimes: []
+  grabCatchFrame: 5
+  grabReleaseFrame: 16
+  grabTurnFrame: 10
   clinchSprites: []
   clinchChance: 0.35
   clinchHits: 3
@@ -68610,6 +69034,9 @@ MonoBehaviour:
   barThrowMaxRange: 11
   barThrowCooldown: 4
   barDamage: 16
+  barThrowTimes: []
+  barReleaseFrame: 4
+  barSpawnOffset: {x: 1.1, y: 2.7}
   tireIdleSprites: []
   tireWalkSprites: []
   tireRunSprites: []
@@ -68672,6 +69099,7 @@ MonoBehaviour:
   escortStandoff: 8
   commandVoice: {fileID: 0}
   kickComboSprites: []
+  kickCombo2Sprites: []
   kickComboChance: 0.35
   kickDamage1: 14
   kickDamage2: 20
@@ -68690,6 +69118,7 @@ MonoBehaviour:
   slideStartDist: 3.4
   slideUpTime: 0.45
   slideDamage: 18
+  kickComboSpeed: 1
   grabChance: 0.3
   grabVsBlockChance: 0
   grabRange: 1.3

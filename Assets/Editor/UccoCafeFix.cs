@@ -12,7 +12,7 @@ public static class UccoCafeFix
 {
     const string ScenePath = "Assets/Scenes/Areas/UccoLaiva.unity";
     const float FurnitureScale = 0.8f;   // pöydät ja tuolit 20 % pienemmiksi (olivat 1)
-    const float SohviScale = 1.3f;       // Sohvi 30 % isommaksi (oli 1)
+    const float SohviScale = 1.105f;     // Sohvi: 1,3 oli liian iso, -15 % (10.12.)
 
     public static void RunPendingStep() { Debug.Log("[UccoKahvila] " + Run()); }
 

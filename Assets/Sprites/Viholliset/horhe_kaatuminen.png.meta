@@ -84,7 +84,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -229,8 +229,8 @@ TextureImporter:
       name: horhe_kaatuminen_4
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 2560
+        y: 448
         width: 640
         height: 448
       alignment: 7
@@ -243,6 +243,94 @@ TextureImporter:
       bones: []
       spriteID: d97f7f7aa5a310ab0800000000000000
       internalID: -5043685946638731363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_kaatuminen_5
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57f7e8a208d41d746af6acd92cd5c0ce
+      internalID: 89264925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_kaatuminen_6
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aa484b3613314b41a8a51a3f671f319
+      internalID: 1572549603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_kaatuminen_7
+      rect:
+        serializedVersion: 2
+        x: 4480
+        y: 448
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72e8ba50a816593478f1a4e7f7e0009f
+      internalID: -1978712435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horhe_kaatuminen_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 640
+        height: 448
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5832737be75447a409fc667850338674
+      internalID: 746254146
       vertices: []
       indices: 
       edges: []
@@ -266,6 +354,10 @@ TextureImporter:
       horhe_kaatuminen_2: -1770158185432849978
       horhe_kaatuminen_3: -6473187929208024993
       horhe_kaatuminen_4: -5043685946638731363
+      horhe_kaatuminen_5: 89264925
+      horhe_kaatuminen_6: 1572549603
+      horhe_kaatuminen_7: -1978712435
+      horhe_kaatuminen_8: 746254146
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
